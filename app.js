@@ -7,51 +7,86 @@
     return;
   }
 
-  const STORAGE_KEY = "cba_buen_conductor_history_v1";
+  const STORAGE_HISTORY = "cba_buen_conductor_history_v1";
+  const STORAGE_QSTATS = "cba_buen_conductor_qstats_v1";
+  const STORAGE_META = "cba_buen_conductor_meta_v1";
   const RING_CIRCUMFERENCE = 2 * Math.PI * 58; // r=58 -> 364.4247
 
-  const CATEGORY_MAP = new Map(DATA.categories.map((c) => [c.id, c]));
+  // Extended categories including smart dynamic filters
+  const EXTENDED_CATEGORIES = [
+    ...DATA.categories.slice(0, 2), // all, images
+    { id: "weak", name: "Mis puntos débiles", short: "Puntos débiles" },
+    { id: "unseen", name: "Sin ver en este ciclo", short: "Sin repetir" },
+    ...DATA.categories.slice(2),
+  ];
+
+  const CATEGORY_MAP = new Map(EXTENDED_CATEGORIES.map((c) => [c.id, c]));
+  const QUESTION_BY_ID = new Map(DATA.questions.map((q) => [q.id, q]));
 
   // ========== STATE ==========
   const config = {
     category: "all",
-    count: 30, // number or "all"
-    mode: "exam", // "exam" | "practice"
+    count: 30, // exact integer or "all"
+    mode: "exam", // "exam" | "practice" | "survival"
     timeMinutes: 0, // 0 = unlimited
     passPercentage: 80,
+    avoidRepeat: true,
     shuffleQuestions: true,
     shuffleOptions: false,
     onlyImages: false,
   };
 
-  let session = null; // active or completed quiz session
+  let session = null;
   let timerInterval = null;
   let modalConfirmHandler = null;
   let activeReviewFilter = "all";
+  let activeSignalGroup = "all";
+  let signalSearchQuery = "";
 
   // ========== DOM REFS ==========
   const views = {
     home: document.getElementById("viewHome"),
     quiz: document.getElementById("viewQuiz"),
     results: document.getElementById("viewResults"),
+    signals: document.getElementById("viewSignals"),
     history: document.getElementById("viewHistory"),
   };
 
   const els = {
     brandHomeBtn: document.getElementById("brandHomeBtn"),
     navHomeBtn: document.getElementById("navHomeBtn"),
+    navSignalsBtn: document.getElementById("navSignalsBtn"),
     navHistoryBtn: document.getElementById("navHistoryBtn"),
+    signalsCountBadge: document.getElementById("signalsCountBadge"),
     historyCountBadge: document.getElementById("historyCountBadge"),
 
     metaTotalQ: document.getElementById("metaTotalQ"),
     metaImgQ: document.getElementById("metaImgQ"),
     metaBestGrade: document.getElementById("metaBestGrade"),
 
+    cycleProgressText: document.getElementById("cycleProgressText"),
+    cycleBarFill: document.getElementById("cycleBarFill"),
+    resetCycleBtn: document.getElementById("resetCycleBtn"),
+    weakCountDisplay: document.getElementById("weakCountDisplay"),
+    stripWeakBtn: document.getElementById("stripWeakBtn"),
+    survivalBestDisplay: document.getElementById("survivalBestDisplay"),
+
+    presetWeakCard: document.getElementById("presetWeakCard"),
+    presetWeakTag: document.getElementById("presetWeakTag"),
+    presetWeakDesc: document.getElementById("presetWeakDesc"),
+    presetUnseenCard: document.getElementById("presetUnseenCard"),
+    presetUnseenTag: document.getElementById("presetUnseenTag"),
+
     categoryPills: document.getElementById("categoryPills"),
     countChips: document.getElementById("countChips"),
+    customStepper: document.querySelector(".custom-stepper"),
+    countMinusBtn: document.getElementById("countMinusBtn"),
+    countPlusBtn: document.getElementById("countPlusBtn"),
+    customCountInput: document.getElementById("customCountInput"),
     modeSegmented: document.getElementById("modeSegmented"),
     timerChips: document.getElementById("timerChips"),
     passChips: document.getElementById("passChips"),
+    avoidRepeatToggle: document.getElementById("avoidRepeatToggle"),
     shuffleQuestionsToggle: document.getElementById("shuffleQuestionsToggle"),
     shuffleOptionsToggle: document.getElementById("shuffleOptionsToggle"),
     onlyImagesToggle: document.getElementById("onlyImagesToggle"),
@@ -63,6 +98,9 @@
     quizModeBadge: document.getElementById("quizModeBadge"),
     quizProgressLabel: document.getElementById("quizProgressLabel"),
     quizProgressFill: document.getElementById("quizProgressFill"),
+    survivalHud: document.getElementById("survivalHud"),
+    survivalLivesDisplay: document.getElementById("survivalLivesDisplay"),
+    survivalStreakDisplay: document.getElementById("survivalStreakDisplay"),
     quizTimerPill: document.getElementById("quizTimerPill"),
     quizTimerText: document.getElementById("quizTimerText"),
     finishQuizTopBtn: document.getElementById("finishQuizTopBtn"),
@@ -71,6 +109,7 @@
     qManualRef: document.getElementById("qManualRef"),
     qCategoryBadge: document.getElementById("qCategoryBadge"),
     qImageBadge: document.getElementById("qImageBadge"),
+    qWeakBadge: document.getElementById("qWeakBadge"),
     flagQuestionBtn: document.getElementById("flagQuestionBtn"),
     flagBtnLabel: document.getElementById("flagBtnLabel"),
     questionText: document.getElementById("questionText"),
@@ -95,6 +134,7 @@
     kpiCorrect: document.getElementById("kpiCorrect"),
     kpiWrong: document.getElementById("kpiWrong"),
     kpiSkipped: document.getElementById("kpiSkipped"),
+    kpiThirdLabel: document.getElementById("kpiThirdLabel"),
     kpiTime: document.getElementById("kpiTime"),
     retryWrongBtn: document.getElementById("retryWrongBtn"),
     retryWrongLabel: document.getElementById("retryWrongLabel"),
@@ -105,8 +145,14 @@
     reviewFilters: document.getElementById("reviewFilters"),
     reviewList: document.getElementById("reviewList"),
 
+    signalsQuizBtn: document.getElementById("signalsQuizBtn"),
+    signalsSearchInput: document.getElementById("signalsSearchInput"),
+    signalsFilters: document.getElementById("signalsFilters"),
+    signalsGrid: document.getElementById("signalsGrid"),
+
     historyOverview: document.getElementById("historyOverview"),
     historyList: document.getElementById("historyList"),
+    resetWeakHistoryBtn: document.getElementById("resetWeakHistoryBtn"),
     clearHistoryBtn: document.getElementById("clearHistoryBtn"),
     historyNewQuizBtn: document.getElementById("historyNewQuizBtn"),
 
@@ -122,6 +168,123 @@
     lightboxCaption: document.getElementById("lightboxCaption"),
   };
 
+  // ========== PERSISTENCE (HISTORY, QSTATS, META) ==========
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+
+  function loadHistory() {
+    const arr = loadJSON(STORAGE_HISTORY, []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function saveHistory(list) {
+    saveJSON(STORAGE_HISTORY, list.slice(0, 80));
+  }
+
+  function loadQStats() {
+    const obj = loadJSON(STORAGE_QSTATS, {});
+    return obj && typeof obj === "object" && !Array.isArray(obj) ? obj : {};
+  }
+
+  function saveQStats(stats) {
+    saveJSON(STORAGE_QSTATS, stats);
+  }
+
+  function loadMeta() {
+    const obj = loadJSON(STORAGE_META, { bestSurvivalStreak: 0 });
+    return obj && typeof obj === "object" ? obj : { bestSurvivalStreak: 0 };
+  }
+
+  function saveMeta(meta) {
+    saveJSON(STORAGE_META, meta);
+  }
+
+  function recordQuestionOutcome(qid, isCorrect) {
+    const stats = loadQStats();
+    const cur = stats[qid] || {
+      seen: 0,
+      correct: 0,
+      wrong: 0,
+      streak: 0,
+      weak: false,
+      inCurrentCycle: false,
+    };
+
+    cur.seen += 1;
+    cur.inCurrentCycle = true;
+
+    let graduated = false;
+    if (isCorrect) {
+      cur.correct += 1;
+      cur.streak += 1;
+      if (cur.weak && cur.streak >= 2) {
+        cur.weak = false;
+        graduated = true;
+      }
+    } else {
+      cur.wrong += 1;
+      cur.streak = 0;
+      cur.weak = true;
+    }
+
+    stats[qid] = cur;
+    saveQStats(stats);
+    return { stats: cur, graduated };
+  }
+
+  function getWeakQuestionIds() {
+    const stats = loadQStats();
+    return DATA.questions
+      .filter((q) => stats[q.id]?.weak)
+      .sort((a, b) => (stats[b.id]?.wrong || 0) - (stats[a.id]?.wrong || 0))
+      .map((q) => q.id);
+  }
+
+  function getSeenInCycleCount() {
+    const stats = loadQStats();
+    return DATA.questions.filter((q) => stats[q.id]?.inCurrentCycle).length;
+  }
+
+  function getUnseenInCycleQuestions(subset = DATA.questions) {
+    const stats = loadQStats();
+    return subset.filter((q) => !stats[q.id]?.inCurrentCycle);
+  }
+
+  function resetCurrentCycle(subsetIds = null) {
+    const stats = loadQStats();
+    const ids = subsetIds || DATA.questions.map((q) => q.id);
+    ids.forEach((id) => {
+      if (stats[id]) {
+        stats[id].inCurrentCycle = false;
+      }
+    });
+    saveQStats(stats);
+  }
+
+  function clearAllWeakFlags() {
+    const stats = loadQStats();
+    Object.keys(stats).forEach((k) => {
+      if (stats[k]) {
+        stats[k].weak = false;
+      }
+    });
+    saveQStats(stats);
+  }
+
   // ========== HELPERS ==========
   function shuffleArray(arr) {
     const copy = arr.slice();
@@ -132,9 +295,23 @@
     return copy;
   }
 
+  function normalizeText(str) {
+    return String(str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function formatGrade10(scoreRatio) {
-    const val = (scoreRatio * 10).toFixed(1).replace(".", ",");
-    return val;
+    return (scoreRatio * 10).toFixed(1).replace(".", ",");
   }
 
   function formatTime(totalSeconds) {
@@ -159,48 +336,101 @@
     }
   }
 
-  function getCategoryCount(catId, onlyImages = false) {
-    return DATA.questions.filter((q) => {
-      if (catId === "images") return q.hasImage;
-      const catMatch = catId === "all" || q.category === catId;
-      return catMatch && (!onlyImages || q.hasImage);
-    }).length;
-  }
-
   function getFilteredPool(cfg) {
+    const stats = loadQStats();
     return DATA.questions.filter((q) => {
       if (cfg.category === "images") return q.hasImage;
+      if (cfg.category === "weak") return Boolean(stats[q.id]?.weak) && (!cfg.onlyImages || q.hasImage);
+      if (cfg.category === "unseen") return !stats[q.id]?.inCurrentCycle && (!cfg.onlyImages || q.hasImage);
       const catMatch = cfg.category === "all" || q.category === cfg.category;
       return catMatch && (!cfg.onlyImages || q.hasImage);
     });
   }
 
-  // ========== STORAGE (HISTORY) ==========
-  function loadHistory() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
+  function getCategoryCount(catId, onlyImages = false) {
+    return getFilteredPool({ category: catId, onlyImages }).length;
   }
 
-  function saveHistory(list) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 60)));
-    } catch {
-      // ignore storage quota errors
+  // Smart selector: Fisher-Yates without intra-quiz duplicates + prioritizes unseen questions across quizzes!
+  function selectQuestionsSmart(pool, targetCount, cfg) {
+    if (pool.length === 0) return [];
+    const n = Math.min(targetCount, pool.length);
+
+    const stats = loadQStats();
+    const unseen = pool.filter((q) => !stats[q.id]?.inCurrentCycle);
+    const seen = pool.filter((q) => stats[q.id]?.inCurrentCycle);
+
+    // Special case: balanced images in standard exam preset when pool is full
+    if (cfg.ensureMinImages && cfg.category === "all" && !cfg.onlyImages && n >= 10) {
+      const pickPool = (arr, limit) => {
+        const ord = cfg.shuffleQuestions ? shuffleArray(arr) : arr.slice();
+        return ord.slice(0, limit);
+      };
+
+      const orderPriority = (sub) => {
+        if (!cfg.avoidRepeat) {
+          return cfg.shuffleQuestions ? shuffleArray(sub) : sub.slice();
+        }
+        const u = sub.filter((q) => !stats[q.id]?.inCurrentCycle);
+        const s = sub.filter((q) => stats[q.id]?.inCurrentCycle);
+        const uOrd = cfg.shuffleQuestions ? shuffleArray(u) : u;
+        const sOrd = cfg.shuffleQuestions ? shuffleArray(s) : s;
+        return uOrd.concat(sOrd);
+      };
+
+      const imgOrdered = orderPriority(pool.filter((q) => q.hasImage));
+      const minImgs = Math.min(cfg.ensureMinImages, imgOrdered.length, n);
+      const pickedImgs = imgOrdered.slice(0, minImgs);
+      const pickedIds = new Set(pickedImgs.map((q) => q.id));
+
+      const restPool = orderPriority(pool.filter((q) => !pickedIds.has(q.id)));
+      const combined = pickedImgs.concat(restPool.slice(0, n - pickedImgs.length));
+      return cfg.shuffleQuestions ? shuffleArray(combined) : combined;
     }
+
+    if (!cfg.avoidRepeat) {
+      const ordered = cfg.shuffleQuestions ? shuffleArray(pool) : pool.slice();
+      return ordered.slice(0, n);
+    }
+
+    // If the entire pool has already been seen, start a fresh cycle for this pool
+    if (unseen.length === 0 && seen.length > 0) {
+      resetCurrentCycle(pool.map((q) => q.id));
+      const fresh = cfg.shuffleQuestions ? shuffleArray(pool) : pool.slice();
+      return fresh.slice(0, n);
+    }
+
+    // Prioritize unseen questions in current cycle first
+    const unseenOrdered = cfg.shuffleQuestions ? shuffleArray(unseen) : unseen.slice();
+    if (unseenOrdered.length >= n) {
+      return unseenOrdered.slice(0, n);
+    }
+
+    // Take all remaining unseen first, then append non-duplicate seen questions (preserving unseen-first order in Survival)
+    const picked = unseenOrdered.slice();
+    const pickedIds = new Set(picked.map((q) => q.id));
+    const remainingSeen = seen.filter((q) => !pickedIds.has(q.id));
+    const seenOrdered = cfg.shuffleQuestions ? shuffleArray(remainingSeen) : remainingSeen.slice();
+
+    const result = picked.concat(seenOrdered.slice(0, n - picked.length));
+    return cfg.mode === "survival" ? result : cfg.shuffleQuestions ? shuffleArray(result) : result;
   }
 
+  // ========== GLOBAL STATS & STRIP SYNC ==========
   function updateGlobalStats() {
     const history = loadHistory();
-    els.metaTotalQ.textContent = DATA.meta.totalQuestions;
-    els.metaImgQ.textContent = DATA.meta.imageQuestions;
+    const meta = loadMeta();
+    const weakIds = getWeakQuestionIds();
+    const seenCount = getSeenInCycleCount();
+    const total = DATA.meta.totalQuestions;
+    const unseenCount = total - seenCount;
+
+    els.metaTotalQ.textContent = String(total);
+    els.metaImgQ.textContent = String(DATA.meta.imageQuestions);
+    els.signalsCountBadge.textContent = String(DATA.signals.length);
 
     if (history.length > 0) {
-      els.historyCountBadge.textContent = history.length;
+      els.historyCountBadge.textContent = String(history.length);
       els.historyCountBadge.classList.remove("hidden");
       const best = Math.max(...history.map((h) => h.grade10));
       els.metaBestGrade.textContent = `${best.toFixed(1).replace(".", ",")}/10`;
@@ -208,6 +438,31 @@
       els.historyCountBadge.classList.add("hidden");
       els.metaBestGrade.textContent = "—";
     }
+
+    // Progress strip
+    els.cycleProgressText.textContent = `${seenCount} / ${total} preguntas vistas (${unseenCount} nuevas)`;
+    els.cycleBarFill.style.width = `${Math.round((seenCount / total) * 100)}%`;
+    els.resetCycleBtn.disabled = seenCount === 0;
+
+    els.weakCountDisplay.textContent = String(weakIds.length);
+    els.stripWeakBtn.classList.toggle("hidden", weakIds.length === 0);
+    els.survivalBestDisplay.textContent = String(meta.bestSurvivalStreak || 0);
+
+    // Preset dynamic badges
+    els.presetWeakTag.textContent = `${weakIds.length} difícil${weakIds.length === 1 ? "" : "es"}`;
+    els.presetWeakCard.classList.toggle("preset-muted", weakIds.length === 0);
+    if (weakIds.length === 0) {
+      els.presetWeakDesc.textContent =
+        "Todavía no tenés errores acumulados. Hacé un simulacro y acá se guardarán automáticamente tus puntos débiles.";
+    } else {
+      els.presetWeakDesc.textContent = `Tenés ${weakIds.length} pregunta${weakIds.length === 1 ? "" : "s"} para reforzar. Salen de esta lista cuando las acertás 2 veces seguidas.`;
+    }
+
+    els.presetUnseenTag.textContent =
+      unseenCount > 0 ? `${unseenCount} nueva${unseenCount === 1 ? "" : "s"}` : "Ciclo completo";
+
+    renderCategoryPills();
+    syncConfigUI();
   }
 
   // ========== VIEW NAVIGATION ==========
@@ -216,6 +471,7 @@
       el.classList.toggle("active", k === name);
     });
     els.navHomeBtn.classList.toggle("active", name === "home" || name === "quiz" || name === "results");
+    els.navSignalsBtn.classList.toggle("active", name === "signals");
     els.navHistoryBtn.classList.toggle("active", name === "history");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -231,6 +487,7 @@
           () => {
             stopTimer();
             session = null;
+            updateGlobalStats();
             onConfirm();
           }
         );
@@ -272,7 +529,7 @@
   // ========== CONFIGURATOR UI ==========
   function renderCategoryPills() {
     els.categoryPills.innerHTML = "";
-    DATA.categories.forEach((cat) => {
+    EXTENDED_CATEGORIES.forEach((cat) => {
       const count = getCategoryCount(cat.id, false);
       const btn = document.createElement("button");
       btn.type = "button";
@@ -285,13 +542,8 @@
         config.category = cat.id;
         if (cat.id === "images") {
           config.onlyImages = true;
-          els.onlyImagesToggle.checked = true;
-        } else {
-          // If the chosen category has 0 image questions, auto-disable onlyImages
-          if (config.onlyImages && getCategoryCount(cat.id, true) === 0) {
-            config.onlyImages = false;
-            els.onlyImagesToggle.checked = false;
-          }
+        } else if (config.onlyImages && getCategoryCount(cat.id, true) === 0) {
+          config.onlyImages = false;
         }
         syncConfigUI();
       });
@@ -300,7 +552,6 @@
   }
 
   function syncConfigUI() {
-    // Update category pill active states
     els.categoryPills.querySelectorAll(".cat-pill").forEach((b) => {
       const active = b.dataset.cat === config.category;
       b.classList.toggle("active", active);
@@ -311,7 +562,7 @@
     const available = pool.length;
     els.availableCountPill.textContent = `${available} disponible${available === 1 ? "" : "s"}`;
 
-    // Sync count chips
+    // Sync quick count chips + custom number stepper
     const countBtns = Array.from(els.countChips.querySelectorAll(".choice-chip"));
     countBtns.forEach((btn) => {
       const val = btn.dataset.count;
@@ -324,46 +575,64 @@
       }
     });
 
-    // If selected numeric count exceeds available, switch to "all"
-    if (config.count !== "all" && config.count > available) {
-      config.count = "all";
+    if (available > 0 && config.count !== "all" && config.count > available) {
+      config.count = available;
     }
 
+    const actualCount =
+      available === 0 ? 0 : config.count === "all" ? available : Math.max(1, Math.min(config.count, available));
+
+    let matchedQuickChip = false;
     countBtns.forEach((btn) => {
       const val = btn.dataset.count;
-      const isSelected = (config.count === "all" && val === "all") || Number(val) === config.count;
+      const isSelected =
+        (config.count === "all" && val === "all") ||
+        (config.count !== "all" && val !== "all" && Number(val) === actualCount);
+      if (isSelected) matchedQuickChip = true;
       btn.classList.toggle("active", isSelected);
     });
+
+    // Update exact stepper input
+    els.customCountInput.min = available > 0 ? "1" : "0";
+    els.customCountInput.max = String(Math.max(1, available));
+    els.customCountInput.value = String(actualCount);
+    els.customCountInput.disabled = available === 0;
+    els.countMinusBtn.disabled = available === 0 || actualCount <= 1;
+    els.countPlusBtn.disabled = available === 0 || actualCount >= available;
+    els.customStepper.classList.toggle("custom-active", available > 0 && !matchedQuickChip);
 
     // Sync mode buttons
     els.modeSegmented.querySelectorAll(".seg-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.mode === config.mode);
     });
 
-    // Sync timer chips
+    // Sync timer & pass chips
     els.timerChips.querySelectorAll(".choice-chip").forEach((btn) => {
       btn.classList.toggle("active", Number(btn.dataset.minutes) === config.timeMinutes);
     });
-
-    // Sync pass chips
     els.passChips.querySelectorAll(".choice-chip").forEach((btn) => {
       btn.classList.toggle("active", Number(btn.dataset.pass) === config.passPercentage);
     });
 
-    // Sync toggles
+    // Toggles
+    els.avoidRepeatToggle.checked = config.avoidRepeat;
     els.shuffleQuestionsToggle.checked = config.shuffleQuestions;
     els.shuffleOptionsToggle.checked = config.shuffleOptions;
     els.onlyImagesToggle.checked = config.onlyImages;
 
-    // Summary line
-    const actualCount = config.count === "all" ? available : Math.min(config.count, available);
-    const modeLabel = config.mode === "exam" ? "Modo Examen" : "Modo Práctica";
+    const modeLabels = {
+      exam: "Modo Examen",
+      practice: "Modo Práctica",
+      survival: "Supervivencia (3 vidas)",
+    };
     const timerLabel = config.timeMinutes > 0 ? `${config.timeMinutes} min` : "Sin tiempo";
     const passGrade = (config.passPercentage / 10).toFixed(1).replace(".", ",");
+    const repeatTag = config.avoidRepeat ? " · Sin repetir" : "";
+
     els.configSummaryText.textContent =
       actualCount > 0
-        ? `${actualCount} pregunta${actualCount === 1 ? "" : "s"} · ${modeLabel} · ${timerLabel} · Aprueba con ${passGrade}`
-        : "No hay preguntas que coincidan con los filtros seleccionados.";
+        ? `${actualCount} pregunta${actualCount === 1 ? "" : "s"} · ${modeLabels[config.mode]} · ${timerLabel} · Aprueba ${passGrade}${repeatTag}`
+        : "No hay preguntas disponibles para este filtro.";
     els.startCustomBtn.disabled = actualCount === 0;
   }
 
@@ -402,42 +671,55 @@
     } else {
       const pool = getFilteredPool(cfg);
       if (pool.length === 0) return;
-      const targetCount = cfg.count === "all" ? pool.length : Math.min(cfg.count, pool.length);
-
-      if (cfg.ensureMinImages && cfg.category === "all" && !cfg.onlyImages && targetCount >= 10) {
-        // Ensure a balanced inclusion of image questions in standard exam simulator
-        const imgPool = shuffleArray(pool.filter((q) => q.hasImage));
-        const txtPool = shuffleArray(pool.filter((q) => !q.hasImage));
-        const minImgs = Math.min(cfg.ensureMinImages, imgPool.length, targetCount);
-        const picked = imgPool.slice(0, minImgs);
-        const remaining = shuffleArray(imgPool.slice(minImgs).concat(txtPool));
-        selected = shuffleArray(picked.concat(remaining.slice(0, targetCount - minImgs)));
-      } else {
-        const ordered = cfg.shuffleQuestions ? shuffleArray(pool) : pool.slice();
-        selected = ordered.slice(0, targetCount);
-      }
+      const targetCount = cfg.count === "all" ? pool.length : Math.max(1, Math.min(cfg.count, pool.length));
+      selected = selectQuestionsSmart(pool, targetCount, cfg);
     }
 
     const items = buildSessionItems(selected, cfg.shuffleOptions);
+    const isSurvival = cfg.mode === "survival";
+
     session = {
       config: cfg,
       title: cfg.title || CATEGORY_MAP.get(cfg.category)?.name || "Cuestionario",
       items,
       currentIndex: 0,
-      answers: new Array(items.length).fill(null), // display index chosen
+      answers: new Array(items.length).fill(null),
+      graduatedMap: {}, // idx -> true if weak question just graduated!
       flags: new Set(),
       startedAt: Date.now(),
       elapsedSeconds: 0,
       timeLimitSeconds: (cfg.timeMinutes || 0) * 60,
       finished: false,
+      // Survival specific
+      livesLeft: isSurvival ? 3 : null,
+      currentStreak: 0,
+      maxStreak: 0,
+      survivalGameOver: false,
     };
 
-    els.quizModeBadge.textContent = cfg.mode === "exam" ? "Modo Examen" : "Modo Práctica";
+    const modeBadges = {
+      exam: "Modo Examen",
+      practice: "Modo Práctica",
+      survival: "Supervivencia",
+    };
+    els.quizModeBadge.textContent = modeBadges[cfg.mode] || "Cuestionario";
+    els.survivalHud.classList.toggle("hidden", !isSurvival);
+    els.finishQuizTopBtn.textContent = isSurvival ? "Terminar" : "Entregar";
     els.quizTimerPill.classList.remove("timer-low");
+
+    updateSurvivalHud();
     renderNavigatorGrid();
     renderCurrentQuestion();
     startTimer();
     showView("quiz");
+  }
+
+  function updateSurvivalHud() {
+    if (!session || session.config.mode !== "survival") return;
+    const filled = "♥".repeat(Math.max(0, session.livesLeft));
+    const empty = "♡".repeat(Math.max(0, 3 - session.livesLeft));
+    els.survivalLivesDisplay.textContent = filled + empty;
+    els.survivalStreakDisplay.textContent = `Racha: ${session.currentStreak}`;
   }
 
   // ========== TIMER ==========
@@ -492,6 +774,7 @@
       btn.textContent = String(idx + 1);
       btn.title = `Ir a pregunta ${idx + 1}${item.hasImage ? " (con imagen)" : ""}`;
       btn.addEventListener("click", () => {
+        if (session.config.mode === "survival" && session.survivalGameOver) return;
         session.currentIndex = idx;
         renderCurrentQuestion();
       });
@@ -503,6 +786,7 @@
   function updateNavigatorStates() {
     if (!session) return;
     const cells = els.questionGrid.querySelectorAll(".q-cell");
+    const immediateMode = session.config.mode === "practice" || session.config.mode === "survival";
     let answered = 0;
 
     session.items.forEach((item, idx) => {
@@ -516,7 +800,7 @@
       cell.classList.remove("answered", "practice-correct", "practice-wrong");
 
       if (ans !== null) {
-        if (session.config.mode === "practice") {
+        if (immediateMode) {
           cell.classList.add(ans === item.correctDisplayIndex ? "practice-correct" : "practice-wrong");
         } else {
           cell.classList.add("answered");
@@ -536,14 +820,16 @@
     const idx = session.currentIndex;
     const item = session.items[idx];
     const chosen = session.answers[idx];
-    const isPractice = session.config.mode === "practice";
-    const isLocked = isPractice && chosen !== null;
+    const isImmediate = session.config.mode === "practice" || session.config.mode === "survival";
+    const isLocked = (isImmediate && chosen !== null) || session.survivalGameOver;
+    const qStats = loadQStats()[item.id];
 
     // Metadata badges
     els.qNumberBadge.textContent = `Pregunta ${idx + 1}`;
     els.qManualRef.textContent = `Manual #${item.id}`;
     els.qCategoryBadge.textContent = CATEGORY_MAP.get(item.category)?.short || "General";
     els.qImageBadge.classList.toggle("hidden", !item.hasImage);
+    els.qWeakBadge.classList.toggle("hidden", !qStats?.weak);
 
     // Flag state
     const isFlagged = session.flags.has(idx);
@@ -554,7 +840,7 @@
     // Question text
     els.questionText.textContent = item.question;
 
-    // Question media (diagram or sign)
+    // Question media
     if (item.image) {
       els.questionMedia.classList.remove("hidden");
       els.questionMediaBtn.className = `media-frame kind-${item.image.kind}`;
@@ -582,7 +868,7 @@
       if (isLocked) btn.disabled = true;
 
       let statusIcon = "";
-      if (isLocked) {
+      if (isImmediate && chosen !== null) {
         if (optIdx === item.correctDisplayIndex) {
           btn.classList.add("correct");
           statusIcon = `<span class="option-status-icon" style="color: var(--success)">✓</span>`;
@@ -617,65 +903,108 @@
 
       btn.appendChild(letterEl);
       btn.appendChild(contentEl);
-
-      if (statusIcon) {
-        btn.insertAdjacentHTML("beforeend", statusIcon);
-      }
+      if (statusIcon) btn.insertAdjacentHTML("beforeend", statusIcon);
 
       btn.addEventListener("click", () => selectOption(optIdx));
       els.optionsList.appendChild(btn);
     });
 
-    // Practice feedback banner
-    if (isLocked) {
+    // Immediate feedback + Explanation + Municipal Ordinance Reference (Practice & Survival)
+    if (isImmediate && chosen !== null) {
       const isRight = chosen === item.correctDisplayIndex;
       const correctOpt = item.displayOptions[item.correctDisplayIndex];
       els.feedbackBanner.className = `feedback-banner ${isRight ? "fb-correct" : "fb-wrong"}`;
+
+      let headHtml = "";
       if (isRight) {
-        els.feedbackBanner.innerHTML = `<strong>¡Correcto!</strong> Bien respondido.`;
+        const gradNote = session.graduatedMap[idx]
+          ? " · ¡Dominada! Salió de tus puntos débiles."
+          : "";
+        headHtml = `✓ ¡Correcto!${gradNote}`;
       } else {
-        const ansDesc = correctOpt.text
-          ? `opción ${correctOpt.displayLetter.toUpperCase()}) ${escapeHtml(correctOpt.text)}`
+        const cleanText = (correctOpt.text || "").replace(/\.+$/, "");
+        const ansDesc = cleanText
+          ? `opción ${correctOpt.displayLetter.toUpperCase()}) ${escapeHtml(cleanText)}`
           : `opción ${correctOpt.displayLetter.toUpperCase()})`;
-        els.feedbackBanner.innerHTML = `<strong>Incorrecto.</strong> La respuesta correcta es la ${ansDesc}.`;
+        const gameOverNote = session.survivalGameOver ? " · ¡Te quedaste sin vidas!" : "";
+        headHtml = `✕ Incorrecto. La respuesta correcta es la ${ansDesc}.${gameOverNote}`;
       }
+
+      els.feedbackBanner.innerHTML = `
+        <div class="fb-head">${headHtml}</div>
+        <p class="fb-expl">${escapeHtml(item.explanation || "")}</p>
+        ${item.law ? `<span class="law-badge">📜 ${escapeHtml(item.law)}</span>` : ""}
+      `;
       els.feedbackBanner.classList.remove("hidden");
     } else {
       els.feedbackBanner.classList.add("hidden");
     }
 
     // Navigation buttons
-    els.prevQuestionBtn.disabled = idx === 0;
+    els.prevQuestionBtn.disabled = idx === 0 || session.survivalGameOver;
     const isLast = idx === session.items.length - 1;
-    els.nextBtnText.textContent = isLast ? "Finalizar y ver nota" : "Siguiente";
+    if (session.survivalGameOver) {
+      els.nextBtnText.textContent = "Ver nota y resumen final";
+    } else {
+      els.nextBtnText.textContent = isLast ? "Finalizar y ver nota" : "Siguiente";
+    }
 
+    updateSurvivalHud();
     updateNavigatorStates();
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   function selectOption(optIdx) {
-    if (!session || session.finished) return;
+    if (!session || session.finished || session.survivalGameOver) return;
     const idx = session.currentIndex;
-    if (session.config.mode === "practice" && session.answers[idx] !== null) {
-      return; // locked in practice mode
-    }
+    const item = session.items[idx];
+    const isImmediate = session.config.mode === "practice" || session.config.mode === "survival";
+
+    if (isImmediate && session.answers[idx] !== null) return;
+
     session.answers[idx] = optIdx;
+
+    if (isImmediate) {
+      const isRight = optIdx === item.correctDisplayIndex;
+      const { graduated } = recordQuestionOutcome(item.id, isRight);
+      if (graduated) session.graduatedMap[idx] = true;
+
+      if (session.config.mode === "survival") {
+        if (isRight) {
+          session.currentStreak += 1;
+          if (session.currentStreak > session.maxStreak) {
+            session.maxStreak = session.currentStreak;
+          }
+        } else {
+          session.currentStreak = 0;
+          session.livesLeft = Math.max(0, session.livesLeft - 1);
+          if (session.livesLeft === 0) {
+            session.survivalGameOver = true;
+            stopTimer();
+          }
+        }
+      }
+    }
+
     renderCurrentQuestion();
   }
 
   function requestFinishQuiz() {
     if (!session || session.finished) return;
-    const total = session.items.length;
+
+    if (session.config.mode === "survival") {
+      const answeredCount = session.answers.filter((a) => a !== null).length;
+      if (answeredCount === 0) {
+        stopTimer();
+        session = null;
+        showView("home");
+        return;
+      }
+      finishQuiz(false);
+      return;
+    }
+
     const unanswered = session.answers.filter((a) => a === null).length;
     const flagged = session.flags.size;
-
     const notes = [];
     if (unanswered > 0) {
       notes.push(`Tenés ${unanswered} pregunta${unanswered === 1 ? "" : "s"} sin responder.`);
@@ -703,6 +1032,38 @@
     session.finished = true;
     session.timedOut = Boolean(timedOut);
     session.elapsedSeconds = Math.floor((Date.now() - session.startedAt) / 1000);
+
+    const isSurvival = session.config.mode === "survival";
+
+    // In Survival mode, trim review/scoring to questions actually answered
+    if (isSurvival) {
+      const answeredItems = [];
+      const answeredVals = [];
+      session.items.forEach((item, idx) => {
+        if (session.answers[idx] !== null) {
+          answeredItems.push(item);
+          answeredVals.push(session.answers[idx]);
+        }
+      });
+      if (answeredItems.length > 0) {
+        session.items = answeredItems;
+        session.answers = answeredVals;
+      }
+
+      // Save best survival streak
+      const meta = loadMeta();
+      if (session.maxStreak > (meta.bestSurvivalStreak || 0)) {
+        meta.bestSurvivalStreak = session.maxStreak;
+        saveMeta(meta);
+      }
+    } else if (session.config.mode === "exam") {
+      // Record stats & cycle progress for all questions in exam mode
+      session.items.forEach((item, idx) => {
+        const ans = session.answers[idx];
+        const isRight = ans !== null && ans === item.correctDisplayIndex;
+        recordQuestionOutcome(item.id, isRight);
+      });
+    }
 
     const total = session.items.length;
     let correct = 0;
@@ -733,7 +1094,6 @@
       passed,
     };
 
-    // Save to history
     const history = loadHistory();
     history.unshift({
       id: Date.now(),
@@ -749,6 +1109,7 @@
       passed,
       passPercentage: session.config.passPercentage,
       elapsedSeconds: session.elapsedSeconds,
+      maxStreak: isSurvival ? session.maxStreak : undefined,
     });
     saveHistory(history);
     updateGlobalStats();
@@ -759,6 +1120,7 @@
 
   function renderResults() {
     const r = session.result;
+    const isSurvival = session.config.mode === "survival";
     const passPct = session.config.passPercentage;
     const passGradeStr = (passPct / 10).toFixed(1).replace(".", ",");
 
@@ -766,24 +1128,36 @@
     els.resultsHero.classList.add(r.passed ? "passed" : "failed");
 
     els.resGradeOutOf10.textContent = formatGrade10(r.ratio);
-    els.resStatusBadge.textContent = r.passed ? "¡APROBADO!" : "DESAPROBADO";
+    els.resStatusBadge.textContent = isSurvival
+      ? `RACHA MÁX: ${session.maxStreak}`
+      : r.passed
+      ? "¡APROBADO!"
+      : "DESAPROBADO";
     els.resPercentText.textContent = `${r.pctRounded}% de aciertos (${r.correct}/${r.total})`;
 
-    if (session.timedOut) {
+    if (isSurvival) {
+      els.resHeadline.textContent = session.survivalGameOver
+        ? `¡Fin de la partida! Alcanzaste una racha de ${session.maxStreak}`
+        : `Partida completada · Racha máxima de ${session.maxStreak}`;
+      els.resSubline.textContent = `Respondidas: ${r.total} preguntas · Récord histórico: ${loadMeta().bestSurvivalStreak || 0}.`;
+    } else if (session.timedOut) {
       els.resHeadline.textContent = r.passed
         ? "¡Tiempo cumplido — Aprobaste!"
         : "Se agotó el tiempo del examen";
+      els.resSubline.textContent = `Nota mínima configurada: ${passGradeStr} / 10 (${passPct}%).`;
     } else if (r.ratio === 1) {
       els.resHeadline.textContent = "¡Puntaje perfecto! Impecable";
+      els.resSubline.textContent = `Nota mínima configurada: ${passGradeStr} / 10 (${passPct}%).`;
     } else if (r.passed) {
       els.resHeadline.textContent = "¡Muy buen trabajo! Aprobaste el cuestionario";
+      els.resSubline.textContent = `Nota mínima configurada: ${passGradeStr} / 10 (${passPct}%).`;
     } else if (r.pctRounded >= passPct - 15) {
-      els.resHeadline.textContent = "¡Estuviste muy cerca! Repasá los errores";
+      els.resHeadline.textContent = "¡Estuviste muy cerca! Repasá las explicaciones abajo";
+      els.resSubline.textContent = `Tus errores se guardaron en "Mis Puntos Débiles". Mínimo requerido: ${passGradeStr} / 10 (${passPct}%).`;
     } else {
       els.resHeadline.textContent = "Seguí practicando para afianzar las normas";
+      els.resSubline.textContent = `Tus errores se guardaron en "Mis Puntos Débiles". Mínimo requerido: ${passGradeStr} / 10 (${passPct}%).`;
     }
-
-    els.resSubline.textContent = `Nota mínima configurada: ${passGradeStr} / 10 (${passPct}%).`;
 
     // Animate SVG grade ring
     els.gradeRingCircle.style.strokeDasharray = String(RING_CIRCUMFERENCE);
@@ -796,18 +1170,29 @@
 
     els.kpiCorrect.textContent = String(r.correct);
     els.kpiWrong.textContent = String(r.wrong);
-    els.kpiSkipped.textContent = String(r.skipped);
+    if (isSurvival) {
+      els.kpiSkipped.textContent = String(session.maxStreak);
+      els.kpiThirdLabel.textContent = "Racha máxima";
+    } else {
+      els.kpiSkipped.textContent = String(r.skipped);
+      els.kpiThirdLabel.textContent = "Sin responder";
+    }
     els.kpiTime.textContent = formatTime(session.elapsedSeconds);
 
-    // Retry wrong/skipped button
     const missedQuestions = session.items
       .filter((item, idx) => session.answers[idx] !== item.correctDisplayIndex)
-      .map((item) => DATA.questions.find((q) => q.id === item.id))
+      .map((item) => QUESTION_BY_ID.get(item.id))
       .filter(Boolean);
 
     if (missedQuestions.length > 0) {
       els.retryWrongBtn.classList.remove("hidden");
-      els.retryWrongLabel.textContent = `Practicar errores (${missedQuestions.length})`;
+      const retryText =
+        r.skipped > 0 && r.wrong > 0
+          ? `Practicar errores y sin responder (${missedQuestions.length})`
+          : r.wrong === 0
+          ? `Practicar sin responder (${missedQuestions.length})`
+          : `Practicar errores (${missedQuestions.length})`;
+      els.retryWrongLabel.textContent = retryText;
       els.retryWrongBtn.onclick = () => {
         startQuiz({
           ...session.config,
@@ -822,10 +1207,7 @@
       els.retryWrongBtn.classList.add("hidden");
     }
 
-    // Breakdown by category + image questions
     renderBreakdown();
-
-    // Update review filter counts & render list
     activeReviewFilter = "all";
     renderReviewFilters();
     renderReviewList();
@@ -833,8 +1215,6 @@
 
   function renderBreakdown() {
     const groups = [];
-
-    // Image questions summary if any present
     const imgIndices = session.items
       .map((item, idx) => (item.hasImage ? idx : -1))
       .filter((i) => i !== -1);
@@ -850,12 +1230,9 @@
       });
     }
 
-    // Per-category breakdown
     const byCat = new Map();
     session.items.forEach((item, idx) => {
-      if (!byCat.has(item.category)) {
-        byCat.set(item.category, { correct: 0, total: 0 });
-      }
+      if (!byCat.has(item.category)) byCat.set(item.category, { correct: 0, total: 0 });
       const stat = byCat.get(item.category);
       stat.total++;
       if (session.answers[idx] === item.correctDisplayIndex) stat.correct++;
@@ -876,7 +1253,6 @@
 
     els.breakdownCard.classList.remove("hidden");
     els.breakdownList.innerHTML = "";
-
     groups.forEach((g) => {
       const pct = Math.round((g.correct / g.total) * 100);
       const cls = pct >= session.config.passPercentage ? "high" : pct < 60 ? "low" : "";
@@ -948,7 +1324,6 @@
           : status === "wrong"
           ? "✕ Incorrecta"
           : "— Sin responder";
-
       const catShort = CATEGORY_MAP.get(item.category)?.short || "General";
 
       let mediaHtml = "";
@@ -992,6 +1367,16 @@
         })
         .join("");
 
+      const explHtml = item.explanation
+        ? `
+          <div class="rev-explanation">
+            <div class="rev-explanation-title">Explicación y normativa</div>
+            <p>${escapeHtml(item.explanation)}</p>
+            ${item.law ? `<span class="law-badge">📜 ${escapeHtml(item.law)}</span>` : ""}
+          </div>
+        `
+        : "";
+
       article.innerHTML = `
         <div class="rev-top">
           <div class="rev-badges">
@@ -1007,9 +1392,9 @@
         <div class="rev-options ${isImageGrid ? "rev-options-grid" : ""}">
           ${optsHtml}
         </div>
+        ${explHtml}
       `;
 
-      // Wire lightbox on review images
       article.querySelectorAll("img[data-zoom-src]").forEach((imgEl) => {
         imgEl.addEventListener("click", () => {
           openLightbox(imgEl.dataset.zoomSrc, imgEl.dataset.zoomAlt);
@@ -1020,17 +1405,114 @@
     });
   }
 
+  // ========== SIGNALS VISUAL GUIDE (OPCIÓN 5) ==========
+  function renderSignalsGuide() {
+    const signals = DATA.signals || [];
+    const counts = {
+      all: signals.length,
+      reglamentarias: signals.filter((s) => s.group === "reglamentarias").length,
+      preventivas: signals.filter((s) => s.group === "preventivas").length,
+      informativas: signals.filter((s) => s.group === "informativas").length,
+      situaciones: signals.filter((s) => s.group === "situaciones").length,
+    };
+
+    const filterTitles = {
+      all: `Todas (${counts.all})`,
+      reglamentarias: `Reglamentarias y Prohibitivas (${counts.reglamentarias})`,
+      preventivas: `Preventivas (${counts.preventivas})`,
+      informativas: `Informativas (${counts.informativas})`,
+      situaciones: `Demarcación y Cruces (${counts.situaciones})`,
+    };
+
+    els.signalsFilters.querySelectorAll(".filter-pill").forEach((btn) => {
+      const g = btn.dataset.group;
+      btn.textContent = filterTitles[g] || g;
+      btn.classList.toggle("active", g === activeSignalGroup);
+    });
+
+    const qNorm = normalizeText(signalSearchQuery.trim());
+    const filtered = signals.filter((sig) => {
+      const groupOk = activeSignalGroup === "all" || sig.group === activeSignalGroup;
+      if (!groupOk) return false;
+      if (!qNorm) return true;
+      const hay = normalizeText(`${sig.name} ${sig.groupLabel} ${sig.meaning}`);
+      return hay.includes(qNorm);
+    });
+
+    els.signalsGrid.innerHTML = "";
+    if (filtered.length === 0) {
+      els.signalsGrid.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <h3>No encontramos señales con "${escapeHtml(signalSearchQuery)}"</h3>
+          <p>Probá con otra palabra clave como "velocidad", "estacionar", "camiones" o "PARE".</p>
+        </div>
+      `;
+      return;
+    }
+
+    filtered.forEach((sig) => {
+      const card = document.createElement("article");
+      card.className = "signal-card";
+      const qRefs = sig.questionIds.map((id) => `#${id}`).join(", ");
+      const qCount = sig.questionIds.length;
+
+      card.innerHTML = `
+        <div class="signal-visual" data-zoom-src="${sig.image}" data-zoom-alt="${escapeHtml(sig.name)}" title="Clic para ampliar">
+          <img src="${sig.image}" alt="${escapeHtml(sig.name)}" class="kind-${sig.kind}" />
+        </div>
+        <div class="signal-top">
+          <h3 class="signal-name">${escapeHtml(sig.name)}</h3>
+          <span class="sg-badge sg-${sig.group}">${escapeHtml(sig.groupLabel)}</span>
+        </div>
+        <p class="signal-meaning">${escapeHtml(sig.meaning)}</p>
+        <div class="signal-footer">
+          <span class="signal-refs">Manual ${qRefs}</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-practice-signal="${sig.id}">
+            Practicar (${qCount})
+          </button>
+        </div>
+      `;
+
+      const visual = card.querySelector(".signal-visual");
+      visual.addEventListener("click", () => openLightbox(sig.image, `${sig.name} — ${sig.meaning}`));
+
+      const pracBtn = card.querySelector("[data-practice-signal]");
+      pracBtn.addEventListener("click", () => {
+        const qs = sig.questionIds.map((id) => QUESTION_BY_ID.get(id)).filter(Boolean);
+        if (qs.length === 0) return;
+        startQuiz({
+          title: `Señal: ${sig.name}`,
+          category: "images",
+          count: qs.length,
+          mode: "practice",
+          timeMinutes: 0,
+          passPercentage: 80,
+          avoidRepeat: false,
+          shuffleQuestions: false,
+          shuffleOptions: false,
+          onlyImages: true,
+          explicitQuestions: qs,
+        });
+      });
+
+      els.signalsGrid.appendChild(card);
+    });
+  }
+
   // ========== HISTORY VIEW ==========
   function renderHistory() {
     const history = loadHistory();
+    const weakCount = getWeakQuestionIds().length;
     els.clearHistoryBtn.disabled = history.length === 0;
+    els.resetWeakHistoryBtn.disabled = weakCount === 0;
+    els.resetWeakHistoryBtn.textContent = `Limpiar puntos débiles (${weakCount})`;
 
     if (history.length === 0) {
       els.historyOverview.innerHTML = "";
       els.historyList.innerHTML = `
         <div class="empty-state">
           <h3>Todavía no rendiste ningún cuestionario</h3>
-          <p>Completá un simulacro o una práctica y tus notas aparecerán registradas aquí.</p>
+          <p>Completá un simulacro, una práctica o el modo Supervivencia y tus notas aparecerán aquí.</p>
           <button type="button" class="btn btn-primary" id="emptyStartBtn">Empezar primer cuestionario</button>
         </div>
       `;
@@ -1063,10 +1545,16 @@
     `;
 
     els.historyList.innerHTML = "";
+    const modeMap = { exam: "Examen", practice: "Práctica", survival: "Supervivencia" };
     history.forEach((h) => {
       const row = document.createElement("div");
       row.className = "history-row";
-      const modeLbl = h.mode === "exam" ? "Examen" : "Práctica";
+      const modeLbl = modeMap[h.mode] || h.mode;
+      const extraInfo =
+        h.mode === "survival" && typeof h.maxStreak === "number"
+          ? `Racha máx: ${h.maxStreak}`
+          : `${h.passed ? "Aprobado" : "Desaprobado"} (mín. ${(h.passPercentage / 10).toFixed(1).replace(".", ",")})`;
+
       row.innerHTML = `
         <div class="history-main">
           <div class="history-grade ${h.passed ? "pass" : "fail"}">
@@ -1074,7 +1562,7 @@
           </div>
           <div>
             <div class="history-title">${escapeHtml(h.title)}</div>
-            <div class="history-sub">${formatDate(h.date)} · ${modeLbl} · ${h.passed ? "Aprobado" : "Desaprobado"} (mín. ${(h.passPercentage / 10).toFixed(1).replace(".", ",")})</div>
+            <div class="history-sub">${formatDate(h.date)} · ${modeLbl} · ${extraInfo}</div>
           </div>
         </div>
         <div class="history-right">
@@ -1088,10 +1576,76 @@
   }
 
   // ========== EVENT WIRING ==========
+  function setExactCount(rawVal) {
+    const available = getFilteredPool(config).length;
+    if (available === 0) return;
+    const n = parseInt(rawVal, 10);
+    if (Number.isNaN(n)) return;
+    config.count = Math.max(1, Math.min(n, available));
+    syncConfigUI();
+  }
+
+  function startWeakPointsQuiz() {
+    const weakIds = getWeakQuestionIds();
+    if (weakIds.length === 0) {
+      openConfirmModal(
+        "Sin puntos débiles todavía",
+        "Aún no tenés preguntas falladas guardadas. Cuando cometas un error en cualquier examen o práctica, se agregará automáticamente aquí para que puedas reforzarla.",
+        "Iniciar Simulacro de Examen",
+        () => {
+          startQuiz({
+            title: "Simulacro de Examen",
+            category: "all",
+            count: 30,
+            mode: "exam",
+            timeMinutes: 30,
+            passPercentage: 80,
+            avoidRepeat: true,
+            shuffleQuestions: true,
+            shuffleOptions: false,
+            onlyImages: false,
+            ensureMinImages: 5,
+          });
+        }
+      );
+      return;
+    }
+    const qs = weakIds.map((id) => QUESTION_BY_ID.get(id)).filter(Boolean);
+    startQuiz({
+      title: `Mis Puntos Débiles (${qs.length})`,
+      category: "weak",
+      count: "all",
+      mode: "practice",
+      timeMinutes: 0,
+      passPercentage: 80,
+      avoidRepeat: false,
+      shuffleQuestions: true,
+      shuffleOptions: false,
+      onlyImages: false,
+      explicitQuestions: qs,
+    });
+  }
+
   function initEvents() {
     // Top navigation
-    els.brandHomeBtn.addEventListener("click", () => guardLeaveActiveQuiz(() => showView("home")));
-    els.navHomeBtn.addEventListener("click", () => guardLeaveActiveQuiz(() => showView("home")));
+    els.brandHomeBtn.addEventListener("click", () =>
+      guardLeaveActiveQuiz(() => {
+        updateGlobalStats();
+        showView("home");
+      })
+    );
+    els.navHomeBtn.addEventListener("click", () =>
+      guardLeaveActiveQuiz(() => {
+        updateGlobalStats();
+        showView("home");
+      })
+    );
+    els.navSignalsBtn.addEventListener("click", () =>
+      guardLeaveActiveQuiz(() => {
+        renderSignalsGuide();
+        showView("signals");
+      })
+    );
     els.navHistoryBtn.addEventListener("click", () =>
       guardLeaveActiveQuiz(() => {
         renderHistory();
@@ -1099,7 +1653,22 @@
       })
     );
 
-    // Quick-start presets
+    // Cycle & weak strip buttons
+    els.resetCycleBtn.addEventListener("click", () => {
+      openConfirmModal(
+        "¿Reiniciar ciclo sin repetición?",
+        "Todas las 205 preguntas volverán a figurar como 'nuevas' para próximos cuestionarios. Tu historial de notas y puntos débiles NO se borrarán.",
+        "Reiniciar ciclo",
+        () => {
+          resetCurrentCycle();
+          updateGlobalStats();
+        }
+      );
+    });
+
+    els.stripWeakBtn.addEventListener("click", startWeakPointsQuiz);
+
+    // Quick-start presets (6 modes)
     document.querySelectorAll(".preset-card[data-preset]").forEach((card) => {
       card.addEventListener("click", () => {
         const preset = card.dataset.preset;
@@ -1111,10 +1680,25 @@
             mode: "exam",
             timeMinutes: 30,
             passPercentage: 80,
+            avoidRepeat: true,
             shuffleQuestions: true,
             shuffleOptions: false,
             onlyImages: false,
             ensureMinImages: 5,
+          });
+        } else if (preset === "blitz") {
+          startQuiz({
+            title: "Examen Relámpago (15 preg.)",
+            category: "all",
+            count: 15,
+            mode: "exam",
+            timeMinutes: 10,
+            passPercentage: 80,
+            avoidRepeat: true,
+            shuffleQuestions: true,
+            shuffleOptions: false,
+            onlyImages: false,
+            ensureMinImages: 3,
           });
         } else if (preset === "images") {
           startQuiz({
@@ -1124,19 +1708,43 @@
             mode: "practice",
             timeMinutes: 0,
             passPercentage: 80,
+            avoidRepeat: false,
             shuffleQuestions: true,
             shuffleOptions: false,
             onlyImages: true,
           });
-        } else if (preset === "full") {
+        } else if (preset === "weak") {
+          startWeakPointsQuiz();
+        } else if (preset === "survival") {
           startQuiz({
-            title: "Manual Completo (205 preguntas)",
+            title: "Supervivencia (3 vidas)",
             category: "all",
             count: "all",
+            mode: "survival",
+            timeMinutes: 0,
+            passPercentage: 80,
+            avoidRepeat: true,
+            shuffleQuestions: true,
+            shuffleOptions: false,
+            onlyImages: false,
+          });
+        } else if (preset === "unseen") {
+          let unseenPool = getUnseenInCycleQuestions();
+          if (unseenPool.length === 0) {
+            resetCurrentCycle();
+            updateGlobalStats();
+            unseenPool = DATA.questions.slice();
+          }
+          const take = Math.min(25, unseenPool.length);
+          startQuiz({
+            title: `Preguntas Nuevas (${take})`,
+            category: "unseen",
+            count: take,
             mode: "exam",
             timeMinutes: 0,
             passPercentage: 80,
-            shuffleQuestions: false,
+            avoidRepeat: true,
+            shuffleQuestions: true,
             shuffleOptions: false,
             onlyImages: false,
           });
@@ -1150,6 +1758,31 @@
       if (!btn || btn.disabled) return;
       config.count = btn.dataset.count === "all" ? "all" : Number(btn.dataset.count);
       syncConfigUI();
+    });
+
+    els.countMinusBtn.addEventListener("click", () => {
+      const cur = parseInt(els.customCountInput.value, 10) || 1;
+      setExactCount(cur - 1);
+    });
+
+    els.countPlusBtn.addEventListener("click", () => {
+      const cur = parseInt(els.customCountInput.value, 10) || 0;
+      setExactCount(cur + 1);
+    });
+
+    els.customCountInput.addEventListener("change", () => {
+      setExactCount(els.customCountInput.value);
+    });
+
+    els.customCountInput.addEventListener("input", () => {
+      const raw = els.customCountInput.value;
+      if (!raw) return;
+      const n = parseInt(raw, 10);
+      const max = getFilteredPool(config).length;
+      if (!Number.isNaN(n) && n >= 1 && n <= max) {
+        config.count = n;
+        syncConfigUI();
+      }
     });
 
     els.modeSegmented.addEventListener("click", (e) => {
@@ -1170,6 +1803,11 @@
       const btn = e.target.closest(".choice-chip");
       if (!btn) return;
       config.passPercentage = Number(btn.dataset.pass);
+      syncConfigUI();
+    });
+
+    els.avoidRepeatToggle.addEventListener("change", () => {
+      config.avoidRepeat = els.avoidRepeatToggle.checked;
       syncConfigUI();
     });
 
@@ -1201,7 +1839,12 @@
     });
 
     // Quiz controls
-    els.quitQuizBtn.addEventListener("click", () => guardLeaveActiveQuiz(() => showView("home")));
+    els.quitQuizBtn.addEventListener("click", () =>
+      guardLeaveActiveQuiz(() => {
+        updateGlobalStats();
+        showView("home");
+      })
+    );
     els.finishQuizTopBtn.addEventListener("click", requestFinishQuiz);
 
     els.flagQuestionBtn.addEventListener("click", () => {
@@ -1213,13 +1856,17 @@
     });
 
     els.prevQuestionBtn.addEventListener("click", () => {
-      if (!session || session.currentIndex <= 0) return;
+      if (!session || session.currentIndex <= 0 || session.survivalGameOver) return;
       session.currentIndex--;
       renderCurrentQuestion();
     });
 
     els.nextQuestionBtn.addEventListener("click", () => {
       if (!session) return;
+      if (session.survivalGameOver) {
+        finishQuiz(false);
+        return;
+      }
       if (session.currentIndex < session.items.length - 1) {
         session.currentIndex++;
         renderCurrentQuestion();
@@ -1233,10 +1880,17 @@
       if (!session) return;
       const prevCfg = { ...session.config };
       delete prevCfg.explicitQuestions;
+      if (prevCfg.category === "weak" && getWeakQuestionIds().length === 0) {
+        showView("home");
+        return;
+      }
       startQuiz(prevCfg);
     });
 
-    els.backToHomeBtn.addEventListener("click", () => showView("home"));
+    els.backToHomeBtn.addEventListener("click", () => {
+      updateGlobalStats();
+      showView("home");
+    });
 
     els.reviewFilters.addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-pill");
@@ -1246,8 +1900,53 @@
       renderReviewList();
     });
 
+    // Signals Guide controls
+    els.signalsQuizBtn.addEventListener("click", () => {
+      startQuiz({
+        title: "Señales e Imágenes (27)",
+        category: "images",
+        count: "all",
+        mode: "practice",
+        timeMinutes: 0,
+        passPercentage: 80,
+        avoidRepeat: false,
+        shuffleQuestions: true,
+        shuffleOptions: false,
+        onlyImages: true,
+      });
+    });
+
+    els.signalsSearchInput.addEventListener("input", () => {
+      signalSearchQuery = els.signalsSearchInput.value;
+      renderSignalsGuide();
+    });
+
+    els.signalsFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      activeSignalGroup = btn.dataset.group;
+      renderSignalsGuide();
+    });
+
     // History actions
-    els.historyNewQuizBtn.addEventListener("click", () => showView("home"));
+    els.historyNewQuizBtn.addEventListener("click", () => {
+      updateGlobalStats();
+      showView("home");
+    });
+
+    els.resetWeakHistoryBtn.addEventListener("click", () => {
+      openConfirmModal(
+        "¿Limpiar lista de puntos débiles?",
+        "Se reiniciará tu lista de preguntas difíciles. Tus notas del historial no se borrarán.",
+        "Limpiar puntos débiles",
+        () => {
+          clearAllWeakFlags();
+          updateGlobalStats();
+          renderHistory();
+        }
+      );
+    });
+
     els.clearHistoryBtn.addEventListener("click", () => {
       openConfirmModal(
         "¿Borrar historial de notas?",
@@ -1277,7 +1976,7 @@
       if (e.target === els.lightboxModal) closeLightbox();
     });
 
-    // Keyboard shortcuts during quiz & modals
+    // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
       if (!els.lightboxModal.classList.contains("hidden")) {
         if (e.key === "Escape") closeLightbox();
@@ -1300,12 +1999,14 @@
         const idx = Number(key) - 1;
         if (idx < maxOpts) selectOption(idx);
       } else if (e.key === "ArrowRight") {
-        if (session.currentIndex < session.items.length - 1) {
+        if (session.survivalGameOver) {
+          finishQuiz(false);
+        } else if (session.currentIndex < session.items.length - 1) {
           session.currentIndex++;
           renderCurrentQuestion();
         }
       } else if (e.key === "ArrowLeft") {
-        if (session.currentIndex > 0) {
+        if (!session.survivalGameOver && session.currentIndex > 0) {
           session.currentIndex--;
           renderCurrentQuestion();
         }
@@ -1314,8 +2015,7 @@
   }
 
   // ========== BOOTSTRAP ==========
-  renderCategoryPills();
-  syncConfigUI();
   updateGlobalStats();
+  renderSignalsGuide();
   initEvents();
 })();

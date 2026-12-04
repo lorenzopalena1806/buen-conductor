@@ -5,6 +5,7 @@ window.QUIZ_DATA = {
     "subtitle": "Municipalidad de Córdoba — Normativas de Tránsito Vigentes",
     "totalQuestions": 205,
     "imageQuestions": 27,
+    "signalsCount": 25,
     "passPercentage": 80
   },
   "categories": [
@@ -54,6 +55,313 @@ window.QUIZ_DATA = {
       "short": "Taxi y Remis"
     }
   ],
+  "signals": [
+    {
+      "id": "pare",
+      "name": "PARE",
+      "group": "reglamentarias",
+      "groupLabel": "Reglamentaria",
+      "image": "assets/images/q009.png",
+      "kind": "sign",
+      "meaning": "Obliga a detener totalmente el vehículo antes de la línea de detención y ceder el paso a todos los vehículos que circulan por la vía transversal. Hace perder la prioridad de mano derecha.",
+      "questionIds": [
+        6,
+        9,
+        51
+      ]
+    },
+    {
+      "id": "vel_max_40",
+      "name": "Velocidad máxima 40 km/h",
+      "group": "reglamentarias",
+      "groupLabel": "Reglamentaria",
+      "image": "assets/images/q082.png",
+      "kind": "sign",
+      "meaning": "Indica que no se debe superar los 40 km/h en el tramo señalizado, incluso si se circula por una avenida donde la máxima general es 60 km/h.",
+      "questionIds": [
+        53,
+        82
+      ]
+    },
+    {
+      "id": "vel_max_60",
+      "name": "Velocidad máxima 60 km/h",
+      "group": "reglamentarias",
+      "groupLabel": "Reglamentaria",
+      "image": "assets/images/q132.png",
+      "kind": "sign",
+      "meaning": "Establece el límite máximo de velocidad de circulación en 60 km/h (límite general en avenidas de la Ciudad de Córdoba).",
+      "questionIds": [
+        132
+      ]
+    },
+    {
+      "id": "vel_min_35",
+      "name": "Velocidad mínima 35 km/h",
+      "group": "reglamentarias",
+      "groupLabel": "Reglamentaria",
+      "image": "assets/images/q130.png",
+      "kind": "sign",
+      "meaning": "Señal circular azul con borde rojo que fija la velocidad mínima a la que deben circular los vehículos (35 km/h) para no entorpecer el flujo vehicular.",
+      "questionIds": [
+        53,
+        130
+      ]
+    },
+    {
+      "id": "prohibido_estacionar",
+      "name": "Prohibido estacionar",
+      "group": "reglamentarias",
+      "groupLabel": "Prohibitiva",
+      "image": "assets/images/q059.png",
+      "kind": "sign",
+      "meaning": "Prohíbe dejar el vehículo estacionado, pero SÍ permite la detención breve para ascenso/descenso de pasajeros o carga/descarga con permanencia del conductor dentro del vehículo.",
+      "questionIds": [
+        58,
+        59
+      ]
+    },
+    {
+      "id": "prohibido_estacionar_detenerse",
+      "name": "Prohibido estacionar y detenerse",
+      "group": "reglamentarias",
+      "groupLabel": "Prohibitiva",
+      "image": "assets/images/q058_b.png",
+      "kind": "sign",
+      "meaning": "La doble barra cruzada indica prohibición absoluta: no se puede estacionar ni tampoco detener el vehículo siquiera momentáneamente.",
+      "questionIds": [
+        58
+      ]
+    },
+    {
+      "id": "prohibido_adelantar",
+      "name": "Prohibido adelantarse",
+      "group": "reglamentarias",
+      "groupLabel": "Prohibitiva",
+      "image": "assets/images/q133.png",
+      "kind": "sign",
+      "meaning": "Prohíbe el sobrepaso o adelantamiento entre vehículos en ese tramo de la vía.",
+      "questionIds": [
+        133
+      ]
+    },
+    {
+      "id": "prohibido_automovil",
+      "name": "Prohibición de circular automóviles",
+      "group": "reglamentarias",
+      "groupLabel": "Prohibitiva",
+      "image": "assets/images/q134.png",
+      "kind": "sign",
+      "meaning": "Prohíbe la circulación de automóviles por la arteria o sector señalizado.",
+      "questionIds": [
+        134
+      ]
+    },
+    {
+      "id": "prohibido_giro_der",
+      "name": "Prohibido girar a la derecha",
+      "group": "reglamentarias",
+      "groupLabel": "Prohibitiva",
+      "image": "assets/images/q153.png",
+      "kind": "sign",
+      "meaning": "Señal reglamentaria de prohibición (círculo con borde y barra diagonal roja) que impide efectuar el giro hacia la derecha.",
+      "questionIds": [
+        153
+      ]
+    },
+    {
+      "id": "prohibido_camiones",
+      "name": "Prohibición de circular camiones",
+      "group": "reglamentarias",
+      "groupLabel": "Prohibitiva",
+      "image": "assets/images/q164.png",
+      "kind": "sign",
+      "meaning": "Impide el tránsito de camiones y transporte pesado de carga por la vía señalizada.",
+      "questionIds": [
+        164
+      ]
+    },
+    {
+      "id": "peso_max_5_5t",
+      "name": "Limitación de peso (5,5 toneladas)",
+      "group": "reglamentarias",
+      "groupLabel": "Prohibitiva",
+      "image": "assets/images/q165.png",
+      "kind": "sign",
+      "meaning": "Prohíbe circular a camiones cuyo peso total (vehículo más carga) exceda las 5,5 toneladas.",
+      "questionIds": [
+        165
+      ]
+    },
+    {
+      "id": "calzada_resbaladiza",
+      "name": "Calzada resbaladiza",
+      "group": "preventivas",
+      "groupLabel": "Preventiva",
+      "image": "assets/images/q131.png",
+      "kind": "sign",
+      "meaning": "Advierte que el pavimento puede tornarse resbaladizo (por lluvia, barro, aceite o superficie lisa). Exige reducir velocidad y evitar frenadas bruscas.",
+      "questionIds": [
+        131
+      ]
+    },
+    {
+      "id": "encrucijada",
+      "name": "Encrucijada / Cruce de vías",
+      "group": "preventivas",
+      "groupLabel": "Preventiva",
+      "image": "assets/images/q136.png",
+      "kind": "sign",
+      "meaning": "Señal preventiva (rombo amarillo) que advierte la proximidad de un cruce o intersección con otra vía. Disminuir la velocidad a máximo 30 km/h.",
+      "questionIds": [
+        136
+      ]
+    },
+    {
+      "id": "estacionamiento_permitido",
+      "name": "Estacionamiento permitido (E)",
+      "group": "informativas",
+      "groupLabel": "Informativa / Permiso",
+      "image": "assets/images/q124_c.png",
+      "kind": "sign",
+      "meaning": "Habilita expresamente el estacionamiento en el sector señalizado (por ejemplo, autorizando estacionar sobre mano izquierda en una calle de sentido único).",
+      "questionIds": [
+        124
+      ]
+    },
+    {
+      "id": "puesto_sanitario",
+      "name": "Proximidad de puesto sanitario",
+      "group": "informativas",
+      "groupLabel": "Informativa",
+      "image": "assets/images/q135.png",
+      "kind": "sign",
+      "meaning": "Señal informativa azul con cruz roja que indica la cercanía de un puesto sanitario, hospital o centro de primeros auxilios.",
+      "questionIds": [
+        135
+      ]
+    },
+    {
+      "id": "orientacion_destinos",
+      "name": "Señal de orientación de destinos",
+      "group": "informativas",
+      "groupLabel": "Informativa",
+      "image": "assets/images/q137.png",
+      "kind": "sign",
+      "meaning": "Informa los destinos, barrios o puntos de interés que se encuentran siguiendo o girando desde la vía por la que se circula (no obliga a tomar ese rumbo).",
+      "questionIds": [
+        137
+      ]
+    },
+    {
+      "id": "triangulo_ceda_paso",
+      "name": "Triángulo de Ceda el Paso en calzada",
+      "group": "situaciones",
+      "groupLabel": "Demarcación horizontal",
+      "image": "assets/images/q022.png",
+      "kind": "diagram",
+      "meaning": "El triángulo invertido pintado en el pavimento indica la obligación de ceder el paso a los vehículos que circulan por la vía transversal.",
+      "questionIds": [
+        22
+      ]
+    },
+    {
+      "id": "cruce_con_pare",
+      "name": "Intersección con señal PARE",
+      "group": "situaciones",
+      "groupLabel": "Situación de cruce",
+      "image": "assets/images/q006.png",
+      "kind": "diagram",
+      "meaning": "Al enfrentar una señal PARE, el vehículo rojo debe detenerse obligatoriamente y ceder el paso a todos los vehículos de la vía transversal (tanto amarillo como verde).",
+      "questionIds": [
+        6
+      ]
+    },
+    {
+      "id": "cruce_ceda_paso",
+      "name": "Intersección con señal Ceda el Paso",
+      "group": "situaciones",
+      "groupLabel": "Situación de cruce",
+      "image": "assets/images/q034.png",
+      "kind": "diagram",
+      "meaning": "La señal triangular 'Ceda el paso' obliga al vehículo rojo a detenerse si es necesario y ceder el paso a ambos vehículos que cruzan por la transversal.",
+      "questionIds": [
+        34
+      ]
+    },
+    {
+      "id": "prioridad_derecha",
+      "name": "Prioridad de mano derecha sin señalizar",
+      "group": "situaciones",
+      "groupLabel": "Situación de cruce",
+      "image": "assets/images/q023.png",
+      "kind": "diagram",
+      "meaning": "En una esquina sin semáforo, señales ni agente de tránsito, tiene prioridad absoluta quien aparece por la derecha (en el gráfico, el auto rojo).",
+      "questionIds": [
+        23
+      ]
+    },
+    {
+      "id": "prioridad_peaton",
+      "name": "Prioridad peatonal en cruce no semaforizado",
+      "group": "situaciones",
+      "groupLabel": "Situación de cruce",
+      "image": "assets/images/q024.png",
+      "kind": "diagram",
+      "meaning": "Cuando un peatón tiene intención de cruzar por la senda peatonal en un cruce no semaforizado, goza de prioridad absoluta sobre el vehículo.",
+      "questionIds": [
+        24
+      ]
+    },
+    {
+      "id": "carril_derecho",
+      "name": "Circulación por carril derecho",
+      "group": "situaciones",
+      "groupLabel": "Circulación",
+      "image": "assets/images/q025.png",
+      "kind": "diagram",
+      "meaning": "En calzadas de dos carriles por sentido se debe transitar por el carril derecho; el izquierdo queda reservado únicamente para adelantamientos.",
+      "questionIds": [
+        25
+      ]
+    },
+    {
+      "id": "prohibido_adelantar_esquina",
+      "name": "Prohibición de adelantar en intersecciones",
+      "group": "situaciones",
+      "groupLabel": "Circulación",
+      "image": "assets/images/q029.png",
+      "kind": "diagram",
+      "meaning": "Está prohibido adelantarse a otro vehículo (como un ómnibus) dentro de una intersección o esquina.",
+      "questionIds": [
+        29
+      ]
+    },
+    {
+      "id": "semaforo_flecha_verde",
+      "name": "Semáforo rojo con flecha verde de giro",
+      "group": "situaciones",
+      "groupLabel": "Semáforo",
+      "image": "assets/images/q036.png",
+      "kind": "diagram",
+      "meaning": "Si el semáforo principal está en rojo pero la flecha verde de giro a la derecha está encendida, quien ocupa ese carril debe girar obligatoriamente a la derecha.",
+      "questionIds": [
+        36
+      ]
+    },
+    {
+      "id": "semaforo_sin_flecha_izq",
+      "name": "Giro izquierdo prohibido sin flecha verde",
+      "group": "situaciones",
+      "groupLabel": "Semáforo",
+      "image": "assets/images/q077.png",
+      "kind": "diagram",
+      "meaning": "En una intersección semaforizada de doble sentido sin flecha verde de giro izquierdo, está prohibido doblar a la izquierda aunque la luz esté en verde.",
+      "questionIds": [
+        77
+      ]
+    }
+  ],
   "questions": [
     {
       "id": 1,
@@ -75,7 +383,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La luz amarilla intermitente advierte un cruce o tramo que exige reducir la velocidad y extremar la precaución antes de avanzar."
     },
     {
       "id": 2,
@@ -93,7 +403,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En toda rotonda tiene prioridad quien ya circula dentro de ella (y quien egresa) por sobre el vehículo que intenta ingresar."
     },
     {
       "id": 3,
@@ -115,7 +427,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La banda de detención es la línea transversal ancha pintada en la calzada antes de la cual el vehículo debe frenar por completo sin invadir el cruce ni la senda peatonal."
     },
     {
       "id": 4,
@@ -137,7 +451,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La doble línea continua (amarilla o blanca) en curvas o pendientes prohíbe de forma absoluta el adelantamiento por visibilidad reducida."
     },
     {
       "id": 5,
@@ -159,7 +475,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La velocidad máxima permitida para atravesar intersecciones no semaforizadas (incluso en avenidas) es de 30 km/h."
     },
     {
       "id": 6,
@@ -178,6 +496,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 0,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El auto rojo tiene una señal de PARE a su frente: pierde la prioridad de paso y debe detenerse totalmente para ceder el paso tanto al auto verde como al amarillo.",
       "image": {
         "src": "assets/images/q006.png",
         "kind": "diagram",
@@ -204,7 +524,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Aunque el semáforo esté en verde, está prohibido ingresar a una bocacalle si el tránsito detenido del otro lado impide despejarla."
     },
     {
       "id": 8,
@@ -222,7 +544,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Cuando no hay semáforo ni agente de tránsito regulando el cruce, el peatón goza de prioridad absoluta en la senda peatonal."
     },
     {
       "id": 9,
@@ -245,6 +569,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 0,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La señal octogonal roja de PARE obliga a detener el vehículo en forma total antes de la línea de detención y reanudar solo cuando no haya riesgo.",
       "image": {
         "src": "assets/images/q009.png",
         "kind": "sign",
@@ -271,7 +597,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En avenidas de la Ciudad de Córdoba el límite máximo general de velocidad es de 60 km/h, salvo señalización específica en contrario."
     },
     {
       "id": 11,
@@ -289,7 +617,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Al girar en una esquina semaforizada, el vehículo debe detenerse y ceder siempre el paso a los peatones que cruzan habilitados con luz verde."
     },
     {
       "id": 12,
@@ -311,7 +641,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Para girar en una esquina se debe accionar la luz de giro y ubicarse en el carril correspondiente con una antelación mínima de 30 metros."
     },
     {
       "id": 13,
@@ -333,7 +665,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Las indicaciones de un inspector o agente de tránsito prevalecen siempre sobre los semáforos y demás señales viales."
     },
     {
       "id": 14,
@@ -355,7 +689,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Todo cambio de trayectoria o de carril, incluido el retorno al carril derecho tras un adelantamiento, debe señalizarse obligatoriamente con el guiño."
     },
     {
       "id": 15,
@@ -377,7 +713,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En cruces no semaforizados, todo conductor tiene la obligación permanente de ceder el paso a los peatones que inician el cruce de la calzada."
     },
     {
       "id": 16,
@@ -399,7 +737,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La luz de giro izquierda advierte al vehículo que viene detrás que no es seguro adelantarse (por ejemplo, porque se aproxima tránsito de frente)."
     },
     {
       "id": 17,
@@ -417,7 +757,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Está prohibido circular montado sobre las líneas demarcatorias de carriles; debe transitarse siempre por el centro del carril."
     },
     {
       "id": 18,
@@ -439,7 +781,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Las líneas discontinuas (de trazos) habilitan el cambio de carril o el sobrepaso siempre que la maniobra pueda realizarse con seguridad."
     },
     {
       "id": 19,
@@ -461,7 +805,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La luz roja intermitente del semáforo equivale a una señal de PARE: obliga a detener la marcha y verificar que el cruce esté libre antes de continuar."
     },
     {
       "id": 20,
@@ -479,7 +825,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Circular conduciendo un automotor exige portar en todo momento la licencia de conducir habilitante y vigente."
     },
     {
       "id": 21,
@@ -501,7 +849,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Donde no existe vereda, el peatón debe caminar fuera de la calzada y en sentido contrario a los vehículos para poder verlos de frente."
     },
     {
       "id": 22,
@@ -524,6 +874,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 2,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El triángulo invertido demarcado sobre el pavimento corresponde a la señal horizontal de 'Ceda el paso'.",
       "image": {
         "src": "assets/images/q022.png",
         "kind": "diagram",
@@ -551,6 +903,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 0,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Sin señales, semáforos ni agente, rige la prioridad de paso de la mano derecha: el auto rojo se presenta por la derecha del amarillo.",
       "image": {
         "src": "assets/images/q023.png",
         "kind": "diagram",
@@ -578,6 +932,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En un cruce no semaforizado, el peatón que manifiesta intención de cruzar por la senda peatonal tiene prioridad absoluta sobre el automóvil.",
       "image": {
         "src": "assets/images/q024.png",
         "kind": "diagram",
@@ -605,6 +961,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 2,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En vías multicarril del mismo sentido se debe circular por el carril derecho y reservar el izquierdo únicamente para maniobras de adelantamiento.",
       "image": {
         "src": "assets/images/q025.png",
         "kind": "diagram",
@@ -631,7 +989,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Regla general de prioridad: en toda esquina sin señalizar tiene prioridad el vehículo que se aproxima por la mano derecha."
     },
     {
       "id": 27,
@@ -653,7 +1013,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Está prohibido adelantarse en intersecciones y en pasos peatonales o sus proximidades; de las opciones citadas, solo en rotondas está permitido."
     },
     {
       "id": 28,
@@ -671,7 +1033,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Las líneas continuas pintadas en la calzada funcionan como un muro virtual y prohíben traspasarlas para cambiar de carril."
     },
     {
       "id": 29,
@@ -694,6 +1058,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En el gráfico el automóvil intenta sobrepasar al ómnibus dentro de una intersección, maniobra expresamente prohibida por el Código de Tránsito.",
       "image": {
         "src": "assets/images/q029.png",
         "kind": "diagram",
@@ -720,7 +1086,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El adelantamiento por la derecha solo se permite en vías de dos o más carriles del mismo sentido cuando la fila del carril izquierdo está detenida (nunca por la banquina)."
     },
     {
       "id": 31,
@@ -738,7 +1106,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Las flechas direccionales pintadas sobre el carril son de cumplimiento obligatorio: si indica solo giro a la derecha, es obligatorio girar."
     },
     {
       "id": 32,
@@ -756,7 +1126,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En la jerarquía vial, las órdenes directas del agente de tránsito tienen máxima prioridad por encima de semáforos y señales fijas."
     },
     {
       "id": 33,
@@ -778,7 +1150,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La bicicleta es un vehículo más en la vía pública y goza de la misma prioridad de mano derecha en las intersecciones."
     },
     {
       "id": 34,
@@ -801,6 +1175,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El auto rojo enfrenta la señal triangular de 'Ceda el paso', por lo que debe detenerse y ceder el paso tanto al auto verde como al amarillo.",
       "image": {
         "src": "assets/images/q034.png",
         "kind": "diagram",
@@ -823,7 +1199,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "No existe plazo de gracia para circular con la Inspección Técnica Vehicular (I.T.V.) vencida: está prohibido en todos los casos."
     },
     {
       "id": 36,
@@ -846,6 +1224,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Cuando la luz principal está roja pero la flecha verde de giro a la derecha está encendida, quien se ubica en ese carril debe girar obligatoriamente a la derecha.",
       "image": {
         "src": "assets/images/q036.png",
         "kind": "diagram",
@@ -872,7 +1252,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.216 (Alcoholemia)",
+      "explanation": "Ante un control o infracción, el conductor tiene la obligación legal de someterse a la prueba de alcoholemia requerida por la autoridad de tránsito."
     },
     {
       "id": 38,
@@ -894,7 +1276,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La prioridad de paso de policía, bomberos y ambulancias rige únicamente cuando circulan en servicio de urgencia con balizas y sirenas activadas."
     },
     {
       "id": 39,
@@ -916,7 +1300,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La banquina está reservada exclusivamente para emergencias o detenciones forzosas; no debe usarse para circular ni facilitar sobrepasos."
     },
     {
       "id": 40,
@@ -926,7 +1312,7 @@ window.QUIZ_DATA = {
       "options": [
         {
           "letter": "a",
-          "text": "El costado derecho, atento al sentido de circulación, y a no menos de 5 m de la se nda peatonal demarcada o imaginaria."
+          "text": "El costado derecho, atento al sentido de circulación, y a no menos de 5 m de la senda peatonal demarcada o imaginaria."
         },
         {
           "letter": "b",
@@ -938,7 +1324,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Sin señalización en contrario, debe estacionarse sobre el costado derecho según el sentido de circulación y dejando al menos 5 metros libres desde la senda peatonal."
     },
     {
       "id": 41,
@@ -960,7 +1348,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Las luces altas solo se emplean de forma excepcional y deben bajarse a luz baja al cruzarse con vehículos de frente o al acercarse al que circula delante."
     },
     {
       "id": 42,
@@ -978,7 +1368,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Las luces de giro deben utilizarse obligatoriamente en todo cambio de carril, tanto de día como de noche."
     },
     {
       "id": 43,
@@ -996,7 +1388,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El uso de telefonía manual durante la conducción distrae al conductor y está prohibido por la normativa vigente."
     },
     {
       "id": 44,
@@ -1018,7 +1412,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.151 (Cinturón de Seguridad)",
+      "explanation": "En la Ciudad de Córdoba los menores de 10 años deben viajar obligatoriamente en el asiento trasero y sujetos con el cinturón de seguridad."
     },
     {
       "id": 45,
@@ -1040,7 +1436,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.151 (Cinturón de Seguridad)",
+      "explanation": "El cinturón de seguridad es obligatorio para absolutamente todos los ocupantes del vehículo mientras esté en movimiento."
     },
     {
       "id": 46,
@@ -1062,7 +1460,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Las chapas patentes deben ir fijas en el lugar reglamentario, limpias y perfectamente legibles; no pueden llevarse sueltas en el parabrisas o luneta."
     },
     {
       "id": 47,
@@ -1084,7 +1484,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Los automóviles particulares radicados en Córdoba con más de 2 años de antigüedad deben realizar la I.T.V. y renovarla anualmente."
     },
     {
       "id": 48,
@@ -1106,7 +1508,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En zonas escolares, deportivas o de gran concurrencia de público la velocidad máxima precautoria es de 30 km/h."
     },
     {
       "id": 49,
@@ -1124,7 +1528,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En las rotondas tiene prioridad el vehículo que circula y egresa de la misma frente a quien intenta ingresar."
     },
     {
       "id": 50,
@@ -1146,7 +1552,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Una luz roja intermitente advierte peligro e impone detención total; solo se puede reanudar la marcha al comprobar ausencia total de riesgo."
     },
     {
       "id": 51,
@@ -1169,6 +1577,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La prioridad de mano derecha cede frente a señalización específica que ordene lo contrario, como la señal de PARE.",
       "image": {
         "src": "assets/images/q051.png",
         "kind": "sign",
@@ -1191,7 +1601,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Las líneas blancas continuas separan carriles del mismo sentido y prohíben terminantemente cambiar de carril."
     },
     {
       "id": 53,
@@ -1219,7 +1631,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": true
+      "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La señal circular blanca con borde rojo y '40 Km/h' (opción A) indica velocidad máxima; la circular azul con '35 Km/h' (opción B) indica velocidad mínima."
     },
     {
       "id": 54,
@@ -1241,7 +1655,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En calles comunes de la Ciudad de Córdoba la velocidad máxima permitida es de 40 km/h."
     },
     {
       "id": 55,
@@ -1263,7 +1679,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Al aproximarse y cruzar una intersección sin semáforo, la velocidad no debe superar los 30 km/h."
     },
     {
       "id": 56,
@@ -1285,7 +1703,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La prioridad de paso de la mano derecha se pierde cuando se desemboca desde una calle de tierra hacia una vía pavimentada."
     },
     {
       "id": 57,
@@ -1307,7 +1727,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En arterias con semáforos sincronizados, el límite máximo de circulación es la velocidad fijada para la onda verde."
     },
     {
       "id": 58,
@@ -1335,7 +1757,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": true
+      "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La letra 'E' tachada con una sola barra (opción A) prohíbe estacionar; con doble barra en cruz (opción B) prohíbe de forma absoluta estacionar y detenerse."
     },
     {
       "id": 59,
@@ -1354,6 +1778,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La señal de 'Prohibido estacionar' (una barra) impide estacionar, pero permite la detención breve para ascenso/descenso o carga/descarga con el conductor dentro del vehículo.",
       "image": {
         "src": "assets/images/q059.png",
         "kind": "sign",
@@ -1376,7 +1802,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Toda vía que no cuente con señalización de sentido único obligatorio debe considerarse de doble sentido de circulación (doble mano)."
     },
     {
       "id": 61,
@@ -1398,7 +1826,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Para avisar al conductor de atrás que no conviene adelantarse porque viene tránsito de frente, se enciende la luz de giro izquierda."
     },
     {
       "id": 62,
@@ -1420,7 +1850,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En cruces no semaforizados, si ocurre un accidente sobre la senda peatonal (demarcada o imaginaria), la normativa presume responsable al conductor."
     },
     {
       "id": 63,
@@ -1438,7 +1870,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Está prohibido utilizar la banquina para adelantarse o evitar congestionamientos de tránsito."
     },
     {
       "id": 64,
@@ -1460,7 +1894,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El adelantamiento está prohibido en esquinas, puentes, túneles y curvas; sí está permitido en vías multicarril del mismo sentido."
     },
     {
       "id": 65,
@@ -1482,7 +1918,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La luz de giro derecha indica al vehículo que pretende sobrepasarnos que la vía delantera está libre y puede adelantarse sin riesgo."
     },
     {
       "id": 66,
@@ -1504,7 +1942,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El peatón debe cruzar siempre por la senda peatonal o, si no estuviera pintada, por la prolongación imaginaria de la vereda en la esquina."
     },
     {
       "id": 67,
@@ -1522,7 +1962,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Cuando existen pasarelas aéreas o pasos subterráneos peatonales, su uso es obligatorio para los peatones."
     },
     {
       "id": 68,
@@ -1548,7 +1990,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 3,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Un conductor particular debe portar licencia, cédula del vehículo, seguro vigente e I.T.V. si corresponde; la libreta de salud no es requerida."
     },
     {
       "id": 69,
@@ -1570,7 +2014,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Los vehículos propulsados a G.N.C. deben llevar obligatoriamente la documentación habilitante del equipo y la tarjeta de revisión anual vigente."
     },
     {
       "id": 70,
@@ -1588,7 +2034,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Tener la I.T.V. aprobada no autoriza a circular sin elementos de seguridad activa como el paragolpes; el vehículo puede ser removido de la vía pública."
     },
     {
       "id": 71,
@@ -1610,7 +2058,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.216 (Alcoholemia)",
+      "explanation": "Según la normativa evaluada en esta Guía (Ord. 10.216), el límite máximo para conductores particulares mayores de 21 años en Córdoba figura en 0,4 gr/l."
     },
     {
       "id": 72,
@@ -1632,7 +2082,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.216 (Alcoholemia)",
+      "explanation": "Conducir bajo los efectos del alcohol es causal directa de retención de la licencia de conducir por parte de la autoridad de control."
     },
     {
       "id": 73,
@@ -1654,7 +2106,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El giro en 'U' para retomar sentido contrario está prohibido en todos los casos dentro del ejido urbano."
     },
     {
       "id": 74,
@@ -1676,7 +2130,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Circular sin ambas chapas patentes impide identificar el vehículo y habilita a la autoridad a removerlo con la grúa municipal."
     },
     {
       "id": 75,
@@ -1698,7 +2154,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Conducir solo con la licencia vencida impide continuar circulando legalmente y es causal de remoción del vehículo con grúa."
     },
     {
       "id": 76,
@@ -1716,7 +2174,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En intersecciones no semaforizadas (sin señal de prohibición específica) está permitido girar a la izquierda respetando las prioridades."
     },
     {
       "id": 77,
@@ -1739,6 +2199,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En intersecciones semaforizadas de doble mano como la graficada, está prohibido girar a la izquierda si el semáforo no posee flecha verde habilitante.",
       "image": {
         "src": "assets/images/q077.png",
         "kind": "diagram",
@@ -1765,7 +2227,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La circulación correcta exige mantenerse por la derecha, por el centro del carril y respetando el sentido de circulación señalizado."
     },
     {
       "id": 79,
@@ -1787,7 +2251,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Los peatones solo pueden ocupar la calzada para cruzar las esquinas por la senda peatonal o la prolongación imaginaria de las veredas."
     },
     {
       "id": 80,
@@ -1809,7 +2275,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Circular sin portar la licencia de conducir habilitante es causal de remoción del vehículo de la vía pública."
     },
     {
       "id": 81,
@@ -1827,7 +2295,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Las señales y normas de tránsito son de cumplimiento obligatorio tanto para los conductores como para los peatones."
     },
     {
       "id": 82,
@@ -1846,6 +2316,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Aunque la máxima general en avenidas sea 60 km/h, la señal específica de 40 km/h prevalece y fija el límite en 40 km/h.",
       "image": {
         "src": "assets/images/q082.png",
         "kind": "sign",
@@ -1872,7 +2344,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Obtener la licencia implica conocer y aceptar todas las normas, requisitos y controles previstos en el Código de Tránsito municipal."
     },
     {
       "id": 84,
@@ -1894,7 +2368,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La licencia Categoría B habilita solo a conducir automóviles particulares; para motovehículos se requiere Categoría A."
     },
     {
       "id": 85,
@@ -1912,7 +2388,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Cada categoría habilita exclusivamente los vehículos previstos para ella; la licencia de Transporte Escolar no reemplaza la categoría particular."
     },
     {
       "id": 86,
@@ -1934,7 +2412,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La licencia de conducir solo es válida si fue expedida por el municipio o comuna correspondiente al domicilio real del titular."
     },
     {
       "id": 87,
@@ -1956,7 +2436,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Cualquier cambio de datos personales o condiciones en la licencia debe denunciarse dentro de un plazo máximo de 90 días para evitar su caducidad."
     },
     {
       "id": 88,
@@ -1978,7 +2460,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La firma del titular en la licencia de conducir es un requisito obligatorio para su validez."
     },
     {
       "id": 89,
@@ -2000,7 +2484,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Comenzar a usar anteojos modifica las condiciones psicofísicas registradas en la licencia y debe denunciarse ante la oficina expedidora."
     },
     {
       "id": 90,
@@ -2022,7 +2508,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Los carriles selectivos están reservados para el transporte público y vehículos autorizados durante el horario de vigencia de la selectividad."
     },
     {
       "id": 91,
@@ -2044,7 +2532,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En calles de una sola mano solo se puede estacionar sobre la mano izquierda cuando exista señalización expresa en el lugar que lo autorice."
     },
     {
       "id": 92,
@@ -2062,7 +2552,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.151 (Cinturón de Seguridad)",
+      "explanation": "Tanto los cinturones de seguridad (correajes) como los apoyacabezas/cabezales normalizados son de uso obligatorio."
     },
     {
       "id": 93,
@@ -2084,7 +2576,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El limpiaparabrisas es un elemento obligatorio de seguridad y visibilidad; su ausencia es sancionable sin importar el clima al momento del control."
     },
     {
       "id": 94,
@@ -2102,7 +2596,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Los espejos retrovisores son obligatorios para circular de manera segura y su falta constituye una infracción pasible de multa."
     },
     {
       "id": 95,
@@ -2124,7 +2620,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Los guardabarros forman parte del equipamiento de seguridad obligatorio; su ausencia faculta a remover el vehículo con la grúa municipal."
     },
     {
       "id": 96,
@@ -2146,7 +2644,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Circular con neumáticos lisos (sin dibujo visible en las bandas de rodamiento) compromete la seguridad activa y habilita la remoción del vehículo."
     },
     {
       "id": 97,
@@ -2164,7 +2664,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Exceder los niveles permitidos de humo y gases tóxicos faculta a labrar acta de infracción y sacar de circulación al vehículo con grúa."
     },
     {
       "id": 98,
@@ -2186,7 +2688,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El certificado de I.T.V. acredita el estado del vehículo al momento de la inspección; luego el titular debe mantenerlo en condiciones o puede ser removido."
     },
     {
       "id": 99,
@@ -2204,7 +2708,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Reemplazar el tanque de combustible original por otro recipiente o receptáculo improvisado representa un grave peligro y está absolutamente prohibido."
     },
     {
       "id": 100,
@@ -2222,7 +2728,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Todo vehículo debe circular con seguro obligatorio y portar tanto la póliza como el comprobante que acredite su vigencia."
     },
     {
       "id": 101,
@@ -2240,7 +2748,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Exhibir únicamente la póliza no basta: debe acompañarse la documentación que demuestre que el seguro se encuentra vigente al día del control."
     },
     {
       "id": 102,
@@ -2258,7 +2768,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Si se pierden o roban las chapas patentes, solo se puede circular con el permiso provisorio vigente otorgado por el Registro Nacional de la Propiedad del Automotor (DNRPA)."
     },
     {
       "id": 103,
@@ -2280,7 +2792,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Subir o bajar de un vehículo mientras se encuentra en movimiento está absolutamente prohibido por el riesgo de caídas y atropellos."
     },
     {
       "id": 104,
@@ -2302,7 +2816,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Debe dejarse libre un espacio de al menos 5 metros posteriores a la senda peatonal para garantizar visibilidad a peatones y conductores."
     },
     {
       "id": 105,
@@ -2324,7 +2840,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Está prohibido estacionar dentro de los 10 metros a cada lado de las paradas de transporte público, aun sin cartel adicional de prohibido estacionar."
     },
     {
       "id": 106,
@@ -2346,7 +2864,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La prohibición de estacionar frente a entradas de garajes rige incluso para el propietario del garaje particular."
     },
     {
       "id": 107,
@@ -2368,7 +2888,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Está prohibido utilizar la vía pública para estacionar vehículos con el fin de exhibirlos para su venta."
     },
     {
       "id": 108,
@@ -2390,7 +2912,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La prohibición de estacionar frente a accesos de playas de estacionamiento rige las 24 horas, incluso si el establecimiento está cerrado."
     },
     {
       "id": 109,
@@ -2408,7 +2932,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Seguir o encolumnarse detrás de una ambulancia, policía o bomberos para aprovechar su paso libre está terminantemente prohibido."
     },
     {
       "id": 110,
@@ -2430,7 +2956,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La circulación marcha atrás está restringida a casos puntuales, entre ellos las maniobras propias de estacionamiento."
     },
     {
       "id": 111,
@@ -2452,7 +2980,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Circular marcha atrás está autorizado cuando resulta indispensable para egresar de una calle sin salida."
     },
     {
       "id": 112,
@@ -2474,7 +3004,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Salir de un garaje es una de las excepciones expresamente permitidas para circular marcha atrás con precaución."
     },
     {
       "id": 113,
@@ -2496,7 +3028,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Adelantarse haciendo zigzag entre carriles genera alto riesgo de colisión y está expresamente prohibido."
     },
     {
       "id": 114,
@@ -2510,11 +3044,13 @@ window.QUIZ_DATA = {
         },
         {
           "letter": "b",
-          "text": "No, mi obligación es cederles el paso cuando se encuentren en situación de emerg encia, con sus señales lumínicas y acústicas en funcionamiento."
+          "text": "No, mi obligación es cederles el paso cuando se encuentren en situación de emergencia, con sus señales lumínicas y acústicas en funcionamiento."
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La obligación de ceder el paso a vehículos de emergencia aplica únicamente cuando circulan en urgencia con balizas y sirena encendidas."
     },
     {
       "id": 115,
@@ -2536,7 +3072,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Cruzar un paso a nivel cuando las barreras o alarmas advierten la proximidad del tren está absolutamente prohibido."
     },
     {
       "id": 116,
@@ -2558,7 +3096,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El adelantamiento por la derecha es válido en vías multicarril del mismo sentido si los vehículos del carril izquierdo están momentáneamente detenidos por congestión."
     },
     {
       "id": 117,
@@ -2580,7 +3120,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "También está permitido adelantarse por la derecha cuando el vehículo que circula delante anuncia con su luz de giro que va a doblar a la izquierda."
     },
     {
       "id": 118,
@@ -2602,7 +3144,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Está prohibido conducir bajo efectos de medicamentos que produzcan sueño, fatiga o alteraciones físicas o psíquicas."
     },
     {
       "id": 119,
@@ -2624,7 +3168,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La bocina solo debe accionarse como advertencia acústica ante una situación real de peligro para evitar siniestros."
     },
     {
       "id": 120,
@@ -2646,7 +3192,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El uso de la bocina no está totalmente prohibido, pero queda restringido exclusivamente a casos de peligro."
     },
     {
       "id": 121,
@@ -2664,7 +3212,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "No se debe tocar bocina para apurar a otros conductores; su uso está permitido únicamente ante situaciones de peligro."
     },
     {
       "id": 122,
@@ -2682,7 +3232,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En caso de avería y fuerza mayor, el remolque solo puede realizarse mediante acople rígido (lanza), nunca con cadenas ni sogas."
     },
     {
       "id": 123,
@@ -2704,7 +3256,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La regla general de estacionamiento habilita el costado derecho según el sentido de circulación, respetando 5 metros mínimos desde la senda peatonal."
     },
     {
       "id": 124,
@@ -2731,7 +3285,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": true
+      "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Está permitido estacionar sobre el costado izquierdo únicamente cuando exista la señal azul 'E' de estacionamiento permitido instalada en esa cuadra."
     },
     {
       "id": 125,
@@ -2749,7 +3305,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Está prohibido reparar vehículos en la calzada, salvo reparaciones de emergencia indispensables para poder moverlo y liberar la vía."
     },
     {
       "id": 126,
@@ -2771,7 +3329,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Lavar vehículos en la vía pública está absolutamente prohibido en toda la ciudad."
     },
     {
       "id": 127,
@@ -2793,7 +3353,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Pernoctar en casas rodantes o vehículos con tráiler sobre la vía pública solo se permite en espacios expresamente señalizados para tal fin."
     },
     {
       "id": 128,
@@ -2811,7 +3373,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Todo vehículo que egresa de una playa de estacionamiento o garaje pierde prioridad y debe ceder el paso a quienes circulan por la calzada."
     },
     {
       "id": 129,
@@ -2833,7 +3397,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Con lluvia, llovizna o humo debe circularse a velocidad mínima y precautoria que asegure el dominio total del vehículo según el estado de la vía."
     },
     {
       "id": 130,
@@ -2852,6 +3418,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La señal circular de fondo azul con borde rojo y '35 Km/h' indica el límite de velocidad mínima permitida en ese tramo.",
       "image": {
         "src": "assets/images/q130.png",
         "kind": "sign",
@@ -2879,6 +3447,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 2,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El rombo amarillo con un vehículo patinando es una señal preventiva que advierte sobre calzada resbaladiza.",
       "image": {
         "src": "assets/images/q131.png",
         "kind": "sign",
@@ -2902,6 +3472,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La señal circular blanca con borde rojo y '60 Km/h' establece el límite de velocidad máxima permitida.",
       "image": {
         "src": "assets/images/q132.png",
         "kind": "sign",
@@ -2925,6 +3497,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El círculo con borde rojo y dos autos en paralelo tachados prohíbe expresamente el sobrepaso o adelantamiento.",
       "image": {
         "src": "assets/images/q133.png",
         "kind": "sign",
@@ -2952,6 +3526,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La señal circular con un automóvil tachado en rojo indica prohibición de circulación para automóviles.",
       "image": {
         "src": "assets/images/q134.png",
         "kind": "sign",
@@ -2979,6 +3555,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La placa rectangular azul con una cruz roja sobre fondo blanco es una señal informativa de proximidad a un puesto sanitario.",
       "image": {
         "src": "assets/images/q135.png",
         "kind": "sign",
@@ -3006,6 +3584,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Las señales en forma de rombo de color amarillo con símbolos negros (como la cruz de encrucijada) son señales preventivas.",
       "image": {
         "src": "assets/images/q136.png",
         "kind": "sign",
@@ -3029,6 +3609,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 0,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Las placas verdes con flechas y nombres de lugares son señales informativas de orientación que indican destinos a lo largo de la vía.",
       "image": {
         "src": "assets/images/q137.png",
         "kind": "sign",
@@ -3051,7 +3633,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Está prohibido adelantarse en puentes, túneles, pasos a nivel (vías férreas), encrucijadas y curvas debido al riesgo y baja visibilidad."
     },
     {
       "id": 139,
@@ -3073,7 +3657,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Ambulancias, policía y bomberos solo gozan de prioridad especial cuando actúan en emergencia con balizas y sirena en funcionamiento."
     },
     {
       "id": 140,
@@ -3095,7 +3681,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Quienes circulan en bicicleta son conductores de vehículos y deben respetar las normas de tránsito aplicables a los conductores."
     },
     {
       "id": 141,
@@ -3117,7 +3705,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Todo giro debe advertirse con la luz de giro correspondiente e iniciarse ubicándose en el carril adecuado al menos 30 metros antes de la esquina."
     },
     {
       "id": 142,
@@ -3135,7 +3725,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La luz roja intermitente del semáforo tiene el mismo significado obligatorio que una señal de PARE."
     },
     {
       "id": 143,
@@ -3157,7 +3749,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Por normativa vial, las señales informativas de servicios y referencias generales se identifican con el color azul."
     },
     {
       "id": 144,
@@ -3179,7 +3773,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Al estacionar paralelo al cordón de la vereda, las ruedas no deben quedar separadas a más de 20 cm del cordón."
     },
     {
       "id": 145,
@@ -3201,7 +3797,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En estacionamiento paralelo al cordón debe dejarse al menos 50 cm libres entre paragolpes respecto de los vehículos contiguos."
     },
     {
       "id": 146,
@@ -3219,7 +3817,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.151 (Cinturón de Seguridad)",
+      "explanation": "Falso: el cinturón de seguridad es obligatorio e igual de necesario tanto en rutas como en circulación urbana."
     },
     {
       "id": 147,
@@ -3237,7 +3837,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Falso: las señales que advierten sobre posibles riesgos o peligros en el camino son las preventivas (amarillas), no las informativas."
     },
     {
       "id": 148,
@@ -3255,7 +3857,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En cuestas estrechas donde no puedan cruzarse dos vehículos simultáneamente, tiene prioridad de paso el vehículo que asciende."
     },
     {
       "id": 149,
@@ -3273,7 +3877,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La luz alta se usa solo excepcionalmente y debe cambiarse a luz baja al cruzarse con vehículos de frente o aproximarse al vehículo que va delante."
     },
     {
       "id": 150,
@@ -3291,7 +3897,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Los destellos luminosos (cambio rápido de luces) se utilizan para advertir la presencia y el cruce en las intersecciones."
     },
     {
       "id": 151,
@@ -3309,7 +3917,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Las balizas intermitentes son exclusivamente para emergencias o detención en zona peligrosa; no deben usarse en circulación normal."
     },
     {
       "id": 152,
@@ -3331,7 +3941,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Si el auto de adelante aguarda para girar a la izquierda, se puede adelantarlo por la derecha verificando previamente que ese carril esté libre."
     },
     {
       "id": 153,
@@ -3350,6 +3962,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 0,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Verdadero: las señales circulares de borde y banda diagonal roja son señales reglamentarias de prohibición (en este gráfico, prohibido girar a la derecha).",
       "image": {
         "src": "assets/images/q153.png",
         "kind": "sign",
@@ -3372,7 +3986,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Verdadero: detenerse se diferencia de estacionar en que es una inmovilización breve para ascenso/descenso o carga/descarga con permanencia del conductor."
     },
     {
       "id": 155,
@@ -3390,7 +4006,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Falso: las señales preventivas advierten peligros o condiciones del camino; las que prohíben y restringen son las señales reglamentarias."
     },
     {
       "id": 156,
@@ -3412,7 +4030,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La demarcación horizontal comprende todas las líneas, flechas, sendas y símbolos pintados directamente sobre el pavimento."
     },
     {
       "id": 157,
@@ -3434,7 +4054,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En calles con pendiente debe colocarse el freno de mano y girar las ruedas transversales hacia el cordón para evitar que el vehículo se desplace."
     },
     {
       "id": 158,
@@ -3456,7 +4078,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.216 (Alcoholemia)",
+      "explanation": "Para conductores de motovehículos en la Ciudad de Córdoba rige tolerancia cero de alcohol: máximo 0,0 gr/l."
     },
     {
       "id": 159,
@@ -3478,7 +4102,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El uso de casco reglamentario en ciclomotores y motocicletas es obligatorio tanto para el conductor como para el acompañante."
     },
     {
       "id": 160,
@@ -3500,7 +4126,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Los motociclistas deben circular por el costado derecho dentro de la franja de 1 metro desde el borde y siempre de uno en fondo (en fila, no apareados)."
     },
     {
       "id": 161,
@@ -3522,7 +4150,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Los conductores de ciclomotores menores de 18 años tienen prohibido llevar acompañantes."
     },
     {
       "id": 162,
@@ -3544,7 +4174,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La licencia Categoría 'A' habilita exclusivamente para la conducción de motovehículos (ciclomotores y motocicletas)."
     },
     {
       "id": 163,
@@ -3566,7 +4198,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.216 (Alcoholemia)",
+      "explanation": "Los conductores de camiones con acoplado tienen límite de alcohol cero (0,0 gr/l) en aire expirado."
     },
     {
       "id": 164,
@@ -3589,6 +4223,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 0,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El símbolo de camión tachado dentro de un círculo de borde rojo indica prohibición de circular para camiones.",
       "image": {
         "src": "assets/images/q164.png",
         "kind": "sign",
@@ -3612,6 +4248,8 @@ window.QUIZ_DATA = {
       ],
       "correct": 1,
       "hasImage": true,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La señal '5,5t' dentro del círculo rojo prohíbe circular a camiones cuyo peso total (tara + carga) supere las 5,5 toneladas.",
       "image": {
         "src": "assets/images/q165.png",
         "kind": "sign",
@@ -3638,7 +4276,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Los transportes de carga no pueden estacionar para pernoctar libremente en la vía pública, sino solo en lugares expresamente señalizados."
     },
     {
       "id": 167,
@@ -3656,7 +4296,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Las cargas a granel, polvorientas o malolientes no deben exceder la altura de la caja y deben cubrirse totalmente para impedir derrames o caídas."
     },
     {
       "id": 168,
@@ -3678,7 +4320,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El porte del camión no otorga prioridad especial: en cruces sin señalización debe ceder siempre el paso a todo vehículo que venga por su derecha."
     },
     {
       "id": 169,
@@ -3700,7 +4344,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.216 (Alcoholemia)",
+      "explanation": "Según la tabla evaluada en la Guía (Ord. 10.216), el límite para camiones hasta 3500 kg Categoría C sin acoplado figura en 0,2 gr/l."
     },
     {
       "id": 170,
@@ -3722,7 +4368,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.216 (Alcoholemia)",
+      "explanation": "Los choferes de transporte público de pasajeros (colectivos) están sujetos a alcoholemia cero: 0,0 gr/l."
     },
     {
       "id": 171,
@@ -3744,7 +4392,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "La licencia profesional Categoría 'D' (transporte público de pasajeros) incluye también la habilitación para conducir automóviles particulares."
     },
     {
       "id": 172,
@@ -3766,7 +4416,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "El ascenso y descenso de pasajeros debe hacerse junto al cordón en la parada señalizada; si no hubiera cartel, a 30 metros antes de la esquina."
     },
     {
       "id": 173,
@@ -3784,7 +4436,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Está expresamente prohibido fumar al conductor de transporte público durante la prestación del servicio."
     },
     {
       "id": 174,
@@ -3802,7 +4456,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Para conducir transporte público de pasajeros se requiere licencia profesional específica (Categoría D); la licencia particular no habilita."
     },
     {
       "id": 175,
@@ -3824,7 +4480,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Los colectivos con capacidad superior a 30 personas solo pueden estacionar en los espacios señalizados específicamente para ese fin."
     },
     {
       "id": 176,
@@ -3846,7 +4504,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.216 (Alcoholemia)",
+      "explanation": "Los conductores de vehículos de emergencia deben circular con alcoholemia cero (0,0 gr/l)."
     },
     {
       "id": 177,
@@ -3868,13 +4528,15 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Los vehículos de emergencia radicados en Córdoba deben realizar la Inspección Técnica Vehicular (I.T.V.) cada 6 meses."
     },
     {
       "id": 178,
       "page": 21,
       "category": "emergencias_seguridad",
-      "question": "Los vehículos de los servicios de emergencias, en cumplimien to estricto de sus funciones específicas, tienen la obligación de advertir su presencia con los dispositivos de alarma de tipo lumínico (balizas) y acústico (sirena) en funcionamiento, que permitan anticipar su paso al resto de los conductores y peatones.",
+      "question": "Los vehículos de los servicios de emergencias, en cumplimiento estricto de sus funciones específicas, tienen la obligación de advertir su presencia con los dispositivos de alarma de tipo lumínico (balizas) y acústico (sirena) en funcionamiento, que permitan anticipar su paso al resto de los conductores y peatones.",
       "options": [
         {
           "letter": "a",
@@ -3886,7 +4548,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Verdadero: en servicio de emergencia es obligatorio activar balizas y sirena para advertir anticipadamente su paso a conductores y peatones."
     },
     {
       "id": 179,
@@ -3904,7 +4568,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "En servicio de emergencia con sirena y balizas activas pueden apartarse de las normas generales solo si es imprescindible y sin causar un mal mayor."
     },
     {
       "id": 180,
@@ -3926,7 +4592,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Según el Código de Tránsito municipal evaluado en la Guía, los vehículos de emergencia llevan balizas verdes intermitentes."
     },
     {
       "id": 181,
@@ -3948,7 +4616,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.057 (Transporte Escolar)",
+      "explanation": "Los vehículos de transporte escolar con menos de 2 años de antigüedad deben efectuar la I.T.V. de forma semestral (cada 6 meses)."
     },
     {
       "id": 182,
@@ -3966,7 +4636,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.057 (Transporte Escolar)",
+      "explanation": "Cada servicio profesional exige su habilitación propia: la licencia de Taxi no autoriza a conducir Transporte Escolar."
     },
     {
       "id": 183,
@@ -3988,7 +4660,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.216 (Alcoholemia)",
+      "explanation": "Para conductores de transporte escolar rige el límite estricto de alcohol cero (0,0 gr/l)."
     },
     {
       "id": 184,
@@ -4010,7 +4684,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.057 (Transporte Escolar)",
+      "explanation": "Durante el horario de prestación del servicio escolar solo está permitido transportar escolares."
     },
     {
       "id": 185,
@@ -4032,7 +4708,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.057 (Transporte Escolar)",
+      "explanation": "El transporte escolar debe acercarse al cordón dentro de la misma cuadra y mantener las puertas cerradas hasta quedar completamente detenido."
     },
     {
       "id": 186,
@@ -4050,7 +4728,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.057 (Transporte Escolar)",
+      "explanation": "Es obligatorio portar el comprobante de pago al día de la póliza de seguro vigente para prestar el servicio escolar."
     },
     {
       "id": 187,
@@ -4072,7 +4752,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.216 (Alcoholemia)",
+      "explanation": "Los conductores de vehículos de seguridad están alcanzados por el límite de 0,0 gr/l de alcohol."
     },
     {
       "id": 188,
@@ -4094,7 +4776,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
+      "explanation": "Los vehículos de seguridad (como policía) se identifican mediante balizas azules intermitentes."
     },
     {
       "id": 189,
@@ -4112,7 +4796,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "El conductor de Auto Taxi está obligado a disponer de cambio equivalente como mínimo a 10 bajadas de bandera para entregar vuelto exacto."
     },
     {
       "id": 190,
@@ -4130,7 +4816,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "Si el pasajero no indica un trayecto específico, el taxista debe seguir el camino más corto en distancia y/o tiempo."
     },
     {
       "id": 191,
@@ -4152,7 +4840,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.216 (Alcoholemia)",
+      "explanation": "Los conductores de Auto Taxi están regidos por tolerancia cero de alcohol: 0,0 gr/l."
     },
     {
       "id": 192,
@@ -4174,7 +4864,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "Los Auto Taxi con antigüedad menor a 2 años deben realizar la Inspección Técnica Vehicular (I.T.V.) cada 6 meses."
     },
     {
       "id": 193,
@@ -4192,7 +4884,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "Es obligación del conductor de Auto Taxi colaborar con el pasajero en la carga y descarga de valijas y equipajes."
     },
     {
       "id": 194,
@@ -4210,7 +4904,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "Verdadero: en las paradas autorizadas debe respetarse y exigirse el orden de llegada de los usuarios."
     },
     {
       "id": 195,
@@ -4228,7 +4924,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "El aparato taxímetro debe accionarse únicamente al iniciar efectivamente el recorrido con el pasajero."
     },
     {
       "id": 196,
@@ -4246,7 +4944,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "Verdadero: el chofer debe entregar comprobante de viaje con importe exacto, fecha, horario e identificación del prestador."
     },
     {
       "id": 197,
@@ -4264,7 +4964,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "La normativa de vestimenta y seguridad prohíbe prestar el servicio de Auto Taxi con pantalones cortos, ojotas o sandalias."
     },
     {
       "id": 198,
@@ -4282,7 +4984,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "A diferencia del taxi, el Auto Remis no puede levantar pasajeros en la vía pública sin contratación previa a través de su agencia."
     },
     {
       "id": 199,
@@ -4304,7 +5008,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 2,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.216 (Alcoholemia)",
+      "explanation": "Los conductores de Auto Remis tienen tolerancia cero de alcohol en aire expirado: 0,0 gr/l."
     },
     {
       "id": 200,
@@ -4326,7 +5032,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "Al igual que los taxis, los Auto Remis con menos de 2 años de antigüedad deben realizar la I.T.V. cada 6 meses."
     },
     {
       "id": 201,
@@ -4344,7 +5052,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "Verdadero: el conductor de Auto Remis tiene la obligación de entregar el comprobante correspondiente del viaje."
     },
     {
       "id": 202,
@@ -4362,7 +5072,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "Está prohibido prestar el servicio de Auto Remis llevando acompañante durante las horas de luz natural."
     },
     {
       "id": 203,
@@ -4380,7 +5092,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 0,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "Verdadero: el conductor de Auto Remis tiene derecho a negarse a ingresar con el vehículo a lugares de propiedad privada."
     },
     {
       "id": 204,
@@ -4398,7 +5112,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "Está prohibido prestar el servicio de Auto Remis usando pantalones cortos, ojotas o sandalias, incluso en verano."
     },
     {
       "id": 205,
@@ -4416,7 +5132,9 @@ window.QUIZ_DATA = {
         }
       ],
       "correct": 1,
-      "hasImage": false
+      "hasImage": false,
+      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
+      "explanation": "Al circular en horario nocturno con acompañante, queda una plaza ocupada por este, por lo que el máximo permitido es de 3 pasajeros."
     }
   ]
 };

@@ -32,6 +32,11 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span>Cuestionarios</span>
         </button>
+        <button type="button" class="nav-pill" id="navSignalsBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12 12 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>Señales</span>
+          <span class="nav-badge nav-badge-amber" id="signalsCountBadge">25</span>
+        </button>
         <button type="button" class="nav-pill" id="navHistoryBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span>Historial</span>
@@ -52,7 +57,7 @@
           </div>
           <h1>Practicá para el examen teórico de conducir</h1>
           <p class="hero-desc">
-            Resolvé cuestionarios con calificación automática sobre 10, revisión detallada de errores y todas las preguntas oficiales, incluyendo las <strong>27 preguntas con señales e imágenes de intersecciones</strong>.
+            Resolvé simulacros con nota sobre 10, explicaciones con ordenanza municipal, repaso inteligente de errores, selección sin repetir entre intentos y todas las <strong>27 preguntas con señales e imágenes</strong>.
           </p>
         </div>
         <div class="hero-stats" id="heroStats">
@@ -62,37 +67,92 @@
           </div>
           <div class="stat-chip stat-chip-accent">
             <span class="stat-val" id="metaImgQ">27</span>
-            <span class="stat-lbl">Con imágenes y señales</span>
+            <span class="stat-lbl">Con imágenes</span>
           </div>
-          <div class="stat-chip" id="bestScoreStat">
+          <div class="stat-chip">
             <span class="stat-val" id="metaBestGrade">—</span>
             <span class="stat-lbl">Tu mejor nota</span>
           </div>
         </div>
       </div>
 
-      <!-- Quick start presets -->
+      <!-- Smart Cycle & Weak Points Status Strip -->
+      <div class="card progress-strip" id="progressStrip">
+        <div class="pstrip-block pstrip-cycle">
+          <div class="pstrip-top">
+            <span class="pstrip-label">
+              <strong>Ciclo sin repetición:</strong>
+              <span id="cycleProgressText">0 / 205 preguntas vistas</span>
+            </span>
+            <button type="button" class="link-btn" id="resetCycleBtn" title="Volver a habilitar todas las preguntas como nuevas">
+              Reiniciar ciclo
+            </button>
+          </div>
+          <div class="pstrip-bar">
+            <div class="pstrip-bar-fill" id="cycleBarFill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="pstrip-divider" aria-hidden="true"></div>
+
+        <div class="pstrip-block pstrip-weak">
+          <div>
+            <div class="pstrip-metric-title">Puntos débiles</div>
+            <div class="pstrip-metric-val">
+              <strong id="weakCountDisplay">0</strong>
+              <span>para reforzar</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-warning btn-sm hidden" id="stripWeakBtn">Practicar</button>
+        </div>
+
+        <div class="pstrip-divider" aria-hidden="true"></div>
+
+        <div class="pstrip-block pstrip-streak">
+          <div>
+            <div class="pstrip-metric-title">Récord Supervivencia</div>
+            <div class="pstrip-metric-val">
+              <strong id="survivalBestDisplay">0</strong>
+              <span>racha máx.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick start modes (6 modes) -->
       <div class="section-head">
-        <h2>Inicio rápido</h2>
-        <span class="section-hint">Elegí un modo y empezá al instante</span>
+        <h2>Modos de cuestionario</h2>
+        <span class="section-hint">Elegí un modo rápido o configurá la cantidad exacta más abajo</span>
       </div>
       <div class="preset-grid">
         <button type="button" class="preset-card preset-primary" data-preset="exam">
           <div class="preset-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </div>
           <div class="preset-body">
             <div class="preset-top">
               <h3>Simulacro de Examen</h3>
               <span class="tag tag-blue">Recomendado</span>
             </div>
-            <p>30 preguntas aleatorias con imágenes incluidas. Corrección y nota final al entregar.</p>
+            <p>30 preguntas nuevas (sin repetir), con imágenes incluidas, nota sobre 10 y revisión con ordenanzas.</p>
             <div class="preset-meta">
-              <span>30 preguntas</span>
-              <span>·</span>
-              <span>30 min</span>
-              <span>·</span>
-              <span>Aprueba con 8,0</span>
+              <span>30 preguntas</span><span>·</span><span>30 min</span><span>·</span><span>Aprueba 8,0</span>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="preset-card preset-blitz" data-preset="blitz">
+          <div class="preset-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="preset-body">
+            <div class="preset-top">
+              <h3>Examen Relámpago</h3>
+              <span class="tag tag-purple">Rápido</span>
+            </div>
+            <p>Práctica express de 15 preguntas sin repetir con tiempo acotado de 10 minutos.</p>
+            <div class="preset-meta">
+              <span>15 preguntas</span><span>·</span><span>10 min</span><span>·</span><span>Modo Examen</span>
             </div>
           </div>
         </button>
@@ -106,29 +166,57 @@
               <h3>Señales e Imágenes</h3>
               <span class="tag tag-amber">27 gráficas</span>
             </div>
-            <p>Practicá exclusivamente las preguntas con señales viales, rotondas e intersecciones.</p>
+            <p>Practicá exclusivamente señales viales, rotondas e intersecciones con explicación al instante.</p>
             <div class="preset-meta">
-              <span>27 preguntas</span>
-              <span>·</span>
-              <span>Feedback inmediato</span>
+              <span>27 preguntas</span><span>·</span><span>Práctica + explicación</span>
             </div>
           </div>
         </button>
 
-        <button type="button" class="preset-card preset-full" data-preset="full">
+        <button type="button" class="preset-card preset-weak" data-preset="weak" id="presetWeakCard">
           <div class="preset-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
           </div>
           <div class="preset-body">
             <div class="preset-top">
-              <h3>Manual Completo</h3>
-              <span class="tag tag-slate">205 preg.</span>
+              <h3>Mis Puntos Débiles</h3>
+              <span class="tag tag-rose" id="presetWeakTag">0 difíciles</span>
             </div>
-            <p>Recorré la totalidad del cuestionario oficial en orden o mezclado, sin límite de tiempo.</p>
+            <p id="presetWeakDesc">Repaso inteligente de las preguntas que erraste. Salen de la lista al acertarlas 2 veces seguidas.</p>
             <div class="preset-meta">
-              <span>205 preguntas</span>
-              <span>·</span>
-              <span>Sin tiempo</span>
+              <span>Repaso adaptativo</span><span>·</span><span>Explicación inmediata</span>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="preset-card preset-survival" data-preset="survival">
+          <div class="preset-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="preset-body">
+            <div class="preset-top">
+              <h3>Supervivencia (3 vidas)</h3>
+              <span class="tag tag-emerald">Desafío</span>
+            </div>
+            <p>Encadená respuestas correctas sin repetir preguntas. Perdés 1 vida por error. ¡Superá tu récord!</p>
+            <div class="preset-meta">
+              <span>3 vidas ♥♥♥</span><span>·</span><span>Racha infinita</span>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="preset-card preset-unseen" data-preset="unseen" id="presetUnseenCard">
+          <div class="preset-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </div>
+          <div class="preset-body">
+            <div class="preset-top">
+              <h3>Solo Preguntas Nuevas</h3>
+              <span class="tag tag-slate" id="presetUnseenTag">205 nuevas</span>
+            </div>
+            <p>Respondé únicamente preguntas que todavía no viste en este ciclo para recorrer todo el manual sin repetir.</p>
+            <div class="preset-meta">
+              <span>Hasta 25 nuevas</span><span>·</span><span>Cero repetición</span>
             </div>
           </div>
         </button>
@@ -139,7 +227,7 @@
         <div class="config-header">
           <div>
             <h2>Cuestionario personalizado</h2>
-            <p class="muted">Armá tu práctica a medida eligiendo categoría, cantidad, modo y nota mínima.</p>
+            <p class="muted">Elegí tema, cualquier cantidad exacta de preguntas, modo de juego y opciones anti-repetición.</p>
           </div>
           <div class="available-pill" id="availableCountPill">205 disponibles</div>
         </div>
@@ -147,33 +235,47 @@
         <div class="config-grid">
           <!-- Category -->
           <div class="field field-full">
-            <label class="field-label">Tema / Categoría</label>
+            <label class="field-label">Tema / Filtro de banco</label>
             <div class="category-pills" id="categoryPills" role="radiogroup" aria-label="Categoría del cuestionario"></div>
           </div>
 
-          <!-- Question count -->
-          <div class="field">
-            <label class="field-label" for="customCountInput">Cantidad de preguntas</label>
-            <div class="chip-row" id="countChips">
-              <button type="button" class="choice-chip" data-count="10">10</button>
-              <button type="button" class="choice-chip" data-count="20">20</button>
-              <button type="button" class="choice-chip active" data-count="30">30</button>
-              <button type="button" class="choice-chip" data-count="50">50</button>
-              <button type="button" class="choice-chip" data-count="all">Todas</button>
+          <!-- Question count (Chips + Exact Custom Number Input!) -->
+          <div class="field field-full">
+            <label class="field-label" for="customCountInput">Cantidad de preguntas (rápido o número exacto)</label>
+            <div class="count-selector-wrap">
+              <div class="chip-row" id="countChips">
+                <button type="button" class="choice-chip" data-count="5">5</button>
+                <button type="button" class="choice-chip" data-count="10">10</button>
+                <button type="button" class="choice-chip" data-count="15">15</button>
+                <button type="button" class="choice-chip" data-count="20">20</button>
+                <button type="button" class="choice-chip active" data-count="30">30</button>
+                <button type="button" class="choice-chip" data-count="50">50</button>
+                <button type="button" class="choice-chip" data-count="all">Todas</button>
+              </div>
+              <div class="custom-stepper" title="Elegí cualquier cantidad exacta">
+                <span class="stepper-prefix">Exacta:</span>
+                <button type="button" class="stepper-btn" id="countMinusBtn" aria-label="Disminuir cantidad">−</button>
+                <input type="number" id="customCountInput" class="stepper-input" min="1" max="205" value="30" aria-label="Cantidad exacta de preguntas" />
+                <button type="button" class="stepper-btn" id="countPlusBtn" aria-label="Aumentar cantidad">+</button>
+              </div>
             </div>
           </div>
 
-          <!-- Correction mode -->
-          <div class="field">
-            <label class="field-label">Modo de corrección</label>
-            <div class="segmented" id="modeSegmented" role="radiogroup">
+          <!-- Correction mode (3 modes) -->
+          <div class="field field-full">
+            <label class="field-label">Modo de juego y corrección</label>
+            <div class="segmented segmented-3" id="modeSegmented" role="radiogroup">
               <button type="button" class="seg-btn active" data-mode="exam">
                 <strong>Examen</strong>
-                <span>Nota al finalizar</span>
+                <span>Nota y explicaciones al finalizar</span>
               </button>
               <button type="button" class="seg-btn" data-mode="practice">
                 <strong>Práctica</strong>
-                <span>Corrección inmediata</span>
+                <span>Corrección + ordenanza inmediata</span>
+              </button>
+              <button type="button" class="seg-btn" data-mode="survival">
+                <strong>Supervivencia</strong>
+                <span>3 vidas ♥♥♥ y contador de racha</span>
               </button>
             </div>
           </div>
@@ -183,6 +285,7 @@
             <label class="field-label">Tiempo límite</label>
             <div class="chip-row" id="timerChips">
               <button type="button" class="choice-chip active" data-minutes="0">Sin límite</button>
+              <button type="button" class="choice-chip" data-minutes="10">10 min</button>
               <button type="button" class="choice-chip" data-minutes="15">15 min</button>
               <button type="button" class="choice-chip" data-minutes="30">30 min</button>
               <button type="button" class="choice-chip" data-minutes="45">45 min</button>
@@ -202,27 +305,32 @@
 
           <!-- Toggles -->
           <div class="field field-full toggles-row">
+            <label class="toggle-item" title="Prioriza preguntas que todavía no viste en este ciclo antes de repetir">
+              <input type="checkbox" id="avoidRepeatToggle" checked />
+              <span class="toggle-switch"></span>
+              <span class="toggle-text">Evitar repetidas entre intentos</span>
+            </label>
             <label class="toggle-item">
               <input type="checkbox" id="shuffleQuestionsToggle" checked />
               <span class="toggle-switch"></span>
-              <span class="toggle-text">Mezclar orden de preguntas</span>
+              <span class="toggle-text">Mezclar preguntas</span>
             </label>
             <label class="toggle-item">
               <input type="checkbox" id="shuffleOptionsToggle" />
               <span class="toggle-switch"></span>
-              <span class="toggle-text">Mezclar orden de opciones</span>
+              <span class="toggle-text">Mezclar opciones</span>
             </label>
             <label class="toggle-item">
               <input type="checkbox" id="onlyImagesToggle" />
               <span class="toggle-switch"></span>
-              <span class="toggle-text">Solo preguntas con imágenes</span>
+              <span class="toggle-text">Solo con imágenes</span>
             </label>
           </div>
         </div>
 
         <div class="config-footer">
           <div class="config-summary" id="configSummaryText">
-            30 preguntas · Modo Examen · Aprueba con 8,0
+            30 preguntas · Modo Examen · Sin tiempo · Aprueba con 8,0
           </div>
           <button type="button" class="btn btn-primary btn-lg" id="startCustomBtn">
             <span>Comenzar cuestionario</span>
@@ -247,6 +355,12 @@
         </div>
 
         <div class="quiz-top-right">
+          <!-- Survival HUD (only shown in survival mode) -->
+          <div class="survival-hud hidden" id="survivalHud">
+            <span class="lives-pill" id="survivalLivesDisplay" title="Vidas restantes">♥♥♥</span>
+            <span class="streak-pill" id="survivalStreakDisplay" title="Racha actual">Racha: 0</span>
+          </div>
+
           <div class="timer-pill" id="quizTimerPill" title="Tiempo transcurrido">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             <span id="quizTimerText">00:00</span>
@@ -271,6 +385,7 @@
                 <span class="q-ref-badge" id="qManualRef">Manual #1</span>
                 <span class="q-cat-badge" id="qCategoryBadge">General</span>
                 <span class="q-img-badge hidden" id="qImageBadge">Con imagen</span>
+                <span class="q-weak-badge hidden" id="qWeakBadge">Punto débil</span>
               </div>
               <button type="button" class="flag-btn" id="flagQuestionBtn" aria-pressed="false" title="Marcar para revisar después">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
@@ -294,7 +409,7 @@
             <!-- Options list -->
             <div class="options-list" id="optionsList" role="radiogroup" aria-label="Opciones de respuesta"></div>
 
-            <!-- Instant feedback banner (practice mode) -->
+            <!-- Instant feedback + Explanation + Ordinance (practice & survival modes) -->
             <div class="feedback-banner hidden" id="feedbackBanner" role="status" aria-live="polite"></div>
 
             <!-- Question Footer Actions -->
@@ -363,7 +478,7 @@
             </div>
             <div class="kpi kpi-skipped">
               <strong id="kpiSkipped">0</strong>
-              <span>Sin responder</span>
+              <span id="kpiThirdLabel">Sin responder</span>
             </div>
             <div class="kpi kpi-time">
               <strong id="kpiTime">00:00</strong>
@@ -392,12 +507,12 @@
         <div class="breakdown-list" id="breakdownList"></div>
       </div>
 
-      <!-- Detailed Question Review -->
+      <!-- Detailed Question Review (with Explanations + Ordinance Refs!) -->
       <div class="review-section">
         <div class="review-header">
           <div>
-            <h2>Revisión detallada</h2>
-            <p class="muted">Revisá cada pregunta, su imagen y la respuesta correcta oficial.</p>
+            <h2>Revisión detallada y explicación normativa</h2>
+            <p class="muted">Revisá cada pregunta, su gráfico, la explicación y la ordenanza municipal aplicable.</p>
           </div>
           <div class="review-filters" id="reviewFilters" role="tablist">
             <button type="button" class="filter-pill active" data-filter="all">Todas</button>
@@ -411,14 +526,49 @@
       </div>
     </section>
 
-    <!-- VIEW 4: HISTORY -->
+    <!-- VIEW 4: SIGNALS VISUAL GUIDE (OPCIÓN 5) -->
+    <section id="viewSignals" class="view" aria-label="Guía visual de señales de tránsito">
+      <div class="signals-head">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="dot"></span>
+            Manual Visual · Municipalidad de Córdoba
+          </div>
+          <h2>Guía visual de señales y situaciones viales</h2>
+          <p class="muted">Repasá todas las señales, demarcaciones e intersecciones oficiales del examen y practicá sus preguntas directamente.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="signalsQuizBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Practicar las 27 preguntas con imágenes</span>
+        </button>
+      </div>
+
+      <div class="signals-toolbar card">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="signalsSearchInput" placeholder="Buscar señal o regla (ej. velocidad, estacionar, rotonda, camiones, PARE)..." />
+        </div>
+        <div class="signals-filters" id="signalsFilters" role="tablist">
+          <button type="button" class="filter-pill active" data-group="all">Todas</button>
+          <button type="button" class="filter-pill" data-group="reglamentarias">Reglamentarias y Prohibitivas</button>
+          <button type="button" class="filter-pill" data-group="preventivas">Preventivas</button>
+          <button type="button" class="filter-pill" data-group="informativas">Informativas</button>
+          <button type="button" class="filter-pill" data-group="situaciones">Demarcación y Cruces</button>
+        </div>
+      </div>
+
+      <div class="signals-grid" id="signalsGrid"></div>
+    </section>
+
+    <!-- VIEW 5: HISTORY & STATS -->
     <section id="viewHistory" class="view" aria-label="Historial de notas">
       <div class="history-head">
         <div>
-          <h2>Historial de cuestionarios</h2>
-          <p class="muted">Tus intentos y notas se guardan localmente en este navegador.</p>
+          <h2>Historial y progreso</h2>
+          <p class="muted">Tus notas, ciclo sin repetición y preguntas difíciles se guardan localmente en este navegador.</p>
         </div>
         <div class="history-head-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="resetWeakHistoryBtn">Limpiar puntos débiles</button>
           <button type="button" class="btn btn-secondary btn-sm" id="clearHistoryBtn">Borrar historial</button>
           <button type="button" class="btn btn-primary btn-sm" id="historyNewQuizBtn">Nuevo cuestionario</button>
         </div>
@@ -429,7 +579,7 @@
     </section>
   </main>
 
-  <!-- Confirm Submit Modal -->
+  <!-- Confirm Modal -->
   <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
     <div class="modal-box">
       <h3 id="confirmModalTitle">¿Entregar cuestionario?</h3>
@@ -452,7 +602,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>Guía del Buen Conductor · Municipalidad de Córdoba (205 preguntas oficiales · 27 con gráficos y señales)</span>
+      <span>Guía del Buen Conductor · Municipalidad de Córdoba (205 preguntas oficiales · 27 con gráficos · 25 señales explicadas)</span>
       <span>Uso educativo y de práctica local</span>
     </div>
   </footer>
