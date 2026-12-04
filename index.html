@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía del Buen Conductor · Simulador de Exámenes (Córdoba)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="Volver al inicio">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="8" fill="#0077C8"/>
+            <path d="M14 5L22 9.5V15.5C22 19.6 18.6 22.8 14 24C9.4 22.8 6 19.6 6 15.5V9.5L14 5Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10.5 14.5L13 17L18 11.5" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Guía del Buen Conductor</span>
+          <span class="brand-sub">Municipalidad de Córdoba</span>
+        </span>
+      </button>
+
+      <nav class="topbar-actions" aria-label="Navegación principal">
+        <button type="button" class="nav-pill active" id="navHomeBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Cuestionarios</span>
+        </button>
+        <button type="button" class="nav-pill" id="navHistoryBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Historial</span>
+          <span class="nav-badge hidden" id="historyCountBadge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- VIEW 1: HOME / CONFIGURATOR -->
+    <section id="viewHome" class="view active" aria-label="Configurar cuestionario">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="dot"></span>
+            Normativas de Tránsito Vigentes · Banco Oficial Completo
+          </div>
+          <h1>Practicá para el examen teórico de conducir</h1>
+          <p class="hero-desc">
+            Resolvé cuestionarios con calificación automática sobre 10, revisión detallada de errores y todas las preguntas oficiales, incluyendo las <strong>27 preguntas con señales e imágenes de intersecciones</strong>.
+          </p>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div class="stat-chip">
+            <span class="stat-val" id="metaTotalQ">205</span>
+            <span class="stat-lbl">Preguntas totales</span>
+          </div>
+          <div class="stat-chip stat-chip-accent">
+            <span class="stat-val" id="metaImgQ">27</span>
+            <span class="stat-lbl">Con imágenes y señales</span>
+          </div>
+          <div class="stat-chip" id="bestScoreStat">
+            <span class="stat-val" id="metaBestGrade">—</span>
+            <span class="stat-lbl">Tu mejor nota</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick start presets -->
+      <div class="section-head">
+        <h2>Inicio rápido</h2>
+        <span class="section-hint">Elegí un modo y empezá al instante</span>
+      </div>
+      <div class="preset-grid">
+        <button type="button" class="preset-card preset-primary" data-preset="exam">
+          <div class="preset-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="preset-body">
+            <div class="preset-top">
+              <h3>Simulacro de Examen</h3>
+              <span class="tag tag-blue">Recomendado</span>
+            </div>
+            <p>30 preguntas aleatorias con imágenes incluidas. Corrección y nota final al entregar.</p>
+            <div class="preset-meta">
+              <span>30 preguntas</span>
+              <span>·</span>
+              <span>30 min</span>
+              <span>·</span>
+              <span>Aprueba con 8,0</span>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="preset-card preset-images" data-preset="images">
+          <div class="preset-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div class="preset-body">
+            <div class="preset-top">
+              <h3>Señales e Imágenes</h3>
+              <span class="tag tag-amber">27 gráficas</span>
+            </div>
+            <p>Practicá exclusivamente las preguntas con señales viales, rotondas e intersecciones.</p>
+            <div class="preset-meta">
+              <span>27 preguntas</span>
+              <span>·</span>
+              <span>Feedback inmediato</span>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="preset-card preset-full" data-preset="full">
+          <div class="preset-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div class="preset-body">
+            <div class="preset-top">
+              <h3>Manual Completo</h3>
+              <span class="tag tag-slate">205 preg.</span>
+            </div>
+            <p>Recorré la totalidad del cuestionario oficial en orden o mezclado, sin límite de tiempo.</p>
+            <div class="preset-meta">
+              <span>205 preguntas</span>
+              <span>·</span>
+              <span>Sin tiempo</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Custom quiz builder -->
+      <div class="card config-card">
+        <div class="config-header">
+          <div>
+            <h2>Cuestionario personalizado</h2>
+            <p class="muted">Armá tu práctica a medida eligiendo categoría, cantidad, modo y nota mínima.</p>
+          </div>
+          <div class="available-pill" id="availableCountPill">205 disponibles</div>
+        </div>
+
+        <div class="config-grid">
+          <!-- Category -->
+          <div class="field field-full">
+            <label class="field-label">Tema / Categoría</label>
+            <div class="category-pills" id="categoryPills" role="radiogroup" aria-label="Categoría del cuestionario"></div>
+          </div>
+
+          <!-- Question count -->
+          <div class="field">
+            <label class="field-label" for="customCountInput">Cantidad de preguntas</label>
+            <div class="chip-row" id="countChips">
+              <button type="button" class="choice-chip" data-count="10">10</button>
+              <button type="button" class="choice-chip" data-count="20">20</button>
+              <button type="button" class="choice-chip active" data-count="30">30</button>
+              <button type="button" class="choice-chip" data-count="50">50</button>
+              <button type="button" class="choice-chip" data-count="all">Todas</button>
+            </div>
+          </div>
+
+          <!-- Correction mode -->
+          <div class="field">
+            <label class="field-label">Modo de corrección</label>
+            <div class="segmented" id="modeSegmented" role="radiogroup">
+              <button type="button" class="seg-btn active" data-mode="exam">
+                <strong>Examen</strong>
+                <span>Nota al finalizar</span>
+              </button>
+              <button type="button" class="seg-btn" data-mode="practice">
+                <strong>Práctica</strong>
+                <span>Corrección inmediata</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Timer -->
+          <div class="field">
+            <label class="field-label">Tiempo límite</label>
+            <div class="chip-row" id="timerChips">
+              <button type="button" class="choice-chip active" data-minutes="0">Sin límite</button>
+              <button type="button" class="choice-chip" data-minutes="15">15 min</button>
+              <button type="button" class="choice-chip" data-minutes="30">30 min</button>
+              <button type="button" class="choice-chip" data-minutes="45">45 min</button>
+            </div>
+          </div>
+
+          <!-- Pass threshold -->
+          <div class="field">
+            <label class="field-label">Nota mínima de aprobación</label>
+            <div class="chip-row" id="passChips">
+              <button type="button" class="choice-chip" data-pass="60">6,0 (60%)</button>
+              <button type="button" class="choice-chip" data-pass="70">7,0 (70%)</button>
+              <button type="button" class="choice-chip active" data-pass="80">8,0 (80%)</button>
+              <button type="button" class="choice-chip" data-pass="90">9,0 (90%)</button>
+            </div>
+          </div>
+
+          <!-- Toggles -->
+          <div class="field field-full toggles-row">
+            <label class="toggle-item">
+              <input type="checkbox" id="shuffleQuestionsToggle" checked />
+              <span class="toggle-switch"></span>
+              <span class="toggle-text">Mezclar orden de preguntas</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="shuffleOptionsToggle" />
+              <span class="toggle-switch"></span>
+              <span class="toggle-text">Mezclar orden de opciones</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="onlyImagesToggle" />
+              <span class="toggle-switch"></span>
+              <span class="toggle-text">Solo preguntas con imágenes</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="config-footer">
+          <div class="config-summary" id="configSummaryText">
+            30 preguntas · Modo Examen · Aprueba con 8,0
+          </div>
+          <button type="button" class="btn btn-primary btn-lg" id="startCustomBtn">
+            <span>Comenzar cuestionario</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE QUIZ -->
+    <section id="viewQuiz" class="view" aria-label="Cuestionario en curso">
+      <div class="quiz-top-bar card">
+        <div class="quiz-top-left">
+          <button type="button" class="btn btn-ghost btn-sm" id="quitQuizBtn" title="Salir al inicio">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span>Salir</span>
+          </button>
+          <div class="quiz-meta-pills">
+            <span class="pill pill-mode" id="quizModeBadge">Modo Examen</span>
+            <span class="pill pill-progress" id="quizProgressLabel">Pregunta 1 de 30</span>
+          </div>
+        </div>
+
+        <div class="quiz-top-right">
+          <div class="timer-pill" id="quizTimerPill" title="Tiempo transcurrido">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="quizTimerText">00:00</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="finishQuizTopBtn">
+            Entregar
+          </button>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- Main question column -->
+        <div class="quiz-main">
+          <article class="card question-card" id="questionCard">
+            <div class="question-meta">
+              <div class="question-tags">
+                <span class="q-num-badge" id="qNumberBadge">Pregunta 1</span>
+                <span class="q-ref-badge" id="qManualRef">Manual #1</span>
+                <span class="q-cat-badge" id="qCategoryBadge">General</span>
+                <span class="q-img-badge hidden" id="qImageBadge">Con imagen</span>
+              </div>
+              <button type="button" class="flag-btn" id="flagQuestionBtn" aria-pressed="false" title="Marcar para revisar después">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                <span id="flagBtnLabel">Marcar</span>
+              </button>
+            </div>
+
+            <h2 class="question-text" id="questionText"></h2>
+
+            <!-- Question Image (diagram or sign) -->
+            <div class="question-media hidden" id="questionMedia">
+              <button type="button" class="media-frame" id="questionMediaBtn" title="Clic para ampliar imagen">
+                <img id="questionImg" src="" alt="" />
+                <span class="zoom-hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                  Ampliar
+                </span>
+              </button>
+            </div>
+
+            <!-- Options list -->
+            <div class="options-list" id="optionsList" role="radiogroup" aria-label="Opciones de respuesta"></div>
+
+            <!-- Instant feedback banner (practice mode) -->
+            <div class="feedback-banner hidden" id="feedbackBanner" role="status" aria-live="polite"></div>
+
+            <!-- Question Footer Actions -->
+            <div class="question-footer">
+              <button type="button" class="btn btn-secondary" id="prevQuestionBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span>Anterior</span>
+              </button>
+              <span class="kbd-hint">Teclas A–D o 1–4 · Flechas ← →</span>
+              <button type="button" class="btn btn-primary" id="nextQuestionBtn">
+                <span id="nextBtnText">Siguiente</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Question navigator sidebar -->
+        <aside class="quiz-sidebar">
+          <div class="card navigator-card">
+            <div class="nav-card-head">
+              <h3>Mapa de preguntas</h3>
+              <span class="nav-answered-counter" id="answeredCounter">0 / 30</span>
+            </div>
+            <div class="question-grid" id="questionGrid" aria-label="Navegación rápida de preguntas"></div>
+            <div class="nav-legend">
+              <span><i class="swatch sw-current"></i> Actual</span>
+              <span><i class="swatch sw-answered"></i> Respondida</span>
+              <span><i class="swatch sw-flagged"></i> Marcada</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS & GRADE -->
+    <section id="viewResults" class="view" aria-label="Resultados y nota">
+      <div class="card results-hero" id="resultsHero">
+        <div class="grade-ring-wrap">
+          <svg class="grade-ring" viewBox="0 0 140 140">
+            <circle class="ring-bg" cx="70" cy="70" r="58" />
+            <circle class="ring-fg" id="gradeRingCircle" cx="70" cy="70" r="58" />
+          </svg>
+          <div class="grade-ring-center">
+            <span class="grade-number" id="resGradeOutOf10">8,5</span>
+            <span class="grade-denom">de 10</span>
+          </div>
+        </div>
+
+        <div class="results-summary">
+          <div class="result-status-row">
+            <span class="status-badge" id="resStatusBadge">¡APROBADO!</span>
+            <span class="result-pct" id="resPercentText">85% de aciertos</span>
+          </div>
+          <h2 id="resHeadline">¡Excelente desempeño!</h2>
+          <p class="muted" id="resSubline">Superaste el mínimo de aprobación requerido (80% / 8,0).</p>
+
+          <div class="results-kpis">
+            <div class="kpi kpi-correct">
+              <strong id="kpiCorrect">0</strong>
+              <span>Correctas</span>
+            </div>
+            <div class="kpi kpi-wrong">
+              <strong id="kpiWrong">0</strong>
+              <span>Incorrectas</span>
+            </div>
+            <div class="kpi kpi-skipped">
+              <strong id="kpiSkipped">0</strong>
+              <span>Sin responder</span>
+            </div>
+            <div class="kpi kpi-time">
+              <strong id="kpiTime">00:00</strong>
+              <span>Tiempo</span>
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button type="button" class="btn btn-warning hidden" id="retryWrongBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span id="retryWrongLabel">Reintentar errores</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="repeatQuizBtn">
+              <span>Nuevo cuestionario similar</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="backToHomeBtn">
+              <span>Volver al inicio</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category / Image breakdown -->
+      <div class="card breakdown-card" id="breakdownCard">
+        <h3>Rendimiento por tema</h3>
+        <div class="breakdown-list" id="breakdownList"></div>
+      </div>
+
+      <!-- Detailed Question Review -->
+      <div class="review-section">
+        <div class="review-header">
+          <div>
+            <h2>Revisión detallada</h2>
+            <p class="muted">Revisá cada pregunta, su imagen y la respuesta correcta oficial.</p>
+          </div>
+          <div class="review-filters" id="reviewFilters" role="tablist">
+            <button type="button" class="filter-pill active" data-filter="all">Todas</button>
+            <button type="button" class="filter-pill" data-filter="wrong">Errores</button>
+            <button type="button" class="filter-pill" data-filter="skipped">Sin responder</button>
+            <button type="button" class="filter-pill" data-filter="correct">Correctas</button>
+            <button type="button" class="filter-pill" data-filter="images">Con imágenes</button>
+          </div>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: HISTORY -->
+    <section id="viewHistory" class="view" aria-label="Historial de notas">
+      <div class="history-head">
+        <div>
+          <h2>Historial de cuestionarios</h2>
+          <p class="muted">Tus intentos y notas se guardan localmente en este navegador.</p>
+        </div>
+        <div class="history-head-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="clearHistoryBtn">Borrar historial</button>
+          <button type="button" class="btn btn-primary btn-sm" id="historyNewQuizBtn">Nuevo cuestionario</button>
+        </div>
+      </div>
+
+      <div class="history-overview" id="historyOverview"></div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <!-- Confirm Submit Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-box">
+      <h3 id="confirmModalTitle">¿Entregar cuestionario?</h3>
+      <p id="confirmModalBody" class="muted"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelModalBtn">Seguir revisando</button>
+        <button type="button" class="btn btn-primary" id="confirmModalBtn">Entregar y ver nota</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <div class="lightbox-box">
+      <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Cerrar imagen">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Guía del Buen Conductor · Municipalidad de Córdoba (205 preguntas oficiales · 27 con gráficos y señales)</span>
+      <span>Uso educativo y de práctica local</span>
+    </div>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
