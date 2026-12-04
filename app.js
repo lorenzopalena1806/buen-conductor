@@ -2,6 +2,7 @@
   "use strict";
 
   const DATA = window.QUIZ_DATA;
+  const SIGNALS_EXAM = window.SIGNALS_EXAM_DATA || { meta: { groups: [] }, signals: [] };
   if (!DATA || !Array.isArray(DATA.questions)) {
     alert("Error al cargar el banco de preguntas (questions.js).");
     return;
@@ -10,6 +11,7 @@
   const STORAGE_HISTORY = "cba_buen_conductor_history_v1";
   const STORAGE_QSTATS = "cba_buen_conductor_qstats_v1";
   const STORAGE_META = "cba_buen_conductor_meta_v1";
+  const STORAGE_SIG_CYCLE = "cba_buen_conductor_sigcycle_v1";
   const RING_CIRCUMFERENCE = 2 * Math.PI * 58; // r=58 -> 364.4247
 
   // Extended categories including smart dynamic filters
@@ -20,8 +22,24 @@
     ...DATA.categories.slice(2),
   ];
 
-  const CATEGORY_MAP = new Map(EXTENDED_CATEGORIES.map((c) => [c.id, c]));
+  const CATEGORY_MAP = new Map([
+    ...EXTENDED_CATEGORIES.map((c) => [c.id, c]),
+    ["reglamentarias", { id: "reglamentarias", name: "Reglamentarias y Prohibitivas", short: "Reglamentarias" }],
+    ["preventivas", { id: "preventivas", name: "Preventivas (Advertencia)", short: "Preventivas" }],
+    ["informativas", { id: "informativas", name: "Informativas", short: "Informativas" }],
+    ["transitorias", { id: "transitorias", name: "Transitorias (Obras)", short: "Transitorias" }],
+  ]);
   const QUESTION_BY_ID = new Map(DATA.questions.map((q) => [q.id, q]));
+
+  // Dedicated Signals Evaluation Config
+  const sigConfig = {
+    group: "all", // all | reglamentarias | preventivas | informativas | transitorias
+    format: "mixed", // mixed | sign_to_text | text_to_sign
+    count: 20, // number or "all"
+    mode: "exam", // exam | practice | survival
+    timeMinutes: 0,
+    passPercentage: 80,
+  };
 
   // ========== STATE ==========
   const config = {
@@ -149,6 +167,22 @@
     signalsSearchInput: document.getElementById("signalsSearchInput"),
     signalsFilters: document.getElementById("signalsFilters"),
     signalsGrid: document.getElementById("signalsGrid"),
+
+    homeQuickSignalsExamBtn: document.getElementById("homeQuickSignalsExamBtn"),
+    homeConfigSignalsBtn: document.getElementById("homeConfigSignalsBtn"),
+    sigAvailablePill: document.getElementById("sigAvailablePill"),
+    sigGroupPills: document.getElementById("sigGroupPills"),
+    sigFormatSegmented: document.getElementById("sigFormatSegmented"),
+    sigCountChips: document.getElementById("sigCountChips"),
+    sigCustomStepper: document.getElementById("sigCustomStepper"),
+    sigCountMinusBtn: document.getElementById("sigCountMinusBtn"),
+    sigCountPlusBtn: document.getElementById("sigCountPlusBtn"),
+    sigCustomCountInput: document.getElementById("sigCustomCountInput"),
+    sigModeSegmented: document.getElementById("sigModeSegmented"),
+    sigTimerChips: document.getElementById("sigTimerChips"),
+    sigPassChips: document.getElementById("sigPassChips"),
+    sigConfigSummary: document.getElementById("sigConfigSummary"),
+    startSignalsEvalBtn: document.getElementById("startSignalsEvalBtn"),
 
     historyOverview: document.getElementById("historyOverview"),
     historyList: document.getElementById("historyList"),
@@ -427,7 +461,7 @@
 
     els.metaTotalQ.textContent = String(total);
     els.metaImgQ.textContent = String(DATA.meta.imageQuestions);
-    els.signalsCountBadge.textContent = String(DATA.signals.length);
+    els.signalsCountBadge.textContent = String(SIGNALS_EXAM.signals.length || DATA.signals.length);
 
     if (history.length > 0) {
       els.historyCountBadge.textContent = String(history.length);
@@ -644,6 +678,7 @@
         origIndex: idx,
         text: opt.text,
         image: opt.image || null,
+        caption: opt.caption || null,
       }));
       const finalOpts = shuffleOptions ? shuffleArray(indexedOpts) : indexedOpts;
       const displayOptions = finalOpts.map((opt, idx) => ({
@@ -657,6 +692,254 @@
         correctDisplayIndex,
       };
     });
+  }
+
+  // ========== DEDICATED SIGNALS EVALUATION ENGINE ==========
+  const SIGNAL_GROUP_DESCRIPTIONS = {
+    reglamentarias: "Reglamentaria / Prohibitiva (impone obligaciones, límites o prohibiciones)",
+    preventivas: "Preventiva / de Advertencia (alerta sobre peligros o características de la vía)",
+    informativas: "Informativa (orienta sobre servicios, destinos o normas de la vía)",
+    transitorias: "Transitoria (advierte obras o modificaciones temporales en la calzada)",
+  };
+
+  function getSignalsPoolByGroup(groupId) {
+    const all = SIGNALS_EXAM.signals || [];
+    if (groupId === "all") return all.slice();
+    return all.filter((s) => s.group === groupId);
+  }
+
+  function pickSignalsWithoutRepeat(pool, count) {
+    if (pool.length === 0) return [];
+    const n = Math.min(count, pool.length);
+    let seenSet = new Set(loadJSON(STORAGE_SIG_CYCLE, []));
+    const unseen = pool.filter((s) => !seenSet.has(s.id));
+    const seen = pool.filter((s) => seenSet.has(s.id));
+
+    let picked;
+    if (unseen.length === 0) {
+      // Completed full signals cycle for this pool -> reset pool IDs
+      pool.forEach((s) => seenSet.delete(s.id));
+      picked = shuffleArray(pool).slice(0, n);
+    } else if (unseen.length >= n) {
+      picked = shuffleArray(unseen).slice(0, n);
+    } else {
+      const rest = shuffleArray(seen).slice(0, n - unseen.length);
+      picked = shuffleArray(unseen.concat(rest));
+    }
+
+    picked.forEach((s) => seenSet.add(s.id));
+    saveJSON(STORAGE_SIG_CYCLE, Array.from(seenSet));
+    return picked;
+  }
+
+  function makeSignalQuestion(sig, kind) {
+    const allSignals = SIGNALS_EXAM.signals || [];
+
+    if (kind === "text_to_sign") {
+      // Pick 3 visual distractors preferably from the SAME signal family so color alone doesn't give it away
+      const sameGroup = shuffleArray(allSignals.filter((s) => s.id !== sig.id && s.group === sig.group));
+      const otherGroup = shuffleArray(allSignals.filter((s) => s.id !== sig.id && s.group !== sig.group));
+      const distractors = sameGroup.concat(otherGroup).slice(0, 3);
+      const optionSignals = shuffleArray([sig, ...distractors]);
+      const correctIdx = optionSignals.findIndex((s) => s.id === sig.id);
+
+      return {
+        id: `sig_${sig.id}_img`,
+        isSignalExam: true,
+        signalCode: sig.code,
+        category: sig.group,
+        question: `¿Cuál de estas señales indica «${sig.name}»?`,
+        options: optionSignals.map((s, i) => ({
+          letter: "abcd"[i],
+          text: "",
+          caption: `${s.name} (${s.code})`,
+          image: { src: s.image, kind: "sign-lg", alt: s.name },
+        })),
+        correct: correctIdx,
+        hasImage: true,
+        law: sig.law,
+        explanation: `${sig.name} (${sig.code}): ${sig.explanation}`,
+      };
+    }
+
+    if (kind === "category_classify") {
+      const groupOrder = shuffleArray(["reglamentarias", "preventivas", "informativas", "transitorias"]);
+      const correctIdx = groupOrder.indexOf(sig.group);
+      return {
+        id: `sig_${sig.id}_cat`,
+        isSignalExam: true,
+        signalCode: sig.code,
+        category: sig.group,
+        question: "¿A qué categoría oficial de señales de tránsito pertenece esta señal?",
+        image: { src: sig.image, kind: "sign-lg", alt: "Señal de tránsito a clasificar" },
+        options: groupOrder.map((g, i) => ({
+          letter: "abcd"[i],
+          text: SIGNAL_GROUP_DESCRIPTIONS[g],
+        })),
+        correct: correctIdx,
+        hasImage: true,
+        law: sig.law,
+        explanation: `Es la señal «${sig.name}» (${sig.code}), perteneciente al grupo ${sig.groupLabel}. ${sig.explanation}`,
+      };
+    }
+
+    // Default: sign_to_text ("¿Qué indica esta señal de tránsito?")
+    const rawOpts = shuffleArray([
+      { text: sig.shortMeaning, isCorrect: true },
+      ...sig.distractors.map((d) => ({ text: d, isCorrect: false })),
+    ]);
+    const correctIdx = rawOpts.findIndex((o) => o.isCorrect);
+
+    return {
+      id: `sig_${sig.id}_txt`,
+      isSignalExam: true,
+      signalCode: sig.code,
+      category: sig.group,
+      question: "¿Qué indica esta señal de tránsito?",
+      image: { src: sig.image, kind: "sign-lg", alt: "Señal de tránsito a identificar" },
+      options: rawOpts.map((o, i) => ({ letter: "abcd"[i], text: o.text })),
+      correct: correctIdx,
+      hasImage: true,
+      law: sig.law,
+      explanation: `${sig.name} (${sig.code}): ${sig.explanation}`,
+    };
+  }
+
+  function startSignalsEvaluation(customCfg) {
+    const cfg = { ...sigConfig, ...customCfg };
+    const pool = getSignalsPoolByGroup(cfg.group);
+    if (pool.length === 0) return;
+
+    const targetCount = cfg.count === "all" ? pool.length : Math.max(1, Math.min(cfg.count, pool.length));
+    const chosenSignals = pickSignalsWithoutRepeat(pool, targetCount);
+
+    const questions = chosenSignals.map((sig, idx) => {
+      if (cfg.format === "sign_to_text") return makeSignalQuestion(sig, "sign_to_text");
+      if (cfg.format === "text_to_sign") return makeSignalQuestion(sig, "text_to_sign");
+      // Mixed format: ~55% sign_to_text, ~30% text_to_sign (4 images), ~15% category_classify (only when all groups included)
+      if (cfg.group === "all" && idx % 6 === 5) {
+        return makeSignalQuestion(sig, "category_classify");
+      }
+      if (idx % 3 === 1) {
+        return makeSignalQuestion(sig, "text_to_sign");
+      }
+      return makeSignalQuestion(sig, "sign_to_text");
+    });
+
+    const grpMeta = (SIGNALS_EXAM.meta.groups || []).find((g) => g.id === cfg.group);
+    const titleSuffix = grpMeta && cfg.group !== "all" ? ` · ${grpMeta.short}` : "";
+
+    startQuiz({
+      title: `Evaluación de Señales${titleSuffix} (${questions.length})`,
+      category: cfg.group,
+      count: questions.length,
+      mode: cfg.mode,
+      timeMinutes: cfg.timeMinutes,
+      passPercentage: cfg.passPercentage,
+      avoidRepeat: false,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      onlyImages: true,
+      isSignalExam: true,
+      sigEvalConfig: cfg,
+      explicitQuestions: questions,
+    });
+  }
+
+  function renderSigGroupPills() {
+    if (!els.sigGroupPills) return;
+    els.sigGroupPills.innerHTML = "";
+    const groups = SIGNALS_EXAM.meta.groups || [];
+    groups.forEach((g) => {
+      const cnt = getSignalsPoolByGroup(g.id).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `cat-pill${sigConfig.group === g.id ? " active" : ""}`;
+      btn.dataset.sigGroup = g.id;
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", String(sigConfig.group === g.id));
+      btn.innerHTML = `<span>${g.name}</span><span class="cat-pill-count">${cnt}</span>`;
+      btn.addEventListener("click", () => {
+        sigConfig.group = g.id;
+        syncSigConfigUI();
+      });
+      els.sigGroupPills.appendChild(btn);
+    });
+  }
+
+  function syncSigConfigUI() {
+    if (!els.sigGroupPills) return;
+    els.sigGroupPills.querySelectorAll(".cat-pill").forEach((b) => {
+      const active = b.dataset.sigGroup === sigConfig.group;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-checked", String(active));
+    });
+
+    const available = getSignalsPoolByGroup(sigConfig.group).length;
+    els.sigAvailablePill.textContent = `${available} señal${available === 1 ? "" : "es"} disponible${available === 1 ? "" : "s"}`;
+
+    const countBtns = Array.from(els.sigCountChips.querySelectorAll(".choice-chip"));
+    countBtns.forEach((btn) => {
+      const val = btn.dataset.count;
+      if (val === "all") {
+        btn.disabled = available === 0;
+        btn.textContent = `Todas (${available})`;
+      } else {
+        btn.disabled = available < Number(val);
+      }
+    });
+
+    if (available > 0 && sigConfig.count !== "all" && sigConfig.count > available) {
+      sigConfig.count = available;
+    }
+
+    const actual =
+      available === 0 ? 0 : sigConfig.count === "all" ? available : Math.max(1, Math.min(sigConfig.count, available));
+
+    let matchedQuick = false;
+    countBtns.forEach((btn) => {
+      const val = btn.dataset.count;
+      const active =
+        (sigConfig.count === "all" && val === "all") ||
+        (sigConfig.count !== "all" && val !== "all" && Number(val) === actual);
+      if (active) matchedQuick = true;
+      btn.classList.toggle("active", active);
+    });
+
+    els.sigCustomCountInput.min = "1";
+    els.sigCustomCountInput.max = String(Math.max(1, available));
+    els.sigCustomCountInput.value = String(actual);
+    els.sigCountMinusBtn.disabled = actual <= 1;
+    els.sigCountPlusBtn.disabled = actual >= available;
+    els.sigCustomStepper.classList.toggle("custom-active", !matchedQuick);
+
+    els.sigFormatSegmented.querySelectorAll(".seg-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.format === sigConfig.format);
+    });
+    els.sigModeSegmented.querySelectorAll(".seg-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.mode === sigConfig.mode);
+    });
+    els.sigTimerChips.querySelectorAll(".choice-chip").forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.minutes) === sigConfig.timeMinutes);
+    });
+    els.sigPassChips.querySelectorAll(".choice-chip").forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.pass) === sigConfig.passPercentage);
+    });
+
+    const fmtLabels = {
+      mixed: "Formato Mixto",
+      sign_to_text: "Ver señal → significado",
+      text_to_sign: "Elegir imagen (4 señales)",
+    };
+    const modeLabels = {
+      exam: "Modo Examen",
+      practice: "Modo Práctica",
+      survival: "Supervivencia (3 vidas)",
+    };
+    const tLbl = sigConfig.timeMinutes > 0 ? `${sigConfig.timeMinutes} min` : "Sin tiempo";
+    const pLbl = (sigConfig.passPercentage / 10).toFixed(1).replace(".", ",");
+    els.sigConfigSummary.textContent = `${actual} señales · ${fmtLabels[sigConfig.format]} · ${modeLabels[sigConfig.mode]} · ${tLbl} · Aprueba ${pLbl}`;
+    els.startSignalsEvalBtn.disabled = actual === 0;
   }
 
   function startQuiz(options) {
@@ -822,11 +1105,13 @@
     const chosen = session.answers[idx];
     const isImmediate = session.config.mode === "practice" || session.config.mode === "survival";
     const isLocked = (isImmediate && chosen !== null) || session.survivalGameOver;
-    const qStats = loadQStats()[item.id];
+    const qStats = item.isSignalExam ? null : loadQStats()[item.id];
 
     // Metadata badges
     els.qNumberBadge.textContent = `Pregunta ${idx + 1}`;
-    els.qManualRef.textContent = `Manual #${item.id}`;
+    els.qManualRef.textContent = item.isSignalExam
+      ? `Señal ${item.signalCode || ""}`.trim()
+      : `Manual #${item.id}`;
     els.qCategoryBadge.textContent = CATEGORY_MAP.get(item.category)?.short || "General";
     els.qImageBadge.classList.toggle("hidden", !item.hasImage);
     els.qWeakBadge.classList.toggle("hidden", !qStats?.weak);
@@ -965,8 +1250,10 @@
 
     if (isImmediate) {
       const isRight = optIdx === item.correctDisplayIndex;
-      const { graduated } = recordQuestionOutcome(item.id, isRight);
-      if (graduated) session.graduatedMap[idx] = true;
+      if (!item.isSignalExam) {
+        const { graduated } = recordQuestionOutcome(item.id, isRight);
+        if (graduated) session.graduatedMap[idx] = true;
+      }
 
       if (session.config.mode === "survival") {
         if (isRight) {
@@ -1057,8 +1344,9 @@
         saveMeta(meta);
       }
     } else if (session.config.mode === "exam") {
-      // Record stats & cycle progress for all questions in exam mode
+      // Record stats & cycle progress for manual questions in exam mode
       session.items.forEach((item, idx) => {
+        if (item.isSignalExam) return;
         const ans = session.answers[idx];
         const isRight = ans !== null && ans === item.correctDisplayIndex;
         recordQuestionOutcome(item.id, isRight);
@@ -1181,7 +1469,24 @@
 
     const missedQuestions = session.items
       .filter((item, idx) => session.answers[idx] !== item.correctDisplayIndex)
-      .map((item) => QUESTION_BY_ID.get(item.id))
+      .map((item) => {
+        if (item.isSignalExam) {
+          return {
+            id: item.id,
+            isSignalExam: true,
+            signalCode: item.signalCode,
+            category: item.category,
+            question: item.question,
+            image: item.image || undefined,
+            options: item.options,
+            correct: item.correct,
+            hasImage: true,
+            law: item.law,
+            explanation: item.explanation,
+          };
+        }
+        return QUESTION_BY_ID.get(item.id);
+      })
       .filter(Boolean);
 
     if (missedQuestions.length > 0) {
@@ -1219,7 +1524,7 @@
       .map((item, idx) => (item.hasImage ? idx : -1))
       .filter((i) => i !== -1);
 
-    if (imgIndices.length > 0) {
+    if (imgIndices.length > 0 && !session.config.isSignalExam) {
       const imgCorrect = imgIndices.filter(
         (i) => session.answers[i] === session.items[i].correctDisplayIndex
       ).length;
@@ -1354,6 +1659,9 @@
             ? `<img src="${opt.image.src}" alt="${escapeHtml(opt.image.alt)}" />`
             : "";
           const txtHtml = opt.text ? `<span>${escapeHtml(opt.text)}</span>` : "";
+          const capHtml = opt.caption && !opt.text
+            ? `<span class="rev-opt-caption">${escapeHtml(opt.caption)}</span>`
+            : "";
           const tagHtml = tag ? `<span class="rev-opt-tag">${tag}</span>` : "";
 
           return `
@@ -1361,6 +1669,7 @@
               <strong>${opt.displayLetter.toUpperCase()})</strong>
               ${txtHtml}
               ${imgHtml}
+              ${capHtml}
               ${tagHtml}
             </div>
           `;
@@ -1377,11 +1686,15 @@
         `
         : "";
 
+      const refBadge = item.isSignalExam
+        ? `Señal ${item.signalCode || ""}`.trim()
+        : `Manual #${item.id}`;
+
       article.innerHTML = `
         <div class="rev-top">
           <div class="rev-badges">
             <span class="q-num-badge">#${idx + 1}</span>
-            <span class="q-ref-badge">Manual #${item.id}</span>
+            <span class="q-ref-badge">${escapeHtml(refBadge)}</span>
             <span class="q-cat-badge">${escapeHtml(catShort)}</span>
             ${item.hasImage ? `<span class="q-img-badge">Con imagen</span>` : ""}
           </div>
@@ -1405,15 +1718,44 @@
     });
   }
 
-  // ========== SIGNALS VISUAL GUIDE (OPCIÓN 5) ==========
+  // ========== SIGNALS VISUAL GUIDE (59 OFFICIAL SIGNS + 9 MANUAL CROSSINGS) ==========
+  function getCombinedSignalsCatalog() {
+    const official = (SIGNALS_EXAM.signals || []).map((s) => ({
+      id: s.id,
+      code: s.code,
+      name: s.name,
+      group: s.group,
+      groupLabel: s.groupLabel,
+      image: s.image,
+      kind: "sign-lg",
+      meaning: s.explanation,
+      officialSignal: s,
+    }));
+    const crossings = (DATA.signals || [])
+      .filter((s) => s.group === "situaciones")
+      .map((s) => ({
+        id: s.id,
+        code: null,
+        name: s.name,
+        group: "situaciones",
+        groupLabel: s.groupLabel,
+        image: s.image,
+        kind: s.kind,
+        meaning: s.meaning,
+        questionIds: s.questionIds,
+      }));
+    return official.concat(crossings);
+  }
+
   function renderSignalsGuide() {
-    const signals = DATA.signals || [];
+    const catalog = getCombinedSignalsCatalog();
     const counts = {
-      all: signals.length,
-      reglamentarias: signals.filter((s) => s.group === "reglamentarias").length,
-      preventivas: signals.filter((s) => s.group === "preventivas").length,
-      informativas: signals.filter((s) => s.group === "informativas").length,
-      situaciones: signals.filter((s) => s.group === "situaciones").length,
+      all: catalog.length,
+      reglamentarias: catalog.filter((s) => s.group === "reglamentarias").length,
+      preventivas: catalog.filter((s) => s.group === "preventivas").length,
+      informativas: catalog.filter((s) => s.group === "informativas").length,
+      transitorias: catalog.filter((s) => s.group === "transitorias").length,
+      situaciones: catalog.filter((s) => s.group === "situaciones").length,
     };
 
     const filterTitles = {
@@ -1421,7 +1763,8 @@
       reglamentarias: `Reglamentarias y Prohibitivas (${counts.reglamentarias})`,
       preventivas: `Preventivas (${counts.preventivas})`,
       informativas: `Informativas (${counts.informativas})`,
-      situaciones: `Demarcación y Cruces (${counts.situaciones})`,
+      transitorias: `Transitorias / Obras (${counts.transitorias})`,
+      situaciones: `Cruces del Manual (${counts.situaciones})`,
     };
 
     els.signalsFilters.querySelectorAll(".filter-pill").forEach((btn) => {
@@ -1431,11 +1774,11 @@
     });
 
     const qNorm = normalizeText(signalSearchQuery.trim());
-    const filtered = signals.filter((sig) => {
+    const filtered = catalog.filter((sig) => {
       const groupOk = activeSignalGroup === "all" || sig.group === activeSignalGroup;
       if (!groupOk) return false;
       if (!qNorm) return true;
-      const hay = normalizeText(`${sig.name} ${sig.groupLabel} ${sig.meaning}`);
+      const hay = normalizeText(`${sig.name} ${sig.code || ""} ${sig.groupLabel} ${sig.meaning}`);
       return hay.includes(qNorm);
     });
 
@@ -1444,7 +1787,7 @@
       els.signalsGrid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
           <h3>No encontramos señales con "${escapeHtml(signalSearchQuery)}"</h3>
-          <p>Probá con otra palabra clave como "velocidad", "estacionar", "camiones" o "PARE".</p>
+          <p>Probá con otra palabra clave como "velocidad", "estacionar", "obras", "autopista", "R-8" o "PARE".</p>
         </div>
       `;
       return;
@@ -1453,8 +1796,13 @@
     filtered.forEach((sig) => {
       const card = document.createElement("article");
       card.className = "signal-card";
-      const qRefs = sig.questionIds.map((id) => `#${id}`).join(", ");
-      const qCount = sig.questionIds.length;
+
+      const refLabel = sig.code
+        ? `Código ${sig.code}`
+        : `Manual ${(sig.questionIds || []).map((id) => `#${id}`).join(", ")}`;
+      const btnLabel = sig.officialSignal
+        ? "Evaluar señal"
+        : `Practicar (${(sig.questionIds || []).length})`;
 
       card.innerHTML = `
         <div class="signal-visual" data-zoom-src="${sig.image}" data-zoom-alt="${escapeHtml(sig.name)}" title="Clic para ampliar">
@@ -1466,22 +1814,46 @@
         </div>
         <p class="signal-meaning">${escapeHtml(sig.meaning)}</p>
         <div class="signal-footer">
-          <span class="signal-refs">Manual ${qRefs}</span>
+          <span class="signal-refs">${escapeHtml(refLabel)}</span>
           <button type="button" class="btn btn-secondary btn-sm" data-practice-signal="${sig.id}">
-            Practicar (${qCount})
+            ${escapeHtml(btnLabel)}
           </button>
         </div>
       `;
 
       const visual = card.querySelector(".signal-visual");
-      visual.addEventListener("click", () => openLightbox(sig.image, `${sig.name} — ${sig.meaning}`));
+      visual.addEventListener("click", () =>
+        openLightbox(sig.image, `${sig.name}${sig.code ? ` (${sig.code})` : ""} — ${sig.meaning}`)
+      );
 
       const pracBtn = card.querySelector("[data-practice-signal]");
       pracBtn.addEventListener("click", () => {
-        const qs = sig.questionIds.map((id) => QUESTION_BY_ID.get(id)).filter(Boolean);
+        if (sig.officialSignal) {
+          const qs = [
+            makeSignalQuestion(sig.officialSignal, "sign_to_text"),
+            makeSignalQuestion(sig.officialSignal, "text_to_sign"),
+          ];
+          startQuiz({
+            title: `Práctica de señal: ${sig.name}`,
+            category: sig.group,
+            count: qs.length,
+            mode: "practice",
+            timeMinutes: 0,
+            passPercentage: 80,
+            avoidRepeat: false,
+            shuffleQuestions: false,
+            shuffleOptions: false,
+            onlyImages: true,
+            isSignalExam: true,
+            sigEvalConfig: { ...sigConfig, group: sig.group, count: 10 },
+            explicitQuestions: qs,
+          });
+          return;
+        }
+        const qs = (sig.questionIds || []).map((id) => QUESTION_BY_ID.get(id)).filter(Boolean);
         if (qs.length === 0) return;
         startQuiz({
-          title: `Señal: ${sig.name}`,
+          title: `Situación: ${sig.name}`,
           category: "images",
           count: qs.length,
           mode: "practice",
@@ -1642,6 +2014,8 @@
     );
     els.navSignalsBtn.addEventListener("click", () =>
       guardLeaveActiveQuiz(() => {
+        renderSigGroupPills();
+        syncSigConfigUI();
         renderSignalsGuide();
         showView("signals");
       })
@@ -1878,6 +2252,10 @@
     // Results actions
     els.repeatQuizBtn.addEventListener("click", () => {
       if (!session) return;
+      if (session.config.isSignalExam && session.config.sigEvalConfig) {
+        startSignalsEvaluation(session.config.sigEvalConfig);
+        return;
+      }
       const prevCfg = { ...session.config };
       delete prevCfg.explicitQuestions;
       if (prevCfg.category === "weak" && getWeakQuestionIds().length === 0) {
@@ -1898,6 +2276,103 @@
       activeReviewFilter = btn.dataset.filter;
       renderReviewFilters();
       renderReviewList();
+    });
+
+    // Home Featured Signals Evaluation Banner
+    if (els.homeQuickSignalsExamBtn) {
+      els.homeQuickSignalsExamBtn.addEventListener("click", () => {
+        startSignalsEvaluation({
+          group: "all",
+          format: "mixed",
+          count: 20,
+          mode: "exam",
+          timeMinutes: 15,
+          passPercentage: 80,
+        });
+      });
+    }
+
+    if (els.homeConfigSignalsBtn) {
+      els.homeConfigSignalsBtn.addEventListener("click", () => {
+        renderSigGroupPills();
+        syncSigConfigUI();
+        renderSignalsGuide();
+        showView("signals");
+      });
+    }
+
+    // Signals Evaluation Configurator controls
+    const setExactSigCount = (rawVal) => {
+      const available = getSignalsPoolByGroup(sigConfig.group).length;
+      if (available === 0) return;
+      const n = parseInt(rawVal, 10);
+      if (Number.isNaN(n)) return;
+      sigConfig.count = Math.max(1, Math.min(n, available));
+      syncSigConfigUI();
+    };
+
+    els.sigCountChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".choice-chip");
+      if (!btn || btn.disabled) return;
+      sigConfig.count = btn.dataset.count === "all" ? "all" : Number(btn.dataset.count);
+      syncSigConfigUI();
+    });
+
+    els.sigCountMinusBtn.addEventListener("click", () => {
+      const cur = parseInt(els.sigCustomCountInput.value, 10) || 1;
+      setExactSigCount(cur - 1);
+    });
+
+    els.sigCountPlusBtn.addEventListener("click", () => {
+      const cur = parseInt(els.sigCustomCountInput.value, 10) || 0;
+      setExactSigCount(cur + 1);
+    });
+
+    els.sigCustomCountInput.addEventListener("change", () => {
+      setExactSigCount(els.sigCustomCountInput.value);
+    });
+
+    els.sigCustomCountInput.addEventListener("input", () => {
+      const raw = els.sigCustomCountInput.value;
+      if (!raw) return;
+      const n = parseInt(raw, 10);
+      const max = getSignalsPoolByGroup(sigConfig.group).length;
+      if (!Number.isNaN(n) && n >= 1 && n <= max) {
+        sigConfig.count = n;
+        syncSigConfigUI();
+      }
+    });
+
+    els.sigFormatSegmented.addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      sigConfig.format = btn.dataset.format;
+      syncSigConfigUI();
+    });
+
+    els.sigModeSegmented.addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      sigConfig.mode = btn.dataset.mode;
+      syncSigConfigUI();
+    });
+
+    els.sigTimerChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".choice-chip");
+      if (!btn) return;
+      sigConfig.timeMinutes = Number(btn.dataset.minutes);
+      syncSigConfigUI();
+    });
+
+    els.sigPassChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".choice-chip");
+      if (!btn) return;
+      sigConfig.passPercentage = Number(btn.dataset.pass);
+      syncSigConfigUI();
+    });
+
+    els.startSignalsEvalBtn.addEventListener("click", () => {
+      startSignalsEvaluation(sigConfig);
     });
 
     // Signals Guide controls
@@ -2016,6 +2491,8 @@
 
   // ========== BOOTSTRAP ==========
   updateGlobalStats();
+  renderSigGroupPills();
+  syncSigConfigUI();
   renderSignalsGuide();
   initEvents();
 })();

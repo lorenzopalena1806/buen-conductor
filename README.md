@@ -5,7 +5,8 @@ Aplicación web interactiva para practicar el examen teórico de conducir con ba
 ## Características
 
 - **205 preguntas oficiales** organizadas por categoría (Normas generales y señales, Motovehículos, Camiones y carga, Transporte público, Emergencias y seguridad, Transporte escolar, Auto Taxi y Auto Remis).
-- **27 preguntas con imágenes y señales viales** (29 gráficos extraídos del manual oficial, incluyendo diagramas de intersecciones, señales y opciones gráficas con zoom).
+- **Evaluación exclusiva de Señales de Tránsito (59 señales oficiales de Argentina — Ley 24.449):** evaluación dedicada con imágenes de alta calidad que incluye **Reglamentarias/Prohibitivas (20)**, **Preventivas/Advertencia (19)**, **Informativas (14)** y **Transitorias de obra (6)**, con 3 formatos (Mixto, *Ver señal → significado*, *Elegir entre 4 imágenes*), cantidad exacta personalizable, calificación sobre 10, desglose por familia y guía visual completa con buscador.
+- **27 preguntas con imágenes y señales viales** del manual oficial de Córdoba (29 gráficos extraídos del PDF).
 - **Explicación y ordenanza municipal en cada pregunta:** al practicar o revisar el examen, cada respuesta incluye una explicación breve del *porqué* y la ordenanza correspondiente (*Ord. 9.981 Código de Tránsito*, *Ord. 10.216 Alcoholemia*, *Ord. 9.151 Cinturón*, *Ord. 9.057 Transporte Escolar*, *Ord. 10.270 Taxi y Remis*).
 - **Guía Visual de Señales de Tránsito:** pestaña dedicada con las **25 señales y situaciones viales** clasificadas (Reglamentarias/Prohibitivas, Preventivas, Informativas y Demarcación/Cruces), buscador instantáneo, zoom y botón para practicar sus preguntas.
 - **Selección inteligente sin repetir entre intentos:** mezcla Fisher-Yates dentro de cada cuestionario + seguimiento del ciclo de 205 preguntas en el navegador para priorizar siempre preguntas nuevas antes de repetir.
