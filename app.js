@@ -78,12 +78,12 @@
     signalsCountBadge: document.getElementById("signalsCountBadge"),
     historyCountBadge: document.getElementById("historyCountBadge"),
 
-    metaTotalQ: document.getElementById("metaTotalQ"),
-    metaImgQ: document.getElementById("metaImgQ"),
+    heroStartExamBtn: document.getElementById("heroStartExamBtn"),
     metaBestGrade: document.getElementById("metaBestGrade"),
 
+    cycleRingCircle: document.getElementById("cycleRingCircle"),
+    cyclePctText: document.getElementById("cyclePctText"),
     cycleProgressText: document.getElementById("cycleProgressText"),
-    cycleBarFill: document.getElementById("cycleBarFill"),
     resetCycleBtn: document.getElementById("resetCycleBtn"),
     weakCountDisplay: document.getElementById("weakCountDisplay"),
     stripWeakBtn: document.getElementById("stripWeakBtn"),
@@ -167,6 +167,10 @@
     signalsSearchInput: document.getElementById("signalsSearchInput"),
     signalsFilters: document.getElementById("signalsFilters"),
     signalsGrid: document.getElementById("signalsGrid"),
+    sigTabEvalBtn: document.getElementById("sigTabEvalBtn"),
+    sigTabGuideBtn: document.getElementById("sigTabGuideBtn"),
+    sigPanelEval: document.getElementById("sigPanelEval"),
+    sigPanelGuide: document.getElementById("sigPanelGuide"),
 
     homeQuickSignalsExamBtn: document.getElementById("homeQuickSignalsExamBtn"),
     homeConfigSignalsBtn: document.getElementById("homeConfigSignalsBtn"),
@@ -450,7 +454,9 @@
     return cfg.mode === "survival" ? result : cfg.shuffleQuestions ? shuffleArray(result) : result;
   }
 
-  // ========== GLOBAL STATS & STRIP SYNC ==========
+  // ========== GLOBAL STATS & HERO RING SYNC ==========
+  const MINI_RING_CIRCUMFERENCE = 2 * Math.PI * 29; // r=29 -> 182.2124
+
   function updateGlobalStats() {
     const history = loadHistory();
     const meta = loadMeta();
@@ -458,28 +464,31 @@
     const seenCount = getSeenInCycleCount();
     const total = DATA.meta.totalQuestions;
     const unseenCount = total - seenCount;
+    const seenRatio = total > 0 ? seenCount / total : 0;
+    const seenPct = Math.round(seenRatio * 100);
 
-    els.metaTotalQ.textContent = String(total);
-    els.metaImgQ.textContent = String(DATA.meta.imageQuestions);
     els.signalsCountBadge.textContent = String(SIGNALS_EXAM.signals.length || DATA.signals.length);
 
     if (history.length > 0) {
       els.historyCountBadge.textContent = String(history.length);
       els.historyCountBadge.classList.remove("hidden");
       const best = Math.max(...history.map((h) => h.grade10));
-      els.metaBestGrade.textContent = `${best.toFixed(1).replace(".", ",")}/10`;
+      els.metaBestGrade.textContent = `${best.toFixed(1).replace(".", ",")}`;
     } else {
       els.historyCountBadge.classList.add("hidden");
       els.metaBestGrade.textContent = "—";
     }
 
-    // Progress strip
-    els.cycleProgressText.textContent = `${seenCount} / ${total} preguntas vistas (${unseenCount} nuevas)`;
-    els.cycleBarFill.style.width = `${Math.round((seenCount / total) * 100)}%`;
+    // Hero frosted glass readiness panel
+    els.cycleProgressText.textContent = `${seenCount} / ${total} vistas`;
+    if (els.cyclePctText) els.cyclePctText.textContent = `${seenPct}%`;
+    if (els.cycleRingCircle) {
+      els.cycleRingCircle.style.strokeDasharray = String(MINI_RING_CIRCUMFERENCE);
+      els.cycleRingCircle.style.strokeDashoffset = String(MINI_RING_CIRCUMFERENCE * (1 - seenRatio));
+    }
     els.resetCycleBtn.disabled = seenCount === 0;
 
     els.weakCountDisplay.textContent = String(weakIds.length);
-    els.stripWeakBtn.classList.toggle("hidden", weakIds.length === 0);
     els.survivalBestDisplay.textContent = String(meta.bestSurvivalStreak || 0);
 
     // Preset dynamic badges
@@ -487,16 +496,30 @@
     els.presetWeakCard.classList.toggle("preset-muted", weakIds.length === 0);
     if (weakIds.length === 0) {
       els.presetWeakDesc.textContent =
-        "Todavía no tenés errores acumulados. Hacé un simulacro y acá se guardarán automáticamente tus puntos débiles.";
+        "Sin errores acumulados aún. Cuando falles alguna pregunta, se guardará automáticamente aquí para reforzarla.";
     } else {
-      els.presetWeakDesc.textContent = `Tenés ${weakIds.length} pregunta${weakIds.length === 1 ? "" : "s"} para reforzar. Salen de esta lista cuando las acertás 2 veces seguidas.`;
+      els.presetWeakDesc.textContent = `Tenés ${weakIds.length} pregunta${weakIds.length === 1 ? "" : "s"} para reforzar. Salen de esta lista al acertarlas 2 veces seguidas.`;
     }
 
-    els.presetUnseenTag.textContent =
-      unseenCount > 0 ? `${unseenCount} nueva${unseenCount === 1 ? "" : "s"}` : "Ciclo completo";
+    els.presetUnseenTag.textContent = unseenCount > 0 ? String(unseenCount) : "0";
 
     renderCategoryPills();
     syncConfigUI();
+  }
+
+  function setSignalsSubtab(tab) {
+    const isEval = tab === "eval";
+    if (els.sigTabEvalBtn) {
+      els.sigTabEvalBtn.classList.toggle("active", isEval);
+      els.sigTabEvalBtn.setAttribute("aria-selected", String(isEval));
+    }
+    if (els.sigTabGuideBtn) {
+      els.sigTabGuideBtn.classList.toggle("active", !isEval);
+      els.sigTabGuideBtn.setAttribute("aria-selected", String(!isEval));
+    }
+    if (els.sigPanelEval) els.sigPanelEval.classList.toggle("active", isEval);
+    if (els.sigPanelGuide) els.sigPanelGuide.classList.toggle("active", !isEval);
+    if (!isEval) renderSignalsGuide();
   }
 
   // ========== VIEW NAVIGATION ==========
@@ -2031,7 +2054,7 @@
     els.resetCycleBtn.addEventListener("click", () => {
       openConfirmModal(
         "¿Reiniciar ciclo sin repetición?",
-        "Todas las 205 preguntas volverán a figurar como 'nuevas' para próximos cuestionarios. Tu historial de notas y puntos débiles NO se borrarán.",
+        `Todas las ${DATA.meta.totalQuestions} preguntas de Categoría B volverán a figurar como 'nuevas' para próximos cuestionarios. Tu historial de notas y puntos débiles NO se borrarán.`,
         "Reiniciar ciclo",
         () => {
           resetCurrentCycle();
@@ -2042,27 +2065,43 @@
 
     els.stripWeakBtn.addEventListener("click", startWeakPointsQuiz);
 
-    // Quick-start presets (6 modes)
-    document.querySelectorAll(".preset-card[data-preset]").forEach((card) => {
+    const launchExamPreset = () => {
+      startQuiz({
+        title: "Simulacro Oficial Cat. B (30)",
+        category: "all",
+        count: 30,
+        mode: "exam",
+        timeMinutes: 30,
+        passPercentage: 80,
+        avoidRepeat: true,
+        shuffleQuestions: true,
+        shuffleOptions: false,
+        onlyImages: false,
+        ensureMinImages: 5,
+      });
+    };
+
+    if (els.heroStartExamBtn) {
+      els.heroStartExamBtn.addEventListener("click", launchExamPreset);
+    }
+
+    // Signals sub-tabs
+    if (els.sigTabEvalBtn) {
+      els.sigTabEvalBtn.addEventListener("click", () => setSignalsSubtab("eval"));
+    }
+    if (els.sigTabGuideBtn) {
+      els.sigTabGuideBtn.addEventListener("click", () => setSignalsSubtab("guide"));
+    }
+
+    // Quick-start presets (cards + quick strip)
+    document.querySelectorAll("[data-preset]").forEach((card) => {
       card.addEventListener("click", () => {
         const preset = card.dataset.preset;
         if (preset === "exam") {
-          startQuiz({
-            title: "Simulacro de Examen",
-            category: "all",
-            count: 30,
-            mode: "exam",
-            timeMinutes: 30,
-            passPercentage: 80,
-            avoidRepeat: true,
-            shuffleQuestions: true,
-            shuffleOptions: false,
-            onlyImages: false,
-            ensureMinImages: 5,
-          });
+          launchExamPreset();
         } else if (preset === "blitz") {
           startQuiz({
-            title: "Examen Relámpago (15 preg.)",
+            title: "Examen Relámpago Cat. B (15)",
             category: "all",
             count: 15,
             mode: "exam",
@@ -2076,7 +2115,7 @@
           });
         } else if (preset === "images") {
           startQuiz({
-            title: "Señales e Imágenes (27)",
+            title: `Gráficas del manual Cat. B (${DATA.meta.imageQuestions})`,
             category: "images",
             count: "all",
             mode: "practice",
@@ -2091,7 +2130,7 @@
           startWeakPointsQuiz();
         } else if (preset === "survival") {
           startQuiz({
-            title: "Supervivencia (3 vidas)",
+            title: "Supervivencia Cat. B (3 vidas)",
             category: "all",
             count: "all",
             mode: "survival",
@@ -2111,7 +2150,7 @@
           }
           const take = Math.min(25, unseenPool.length);
           startQuiz({
-            title: `Preguntas Nuevas (${take})`,
+            title: `Preguntas Nuevas Cat. B (${take})`,
             category: "unseen",
             count: take,
             mode: "exam",
@@ -2119,6 +2158,19 @@
             passPercentage: 80,
             avoidRepeat: true,
             shuffleQuestions: true,
+            shuffleOptions: false,
+            onlyImages: false,
+          });
+        } else if (preset === "full") {
+          startQuiz({
+            title: `Banco Completo Cat. B (${DATA.meta.totalQuestions})`,
+            category: "all",
+            count: "all",
+            mode: "exam",
+            timeMinutes: 0,
+            passPercentage: 80,
+            avoidRepeat: false,
+            shuffleQuestions: false,
             shuffleOptions: false,
             onlyImages: false,
           });
@@ -2378,7 +2430,7 @@
     // Signals Guide controls
     els.signalsQuizBtn.addEventListener("click", () => {
       startQuiz({
-        title: "Señales e Imágenes (27)",
+        title: `Gráficas del manual Cat. B (${DATA.meta.imageQuestions})`,
         category: "images",
         count: "all",
         mode: "practice",

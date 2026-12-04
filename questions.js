@@ -1,58 +1,49 @@
-// Generado automáticamente desde la Guía del Buen Conductor (Municipalidad de Córdoba)
+// Banco oficial Categoría B (Auto Particular) — Guía del Buen Conductor (Municipalidad de Córdoba)
 window.QUIZ_DATA = {
   "meta": {
-    "title": "Guía del Buen Conductor",
-    "subtitle": "Municipalidad de Córdoba — Normativas de Tránsito Vigentes",
-    "totalQuestions": 205,
-    "imageQuestions": 27,
-    "signalsCount": 25,
+    "title": "Licencia de Conducir · Auto Particular (Cat. B)",
+    "subtitle": "Guía del Buen Conductor · Municipalidad de Córdoba",
+    "licenseCategory": "B",
+    "totalQuestions": 157,
+    "imageQuestions": 25,
+    "signalsCount": 23,
     "passPercentage": 80
   },
   "categories": [
     {
       "id": "all",
-      "name": "Todas las preguntas",
-      "short": "Todas"
+      "name": "Todo el examen (Cat. B)",
+      "short": "Todo Cat. B"
     },
     {
       "id": "images",
-      "name": "Solo con imágenes y señales",
+      "name": "Con imágenes y cruces",
       "short": "Con imágenes"
     },
     {
-      "id": "general",
-      "name": "Normas generales y señales (Cat. B)",
-      "short": "General"
+      "id": "prioridades",
+      "name": "Prioridades y cruces",
+      "short": "Prioridades"
     },
     {
-      "id": "motos",
-      "name": "Motovehículos (Cat. A)",
-      "short": "Motos"
+      "id": "senales",
+      "name": "Señales y demarcación",
+      "short": "Señales"
     },
     {
-      "id": "carga",
-      "name": "Camiones y transporte de carga",
-      "short": "Carga"
+      "id": "velocidad_maniobras",
+      "name": "Velocidades y maniobras",
+      "short": "Maniobras"
     },
     {
-      "id": "transporte_publico",
-      "name": "Transporte público de pasajeros",
-      "short": "Transporte público"
+      "id": "estacionamiento",
+      "name": "Estacionamiento",
+      "short": "Estacionamiento"
     },
     {
-      "id": "emergencias_seguridad",
-      "name": "Emergencias y seguridad",
-      "short": "Emergencias"
-    },
-    {
-      "id": "escolar",
-      "name": "Transporte escolar",
-      "short": "Escolar"
-    },
-    {
-      "id": "taxi_remis",
-      "name": "Auto Taxi y Auto Remis",
-      "short": "Taxi y Remis"
+      "id": "documentacion_seguridad",
+      "name": "Licencia, ITV y seguridad",
+      "short": "Seguridad e ITV"
     }
   ],
   "signals": [
@@ -167,30 +158,6 @@ window.QUIZ_DATA = {
       "meaning": "Señal reglamentaria de prohibición (círculo con borde y barra diagonal roja) que impide efectuar el giro hacia la derecha.",
       "questionIds": [
         153
-      ]
-    },
-    {
-      "id": "prohibido_camiones",
-      "name": "Prohibición de circular camiones",
-      "group": "reglamentarias",
-      "groupLabel": "Prohibitiva",
-      "image": "assets/images/q164.png",
-      "kind": "sign",
-      "meaning": "Impide el tránsito de camiones y transporte pesado de carga por la vía señalizada.",
-      "questionIds": [
-        164
-      ]
-    },
-    {
-      "id": "peso_max_5_5t",
-      "name": "Limitación de peso (5,5 toneladas)",
-      "group": "reglamentarias",
-      "groupLabel": "Prohibitiva",
-      "image": "assets/images/q165.png",
-      "kind": "sign",
-      "meaning": "Prohíbe circular a camiones cuyo peso total (vehículo más carga) exceda las 5,5 toneladas.",
-      "questionIds": [
-        165
       ]
     },
     {
@@ -366,7 +333,7 @@ window.QUIZ_DATA = {
     {
       "id": 1,
       "page": 2,
-      "category": "general",
+      "category": "prioridades",
       "question": "La luz amarilla intermitente del semáforo indica:",
       "options": [
         {
@@ -390,7 +357,7 @@ window.QUIZ_DATA = {
     {
       "id": 2,
       "page": 2,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Quién tiene prioridad de paso en una rotonda?",
       "options": [
         {
@@ -410,7 +377,7 @@ window.QUIZ_DATA = {
     {
       "id": 3,
       "page": 2,
-      "category": "general",
+      "category": "senales",
       "question": "La “banda de detención”, que es la línea transversal ancha marcada sobre la calzada (pavimento), indica:",
       "options": [
         {
@@ -434,7 +401,7 @@ window.QUIZ_DATA = {
     {
       "id": 4,
       "page": 2,
-      "category": "general",
+      "category": "senales",
       "question": "¿En curvas o pendientes qué indica la demarcación horizontal “doble línea amarilla o blanca continua”?",
       "options": [
         {
@@ -458,7 +425,7 @@ window.QUIZ_DATA = {
     {
       "id": 5,
       "page": 2,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "Está atravesando un cruce de avenidas sin semáforos a 30 Km/h, Ud. está:",
       "options": [
         {
@@ -482,7 +449,7 @@ window.QUIZ_DATA = {
     {
       "id": 6,
       "page": 2,
-      "category": "general",
+      "category": "prioridades",
       "question": "En esta intersección Ud. conduce el auto rojo, debe:",
       "options": [
         {
@@ -507,7 +474,7 @@ window.QUIZ_DATA = {
     {
       "id": 7,
       "page": 2,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿En intersecciones (bocacalles) semaforizadas debe avanzar con luz verde a su frente, si del otro lado de la intersección hay un embotellamiento de tránsito?",
       "options": [
         {
@@ -531,7 +498,7 @@ window.QUIZ_DATA = {
     {
       "id": 8,
       "page": 2,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Quién tiene prioridad en una senda peatonal no regulada por agente de tránsito, ni por semáforo?",
       "options": [
         {
@@ -551,7 +518,7 @@ window.QUIZ_DATA = {
     {
       "id": 9,
       "page": 3,
-      "category": "general",
+      "category": "senales",
       "question": "¿Ante esta señal cuál es la conducta a seguir?",
       "options": [
         {
@@ -580,7 +547,7 @@ window.QUIZ_DATA = {
     {
       "id": 10,
       "page": 3,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿Cuál es la velocidad máxima de circulación en avenidas de la Ciudad de Córdoba?",
       "options": [
         {
@@ -604,7 +571,7 @@ window.QUIZ_DATA = {
     {
       "id": 11,
       "page": 3,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Los vehículos que giran en una esquina regulada por semáforos deben detener la marcha para ceder el paso a los peatones que están por cruzar la calzada (pavimento)?",
       "options": [
         {
@@ -624,7 +591,7 @@ window.QUIZ_DATA = {
     {
       "id": 12,
       "page": 3,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿Qué debe hacer un conductor, antes de llegar a una intersección (esquina), si desea girar a la izquierda o a la derecha?",
       "options": [
         {
@@ -648,7 +615,7 @@ window.QUIZ_DATA = {
     {
       "id": 13,
       "page": 3,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Qué debe hacer Ud., si llegando a un cruce (esquina) en el que el semáforo se encuentra en luz roja, un inspector de tránsito le indica que continúe la marcha?",
       "options": [
         {
@@ -672,7 +639,7 @@ window.QUIZ_DATA = {
     {
       "id": 14,
       "page": 3,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿Después de realizar un adelantamiento, tiene Ud. conductor la obligación de advertir con el guiño correspondiente la maniobra de retorno hacia el carril derecho?",
       "options": [
         {
@@ -696,7 +663,7 @@ window.QUIZ_DATA = {
     {
       "id": 15,
       "page": 3,
-      "category": "general",
+      "category": "prioridades",
       "question": "Todo vehículo que se aproxima a un cruce NO semaforizado, debe ceder el paso a los peatones que inician el cruce de calzada. ¿Esto es obligatorio?:",
       "options": [
         {
@@ -720,7 +687,7 @@ window.QUIZ_DATA = {
     {
       "id": 16,
       "page": 3,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "Para advertir la inconveniencia del sobrepaso al vehículo que se nos quiera adelantar se pondrá:",
       "options": [
         {
@@ -744,7 +711,7 @@ window.QUIZ_DATA = {
     {
       "id": 17,
       "page": 3,
-      "category": "general",
+      "category": "senales",
       "question": "¿Se puede circular con un vehículo sobre las líneas pintadas en el pavimento que separan carriles?",
       "options": [
         {
@@ -764,7 +731,7 @@ window.QUIZ_DATA = {
     {
       "id": 18,
       "page": 4,
-      "category": "general",
+      "category": "senales",
       "question": "¿Qué línea pintada en el pavimento me permite cambiar de carril?",
       "options": [
         {
@@ -788,7 +755,7 @@ window.QUIZ_DATA = {
     {
       "id": 19,
       "page": 4,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿La luz roja intermitente del semáforo qué significa?",
       "options": [
         {
@@ -812,7 +779,7 @@ window.QUIZ_DATA = {
     {
       "id": 20,
       "page": 4,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Al circular por la vía pública conduciendo un automotor, debo portar la licencia de conducir en vigencia?",
       "options": [
         {
@@ -832,7 +799,7 @@ window.QUIZ_DATA = {
     {
       "id": 21,
       "page": 4,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Por qué lugar y en qué sentido deberá caminar el peatón en las zonas donde no hay vereda?",
       "options": [
         {
@@ -856,7 +823,7 @@ window.QUIZ_DATA = {
     {
       "id": 22,
       "page": 4,
-      "category": "general",
+      "category": "senales",
       "question": "El triángulo que está pintado en la calzada (pavimento) indica:",
       "options": [
         {
@@ -885,7 +852,7 @@ window.QUIZ_DATA = {
     {
       "id": 23,
       "page": 4,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿En una intersección no regulada por señales, ni semáforos, ni agente de tránsito, qué vehículo tiene prioridad de paso?",
       "options": [
         {
@@ -914,7 +881,7 @@ window.QUIZ_DATA = {
     {
       "id": 24,
       "page": 5,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿En la situación graficada, tratándose de un cruce NO semaforizado, quién tiene prioridad de paso?",
       "options": [
         {
@@ -943,7 +910,7 @@ window.QUIZ_DATA = {
     {
       "id": 25,
       "page": 5,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿En la situación graficada, el vehículo celeste circula correctamente?",
       "options": [
         {
@@ -972,7 +939,7 @@ window.QUIZ_DATA = {
     {
       "id": 26,
       "page": 5,
-      "category": "general",
+      "category": "prioridades",
       "question": "Al llegar a una intersección (esquina) sin señalizar, como conductor debo:",
       "options": [
         {
@@ -996,7 +963,7 @@ window.QUIZ_DATA = {
     {
       "id": 27,
       "page": 5,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿En qué caso de los que se cita está permitido adelantarse?",
       "options": [
         {
@@ -1020,7 +987,7 @@ window.QUIZ_DATA = {
     {
       "id": 28,
       "page": 5,
-      "category": "general",
+      "category": "senales",
       "question": "¿Qué línea pintada en el pavimento me prohíbe cambiar de carril?",
       "options": [
         {
@@ -1040,7 +1007,7 @@ window.QUIZ_DATA = {
     {
       "id": 29,
       "page": 5,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿En la situación graficada, puede adelantar el automóvil al ómnibus?",
       "options": [
         {
@@ -1069,7 +1036,7 @@ window.QUIZ_DATA = {
     {
       "id": 30,
       "page": 6,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿ Está permitido el adelantamiento por la derecha?",
       "options": [
         {
@@ -1093,7 +1060,7 @@ window.QUIZ_DATA = {
     {
       "id": 31,
       "page": 6,
-      "category": "general",
+      "category": "senales",
       "question": "Ud. circula por un carril que se encuentra pintado sobre el pavimento con una flecha que indica sólo posibilidad de girar a la derecha. Ud. :",
       "options": [
         {
@@ -1113,7 +1080,7 @@ window.QUIZ_DATA = {
     {
       "id": 32,
       "page": 6,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿En una intersección (esquina) semaforizada con luz roja a su frente, ante la indicación del agente de tránsito de avanzar, Ud. qué hace?",
       "options": [
         {
@@ -1133,7 +1100,7 @@ window.QUIZ_DATA = {
     {
       "id": 33,
       "page": 6,
-      "category": "general",
+      "category": "prioridades",
       "question": "En una intersección se presenta una bicicleta circulando por su derecha. ¿Ud. conductor de un automóvil, debe cederle el paso?",
       "options": [
         {
@@ -1157,7 +1124,7 @@ window.QUIZ_DATA = {
     {
       "id": 34,
       "page": 6,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿En esta situación, qué debe hacer Ud. que conduce el auto rojo?",
       "options": [
         {
@@ -1186,7 +1153,7 @@ window.QUIZ_DATA = {
     {
       "id": 35,
       "page": 6,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿En qué caso puede Ud. circular habiéndosele vencido el I.T.V. de su vehículo?",
       "options": [
         {
@@ -1206,7 +1173,7 @@ window.QUIZ_DATA = {
     {
       "id": 36,
       "page": 6,
-      "category": "general",
+      "category": "prioridades",
       "question": "La luz del semáforo está roja, pero la flecha de giro derecho está en verde. Esto le indica:",
       "options": [
         {
@@ -1235,7 +1202,7 @@ window.QUIZ_DATA = {
     {
       "id": 37,
       "page": 7,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "Si Ud. comete una infracción al realizar una maniobra de adelantamiento. ¿Puede ser requerido por el agente de tránsito para comprobar su grado de alcoholemia?",
       "options": [
         {
@@ -1259,7 +1226,7 @@ window.QUIZ_DATA = {
     {
       "id": 38,
       "page": 7,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Deberá Ud. ceder el paso a los vehículos de policía, bomberos o ambulancias?",
       "options": [
         {
@@ -1283,7 +1250,7 @@ window.QUIZ_DATA = {
     {
       "id": 39,
       "page": 7,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿Deberá Ud. circular por la banquina para que otro conductor pueda adelantarle?",
       "options": [
         {
@@ -1307,7 +1274,7 @@ window.QUIZ_DATA = {
     {
       "id": 40,
       "page": 7,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "En una calzada (pavimento) sin señalización, puede estacionar en:",
       "options": [
         {
@@ -1331,7 +1298,7 @@ window.QUIZ_DATA = {
     {
       "id": 41,
       "page": 7,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "Ud. conductor, utiliza las luces altas:",
       "options": [
         {
@@ -1355,7 +1322,7 @@ window.QUIZ_DATA = {
     {
       "id": 42,
       "page": 7,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿Hay que encender las luces de giro siempre que se produzca un cambio de carril?",
       "options": [
         {
@@ -1375,7 +1342,7 @@ window.QUIZ_DATA = {
     {
       "id": 43,
       "page": 7,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Está permitido mientras conduzco utilizar sistema de comunicación telefónica manual?",
       "options": [
         {
@@ -1395,7 +1362,7 @@ window.QUIZ_DATA = {
     {
       "id": 44,
       "page": 7,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "En la Ciudad de Córdoba es obligatorio que los menores de 10 años viajen:",
       "options": [
         {
@@ -1419,7 +1386,7 @@ window.QUIZ_DATA = {
     {
       "id": 45,
       "page": 7,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "El uso del cinturón de seguridad es obligatorio para:",
       "options": [
         {
@@ -1443,7 +1410,7 @@ window.QUIZ_DATA = {
     {
       "id": 46,
       "page": 8,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "El vehículo que Ud. conduce debe exhibir sus chapas patentes:",
       "options": [
         {
@@ -1467,7 +1434,7 @@ window.QUIZ_DATA = {
     {
       "id": 47,
       "page": 8,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "Ud. conductor de automóvil particular, radicado en la Ciudad de Córdoba, tiene la obligación de realizar la Inspección Técnica Vehicular (I.T.V.):",
       "options": [
         {
@@ -1491,7 +1458,7 @@ window.QUIZ_DATA = {
     {
       "id": 48,
       "page": 8,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "En proximidad de establecimientos escolares, deportivos o de gran afluencia de público, la velocidad no deberá superar los:",
       "options": [
         {
@@ -1515,7 +1482,7 @@ window.QUIZ_DATA = {
     {
       "id": 49,
       "page": 8,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿En una circulación giratoria (rotonda) quién tiene prioridad de paso?",
       "options": [
         {
@@ -1535,7 +1502,7 @@ window.QUIZ_DATA = {
     {
       "id": 50,
       "page": 8,
-      "category": "general",
+      "category": "prioridades",
       "question": "En una intersección semaforizada con luz intermitente roja, que advierte la presencia de cruce peligroso, debo efectuar el cruce:",
       "options": [
         {
@@ -1559,7 +1526,7 @@ window.QUIZ_DATA = {
     {
       "id": 51,
       "page": 8,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Cuándo se pierde la prioridad de paso de mano derecha?",
       "options": [
         {
@@ -1588,7 +1555,7 @@ window.QUIZ_DATA = {
     {
       "id": 52,
       "page": 8,
-      "category": "general",
+      "category": "senales",
       "question": "Las líneas pintadas en el pavimento de color blanco y continuas, indican:",
       "options": [
         {
@@ -1608,7 +1575,7 @@ window.QUIZ_DATA = {
     {
       "id": 53,
       "page": 8,
-      "category": "general",
+      "category": "senales",
       "question": "La señal que indica el límite de velocidad máxima es: (Ver gráfico 11)",
       "options": [
         {
@@ -1638,7 +1605,7 @@ window.QUIZ_DATA = {
     {
       "id": 54,
       "page": 8,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "El límite máximo de velocidad establecido en CALLES es:",
       "options": [
         {
@@ -1662,7 +1629,7 @@ window.QUIZ_DATA = {
     {
       "id": 55,
       "page": 8,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "En una intersección NO SEMAFORIZADA, la velocidad máxima es:",
       "options": [
         {
@@ -1686,7 +1653,7 @@ window.QUIZ_DATA = {
     {
       "id": 56,
       "page": 9,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Cuándo se pierde la prioridad de paso de la mano derecha?",
       "options": [
         {
@@ -1710,7 +1677,7 @@ window.QUIZ_DATA = {
     {
       "id": 57,
       "page": 9,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "El límite máximo de velocidad establecido en vías con semáforos coordinados es:",
       "options": [
         {
@@ -1734,7 +1701,7 @@ window.QUIZ_DATA = {
     {
       "id": 58,
       "page": 9,
-      "category": "general",
+      "category": "senales",
       "question": "La señal que indica la prohibición absoluta de estacionar y detenerse es: (Ver gráfico 12)",
       "options": [
         {
@@ -1764,7 +1731,7 @@ window.QUIZ_DATA = {
     {
       "id": 59,
       "page": 9,
-      "category": "general",
+      "category": "senales",
       "question": "La señal permite: (ver gráfico 13)",
       "options": [
         {
@@ -1789,7 +1756,7 @@ window.QUIZ_DATA = {
     {
       "id": 60,
       "page": 9,
-      "category": "general",
+      "category": "senales",
       "question": "En vías que carezcan de dirección obligatoria señalizada, se entenderá:",
       "options": [
         {
@@ -1809,7 +1776,7 @@ window.QUIZ_DATA = {
     {
       "id": 61,
       "page": 9,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿Si un vehículo nos quiere adelantar, qué indicación debo realizar para anunciarle que no puede hacerlo, pues se aproxima un vehículo de frente?",
       "options": [
         {
@@ -1833,7 +1800,7 @@ window.QUIZ_DATA = {
     {
       "id": 62,
       "page": 9,
-      "category": "general",
+      "category": "prioridades",
       "question": "En un cruce NO SEMAFORIZADO, se produce un accidente en la senda peatonal, marcada o no. ¿Quién se presume responsable?",
       "options": [
         {
@@ -1857,7 +1824,7 @@ window.QUIZ_DATA = {
     {
       "id": 63,
       "page": 9,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿Está permitido en un congestionamiento vehicular adelantarse por la banquina?",
       "options": [
         {
@@ -1877,7 +1844,7 @@ window.QUIZ_DATA = {
     {
       "id": 64,
       "page": 9,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "Indique en qué lugar está permitido el adelantamiento:",
       "options": [
         {
@@ -1901,7 +1868,7 @@ window.QUIZ_DATA = {
     {
       "id": 65,
       "page": 9,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿Si un vehículo nos quiere adelantar, qué indicación debo realizar para anunciarle que puede hacerlo sin riesgo, ya que la vía se encuentra libre?",
       "options": [
         {
@@ -1925,7 +1892,7 @@ window.QUIZ_DATA = {
     {
       "id": 66,
       "page": 10,
-      "category": "general",
+      "category": "prioridades",
       "question": "Indique cuál es la forma correcta de cruzar la calzada (pavimento) como peatón:",
       "options": [
         {
@@ -1949,7 +1916,7 @@ window.QUIZ_DATA = {
     {
       "id": 67,
       "page": 10,
-      "category": "general",
+      "category": "prioridades",
       "question": "En pasos peatonales a diferente nivel (aéreo o subterráneo). ¿El peatón está obligado a utilizarlos?",
       "options": [
         {
@@ -1969,7 +1936,7 @@ window.QUIZ_DATA = {
     {
       "id": 68,
       "page": 10,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Qué documentación NO es necesaria que lleve el conductor de un vehículo particular?",
       "options": [
         {
@@ -1997,7 +1964,7 @@ window.QUIZ_DATA = {
     {
       "id": 69,
       "page": 10,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Si mi vehículo es a G.N.C. (gas natural comprimido), es obligatorio portar la documentación habilitante del equipo de G.N.C., y la tarjeta de revisión anual?",
       "options": [
         {
@@ -2021,7 +1988,7 @@ window.QUIZ_DATA = {
     {
       "id": 70,
       "page": 10,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "Ud. realizó el I.T.V. (Inspección Técnica Vehicular) y porta el certificado de aprobación, a posteriori circula sin paragolpes. ¿Le está permitido circular?",
       "options": [
         {
@@ -2041,7 +2008,7 @@ window.QUIZ_DATA = {
     {
       "id": 71,
       "page": 10,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Cuál es el índice máximo permitido de alcohol en aire expirado para un conductor particular mayor de 21 años de edad en la Ciudad de Córdoba?",
       "options": [
         {
@@ -2065,7 +2032,7 @@ window.QUIZ_DATA = {
     {
       "id": 72,
       "page": 10,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿En qué casos la autoridad de control puede retener su licencia de conducir?",
       "options": [
         {
@@ -2089,7 +2056,7 @@ window.QUIZ_DATA = {
     {
       "id": 73,
       "page": 10,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿En qué situaciones puede girar en “U”?",
       "options": [
         {
@@ -2113,7 +2080,7 @@ window.QUIZ_DATA = {
     {
       "id": 74,
       "page": 10,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "Ante un control vehicular, mi vehículo puede ser removido (trasladado por una grúa municipal) de la vía pública por:",
       "options": [
         {
@@ -2137,7 +2104,7 @@ window.QUIZ_DATA = {
     {
       "id": 75,
       "page": 10,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "Ante un control vehicular, mi vehículo puede ser removido (trasladado por una grúa municipal) de la vía pública por:",
       "options": [
         {
@@ -2161,7 +2128,7 @@ window.QUIZ_DATA = {
     {
       "id": 76,
       "page": 11,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿En intersecciones NO semaforizadas puedo girar a la izquierda?",
       "options": [
         {
@@ -2181,7 +2148,7 @@ window.QUIZ_DATA = {
     {
       "id": 77,
       "page": 11,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿En esta situación graficada, si conduzco el auto azul puedo girar a la izquierda? (Ver gráfico 14)",
       "options": [
         {
@@ -2210,7 +2177,7 @@ window.QUIZ_DATA = {
     {
       "id": 78,
       "page": 11,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "Indique cual es la forma correcta de circular:",
       "options": [
         {
@@ -2234,7 +2201,7 @@ window.QUIZ_DATA = {
     {
       "id": 79,
       "page": 11,
-      "category": "general",
+      "category": "prioridades",
       "question": "Indique ante qué situación puede circular por la calzada (pavimento) el peatón:",
       "options": [
         {
@@ -2258,7 +2225,7 @@ window.QUIZ_DATA = {
     {
       "id": 80,
       "page": 11,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿El circular sin portar la licencia de conducir, es causal para que su vehículo sea removido de la vía pública?",
       "options": [
         {
@@ -2282,7 +2249,7 @@ window.QUIZ_DATA = {
     {
       "id": 81,
       "page": 11,
-      "category": "general",
+      "category": "senales",
       "question": "La señalización de tránsito debe obligatoriamente ser respetada por:",
       "options": [
         {
@@ -2302,7 +2269,7 @@ window.QUIZ_DATA = {
     {
       "id": 82,
       "page": 11,
-      "category": "general",
+      "category": "senales",
       "question": "¿En una avenida señalizada con esta señal, a qué velocidad máxima puede circular? (Ver gráfico 15)",
       "options": [
         {
@@ -2327,7 +2294,7 @@ window.QUIZ_DATA = {
     {
       "id": 83,
       "page": 11,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "Al estar Ud. habilitado a conducir mediante “la licencia de conducir correspondiente”, la misma implica:",
       "options": [
         {
@@ -2351,7 +2318,7 @@ window.QUIZ_DATA = {
     {
       "id": 84,
       "page": 12,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "Ud. conduce con licencia Categoría B (vehículos particulares). ¿Dicha licencia lo habilita a conducir motos?",
       "options": [
         {
@@ -2375,7 +2342,7 @@ window.QUIZ_DATA = {
     {
       "id": 85,
       "page": 12,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "Ud. posee licencia profesional “Categoría Transporte Escolar”. ¿Dicha licencia lo habilita a conducir vehículos particulares?",
       "options": [
         {
@@ -2395,7 +2362,7 @@ window.QUIZ_DATA = {
     {
       "id": 86,
       "page": 12,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Es válida la licencia de conducir en la Ciudad de Córdoba. si fue otorgada por otro Municipio o Comuna, siendo que el titular de la misma se domicilia en la Ciudad de Córdoba?",
       "options": [
         {
@@ -2419,7 +2386,7 @@ window.QUIZ_DATA = {
     {
       "id": 87,
       "page": 12,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿En qué plazo máximo debo denunciar obligatoriamente todo cambio de datos contenidos en mi licencia de conducir a los efectos de que no caduque la misma?",
       "options": [
         {
@@ -2443,7 +2410,7 @@ window.QUIZ_DATA = {
     {
       "id": 88,
       "page": 12,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Es obligatorio que la licencia de conducir esté firmada por el titular de la misma?",
       "options": [
         {
@@ -2467,7 +2434,7 @@ window.QUIZ_DATA = {
     {
       "id": 89,
       "page": 12,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "Al solicitar la licencia de conductor Ud. no usaba anteojos, al año usa anteojos. ¿Ud. tiene obligación de denunciar ante la oficina expedidora de licencias dicho cambio?",
       "options": [
         {
@@ -2491,7 +2458,7 @@ window.QUIZ_DATA = {
     {
       "id": 90,
       "page": 12,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "Ud. conduce un vehículo particular. ¿Puede circular por vías o carriles selectivos, dentro del horario de la selectividad?",
       "options": [
         {
@@ -2515,7 +2482,7 @@ window.QUIZ_DATA = {
     {
       "id": 91,
       "page": 12,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "¿En una vía de sentido direccional único, puedo estacionar a mano izquierda?",
       "options": [
         {
@@ -2539,7 +2506,7 @@ window.QUIZ_DATA = {
     {
       "id": 92,
       "page": 12,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿El uso de correajes (cinturón de seguridad) y cabezales normalizados, es obligatorio?",
       "options": [
         {
@@ -2559,7 +2526,7 @@ window.QUIZ_DATA = {
     {
       "id": 93,
       "page": 12,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Si Ud. conduce un vehículo sin limpiaparabrisas, puede ser sancionado por la autoridad de control?",
       "options": [
         {
@@ -2583,7 +2550,7 @@ window.QUIZ_DATA = {
     {
       "id": 94,
       "page": 13,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Ud. puede ser sancionado con multa si el vehículo que conduce carece de espejos retrovisores?",
       "options": [
         {
@@ -2603,7 +2570,7 @@ window.QUIZ_DATA = {
     {
       "id": 95,
       "page": 13,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "Su vehículo carece de guardabarros. ¿La autoridad de control puede trasladarlo con la grúa municipal sacándolo de circulación?",
       "options": [
         {
@@ -2627,7 +2594,7 @@ window.QUIZ_DATA = {
     {
       "id": 96,
       "page": 13,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Ante un control vehicular, si los neumáticos de mi vehículo no poseen el dibujo visible de las bandas de rodamiento, puede ser trasladado con la grúa municipal sacándolo de circulación?",
       "options": [
         {
@@ -2651,7 +2618,7 @@ window.QUIZ_DATA = {
     {
       "id": 97,
       "page": 13,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "Ante un control vehicular mi vehículo excede los niveles de producción de humo y gases tóxicos. La autoridad de control puede:",
       "options": [
         {
@@ -2671,7 +2638,7 @@ window.QUIZ_DATA = {
     {
       "id": 98,
       "page": 13,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "Circulando con el certificado de I.T.V. aprobado, ante un control vehicular se comprueba que mi vehículo excede los niveles de humo y gases tóxicos admitidos, mi vehículo puede:",
       "options": [
         {
@@ -2695,7 +2662,7 @@ window.QUIZ_DATA = {
     {
       "id": 99,
       "page": 13,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Puedo reemplazar el depósito de combustible original de mi vehículo por otro receptáculo?",
       "options": [
         {
@@ -2715,7 +2682,7 @@ window.QUIZ_DATA = {
     {
       "id": 100,
       "page": 13,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Es obligatorio circular con la documentación que acredite la cobertura del seguro de mi vehículo?",
       "options": [
         {
@@ -2735,7 +2702,7 @@ window.QUIZ_DATA = {
     {
       "id": 101,
       "page": 13,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿El portar la póliza del seguro, acredita que mi vehículo se encuentra asegurado?",
       "options": [
         {
@@ -2755,7 +2722,7 @@ window.QUIZ_DATA = {
     {
       "id": 102,
       "page": 13,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "En caso de extravío o sustracción de las chapas patentes de mi vehículo, sólo podré circular:",
       "options": [
         {
@@ -2775,7 +2742,7 @@ window.QUIZ_DATA = {
     {
       "id": 103,
       "page": 13,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Está permitido ascender o descender de un vehículo en movimiento?",
       "options": [
         {
@@ -2799,7 +2766,7 @@ window.QUIZ_DATA = {
     {
       "id": 104,
       "page": 14,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "En una calzada (pavimento) con estacionamiento permitido, puedo estacionar:",
       "options": [
         {
@@ -2823,7 +2790,7 @@ window.QUIZ_DATA = {
     {
       "id": 105,
       "page": 14,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "¿En una calzada (pavimento) donde NO exista prohibición de estacionamiento, puedo estacionar en parada de transporte público?",
       "options": [
         {
@@ -2847,7 +2814,7 @@ window.QUIZ_DATA = {
     {
       "id": 106,
       "page": 14,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "¿Está permitido que estacione mi vehículo en la entrada de mi garaje particular?",
       "options": [
         {
@@ -2871,7 +2838,7 @@ window.QUIZ_DATA = {
     {
       "id": 107,
       "page": 14,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "¿Está permitido estacionar vehículos en la calzada (pavimento) a los efectos de exponerlos para la venta?",
       "options": [
         {
@@ -2895,7 +2862,7 @@ window.QUIZ_DATA = {
     {
       "id": 108,
       "page": 14,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "¿En horarios nocturnos, puedo estacionar frente al acceso de una playa de estacionamiento si la misma se encuentra cerrada en ese horario?",
       "options": [
         {
@@ -2919,7 +2886,7 @@ window.QUIZ_DATA = {
     {
       "id": 109,
       "page": 14,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Está permitido conducir el vehículo encolumnándolo a uno de emergencia para aprovechar la prioridad de paso de éste?",
       "options": [
         {
@@ -2939,7 +2906,7 @@ window.QUIZ_DATA = {
     {
       "id": 110,
       "page": 14,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "Está permitido circular marcha atrás para:",
       "options": [
         {
@@ -2963,7 +2930,7 @@ window.QUIZ_DATA = {
     {
       "id": 111,
       "page": 14,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "Está permitido circular marcha atrás para:",
       "options": [
         {
@@ -2987,7 +2954,7 @@ window.QUIZ_DATA = {
     {
       "id": 112,
       "page": 14,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "Está permitido circular marcha atrás para:",
       "options": [
         {
@@ -3011,7 +2978,7 @@ window.QUIZ_DATA = {
     {
       "id": 113,
       "page": 14,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿En una vía de más de dos carriles de igual sentido de circulación, puedo efectuar el adelantamiento con maniobras zigzagueantes?",
       "options": [
         {
@@ -3035,7 +3002,7 @@ window.QUIZ_DATA = {
     {
       "id": 114,
       "page": 15,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Estoy obligado a ceder el paso a un vehículo de emergencia (bombero, policía, ambulancia) si el mismo NO lleva encendidas sus señales lumínicas (balizas) y acústicas (sirena) de emergencia?",
       "options": [
         {
@@ -3055,7 +3022,7 @@ window.QUIZ_DATA = {
     {
       "id": 115,
       "page": 15,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Está permitido atravesar un paso a nivel con sistemas de seguridad en advertencia por la proximidad de un tren en circulación?",
       "options": [
         {
@@ -3079,7 +3046,7 @@ window.QUIZ_DATA = {
     {
       "id": 116,
       "page": 15,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿En qué casos está permitido el adelantamiento por la derecha?",
       "options": [
         {
@@ -3103,7 +3070,7 @@ window.QUIZ_DATA = {
     {
       "id": 117,
       "page": 15,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿En que casos está permitido el adelantamiento por la derecha?",
       "options": [
         {
@@ -3127,7 +3094,7 @@ window.QUIZ_DATA = {
     {
       "id": 118,
       "page": 15,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Si Ud. consume medicamentos que alteran sus facultades físicas y/o síquicas (sueño, cansancio, alteración visual, etc.), puede conducir?",
       "options": [
         {
@@ -3151,7 +3118,7 @@ window.QUIZ_DATA = {
     {
       "id": 119,
       "page": 15,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿El uso de la bocina está permitido?",
       "options": [
         {
@@ -3175,7 +3142,7 @@ window.QUIZ_DATA = {
     {
       "id": 120,
       "page": 15,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿El uso de la bocina está absolutamente prohibido?",
       "options": [
         {
@@ -3199,7 +3166,7 @@ window.QUIZ_DATA = {
     {
       "id": 121,
       "page": 15,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "El uso de la bocina está permitido:",
       "options": [
         {
@@ -3219,7 +3186,7 @@ window.QUIZ_DATA = {
     {
       "id": 122,
       "page": 15,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "¿Ante la avería (rotura) de mi vehículo en caso de fuerza mayor, puedo ser remolcado por otro, utilizando una cadena o soga?",
       "options": [
         {
@@ -3239,7 +3206,7 @@ window.QUIZ_DATA = {
     {
       "id": 123,
       "page": 15,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "Está permitido estacionar:",
       "options": [
         {
@@ -3263,7 +3230,7 @@ window.QUIZ_DATA = {
     {
       "id": 124,
       "page": 16,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "Está permitido estacionar:",
       "options": [
         {
@@ -3292,7 +3259,7 @@ window.QUIZ_DATA = {
     {
       "id": 125,
       "page": 16,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "¿Está prohibido efectuar reparaciones en un vehículo sobre la calzada?",
       "options": [
         {
@@ -3312,7 +3279,7 @@ window.QUIZ_DATA = {
     {
       "id": 126,
       "page": 16,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "¿Está permitido lavar los vehículos en la vía pública?",
       "options": [
         {
@@ -3336,7 +3303,7 @@ window.QUIZ_DATA = {
     {
       "id": 127,
       "page": 16,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "¿Si conduzco una casa rodante o vehículo con trailer, puedo estacionar para pernoctar (dormir) sobre la calzada (pavimento)?",
       "options": [
         {
@@ -3360,7 +3327,7 @@ window.QUIZ_DATA = {
     {
       "id": 128,
       "page": 16,
-      "category": "general",
+      "category": "prioridades",
       "question": "Al egresar (salir) de una playa de estacionamiento hacia la calzada debo:",
       "options": [
         {
@@ -3380,7 +3347,7 @@ window.QUIZ_DATA = {
     {
       "id": 129,
       "page": 16,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿Ante condiciones climatológicas adversas (llovizna, humo, lluvia, etc.) a qué velocidad debo circular?",
       "options": [
         {
@@ -3404,7 +3371,7 @@ window.QUIZ_DATA = {
     {
       "id": 130,
       "page": 16,
-      "category": "general",
+      "category": "senales",
       "question": "Esta señal indica: (Ver gráfico 16)",
       "options": [
         {
@@ -3429,7 +3396,7 @@ window.QUIZ_DATA = {
     {
       "id": 131,
       "page": 16,
-      "category": "general",
+      "category": "senales",
       "question": "Esta señal indica: (Ver gráfico 17)",
       "options": [
         {
@@ -3458,7 +3425,7 @@ window.QUIZ_DATA = {
     {
       "id": 132,
       "page": 16,
-      "category": "general",
+      "category": "senales",
       "question": "Esta señal indica: (Ver gráfico 15)",
       "options": [
         {
@@ -3483,7 +3450,7 @@ window.QUIZ_DATA = {
     {
       "id": 133,
       "page": 17,
-      "category": "general",
+      "category": "senales",
       "question": "Esta señal indica: (Ver gráfico 18)",
       "options": [
         {
@@ -3508,7 +3475,7 @@ window.QUIZ_DATA = {
     {
       "id": 134,
       "page": 17,
-      "category": "general",
+      "category": "senales",
       "question": "Esta señal indica: (Ver gráfico 19)",
       "options": [
         {
@@ -3537,7 +3504,7 @@ window.QUIZ_DATA = {
     {
       "id": 135,
       "page": 17,
-      "category": "general",
+      "category": "senales",
       "question": "Esta señal informativa indica: (Ver grafico 20)",
       "options": [
         {
@@ -3566,7 +3533,7 @@ window.QUIZ_DATA = {
     {
       "id": 136,
       "page": 17,
-      "category": "general",
+      "category": "senales",
       "question": "Esta señal es: (Ver gráfico 21)",
       "options": [
         {
@@ -3595,7 +3562,7 @@ window.QUIZ_DATA = {
     {
       "id": 137,
       "page": 17,
-      "category": "general",
+      "category": "senales",
       "question": "Esta señal informativa de orientación indica: (Ver gráfico 22)",
       "options": [
         {
@@ -3620,7 +3587,7 @@ window.QUIZ_DATA = {
     {
       "id": 138,
       "page": 17,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿En qué lugares de los citados está prohibido adelantarse a otros vehículos?",
       "options": [
         {
@@ -3640,7 +3607,7 @@ window.QUIZ_DATA = {
     {
       "id": 139,
       "page": 17,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Qué vehículos tienen siempre prioridad de paso?",
       "options": [
         {
@@ -3664,7 +3631,7 @@ window.QUIZ_DATA = {
     {
       "id": 140,
       "page": 17,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Qué normas deben ser respetadas por los ciclistas?",
       "options": [
         {
@@ -3688,7 +3655,7 @@ window.QUIZ_DATA = {
     {
       "id": 141,
       "page": 17,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "Si Ud. tiene intención de girar ¿con cuántos metros antes debe iniciar la maniobra, advirtiéndola con la luz de giro correspondiente?",
       "options": [
         {
@@ -3712,7 +3679,7 @@ window.QUIZ_DATA = {
     {
       "id": 142,
       "page": 18,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿Qué significa la luz roja intermitente del semáforo?",
       "options": [
         {
@@ -3732,7 +3699,7 @@ window.QUIZ_DATA = {
     {
       "id": 143,
       "page": 18,
-      "category": "general",
+      "category": "senales",
       "question": "Las señales informativas son de color:",
       "options": [
         {
@@ -3756,7 +3723,7 @@ window.QUIZ_DATA = {
     {
       "id": 144,
       "page": 18,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "En el estacionamiento paralelo al cordón ¿ a qué distancia debe estacionar el vehículo con respecto al cordón de la acera?",
       "options": [
         {
@@ -3780,7 +3747,7 @@ window.QUIZ_DATA = {
     {
       "id": 145,
       "page": 18,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "En un estacionamiento paralelo al cordón ¿Qué separación mínima debe guardar entre paragolpes con respecto a los otros vehículos?",
       "options": [
         {
@@ -3804,7 +3771,7 @@ window.QUIZ_DATA = {
     {
       "id": 146,
       "page": 18,
-      "category": "general",
+      "category": "documentacion_seguridad",
       "question": "Los cinturones de seguridad son útiles cuando viaja en rutas, pero en la ciudad no son necesarios",
       "options": [
         {
@@ -3824,7 +3791,7 @@ window.QUIZ_DATA = {
     {
       "id": 147,
       "page": 18,
-      "category": "general",
+      "category": "senales",
       "question": "Las señales informativas advierten al conductor sobre un posible riesgo en el camino",
       "options": [
         {
@@ -3844,7 +3811,7 @@ window.QUIZ_DATA = {
     {
       "id": 148,
       "page": 18,
-      "category": "general",
+      "category": "prioridades",
       "question": "¿En cuestas estrechas ¿qué automóvil tiene prioridad de paso?",
       "options": [
         {
@@ -3864,7 +3831,7 @@ window.QUIZ_DATA = {
     {
       "id": 149,
       "page": 18,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "Ud. enciende la luz alta.....",
       "options": [
         {
@@ -3884,7 +3851,7 @@ window.QUIZ_DATA = {
     {
       "id": 150,
       "page": 18,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "Ud. utiliza los destellos luminosos (cambio rápido de luces) para.....",
       "options": [
         {
@@ -3904,7 +3871,7 @@ window.QUIZ_DATA = {
     {
       "id": 151,
       "page": 18,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿Está permitida la utilización de las luces intermitentes de emergencia (balizas) en circulación normal?",
       "options": [
         {
@@ -3924,7 +3891,7 @@ window.QUIZ_DATA = {
     {
       "id": 152,
       "page": 18,
-      "category": "general",
+      "category": "velocidad_maniobras",
       "question": "¿Qué debe hacer cuando el automóvil que está inmediatamente delante del suyo está esperando para girar a la izquierda?",
       "options": [
         {
@@ -3948,7 +3915,7 @@ window.QUIZ_DATA = {
     {
       "id": 153,
       "page": 19,
-      "category": "general",
+      "category": "senales",
       "question": "Esta señal prohíbe: (Ver gráfico 23)",
       "options": [
         {
@@ -3973,7 +3940,7 @@ window.QUIZ_DATA = {
     {
       "id": 154,
       "page": 19,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "Detener un vehículo en la vía pública es inmovilizarlo el tiempo indispensable para efectuar el ascenso y/o descenso de personas, equipajes o cargas con permanencia del conductor en el vehículo.",
       "options": [
         {
@@ -3993,7 +3960,7 @@ window.QUIZ_DATA = {
     {
       "id": 155,
       "page": 19,
-      "category": "general",
+      "category": "senales",
       "question": "Las señales preventivas prohíben y restringen.",
       "options": [
         {
@@ -4013,7 +3980,7 @@ window.QUIZ_DATA = {
     {
       "id": 156,
       "page": 19,
-      "category": "general",
+      "category": "senales",
       "question": "¿A que se denomina demarcación horizontal?",
       "options": [
         {
@@ -4037,7 +4004,7 @@ window.QUIZ_DATA = {
     {
       "id": 157,
       "page": 19,
-      "category": "general",
+      "category": "estacionamiento",
       "question": "¿Cómo debe estacionar en una calle con pendiente?",
       "options": [
         {
@@ -4057,1084 +4024,6 @@ window.QUIZ_DATA = {
       "hasImage": false,
       "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
       "explanation": "En calles con pendiente debe colocarse el freno de mano y girar las ruedas transversales hacia el cordón para evitar que el vehículo se desplace."
-    },
-    {
-      "id": 158,
-      "page": 19,
-      "category": "motos",
-      "question": "¿Cuál es el índice máximo permitido de alcohol (en aire expirado) para un conductor de motovehículo en la Ciudad de Córdoba?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "0,4 gr/l."
-        },
-        {
-          "letter": "b",
-          "text": "0,2 gr/l."
-        },
-        {
-          "letter": "c",
-          "text": "0,0 gr/l."
-        }
-      ],
-      "correct": 2,
-      "hasImage": false,
-      "law": "Ordenanza 10.216 (Alcoholemia)",
-      "explanation": "Para conductores de motovehículos en la Ciudad de Córdoba rige tolerancia cero de alcohol: máximo 0,0 gr/l."
-    },
-    {
-      "id": 159,
-      "page": 19,
-      "category": "motos",
-      "question": "Es obligatorio el uso del casco en un motovehículo (ciclomotor o motocicleta):",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Sólo para el conductor."
-        },
-        {
-          "letter": "b",
-          "text": "Para conductor y acompañante."
-        },
-        {
-          "letter": "c",
-          "text": "Sólo para el acompañante."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "El uso de casco reglamentario en ciclomotores y motocicletas es obligatorio tanto para el conductor como para el acompañante."
-    },
-    {
-      "id": 160,
-      "page": 19,
-      "category": "motos",
-      "question": "Los motociclistas deben circular:",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Por el lado derecho de la calzada."
-        },
-        {
-          "letter": "b",
-          "text": "Por el lado derecho de la calzada, dentro de la faja de 1 m a partir del borde derecho de la misma, de uno en fondo."
-        },
-        {
-          "letter": "c",
-          "text": "Por el lado derecho de la calzada, dentro de la faja de 1 m a partir del borde derecho de la misma, apareados (uno al lado del otro)."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "Los motociclistas deben circular por el costado derecho dentro de la franja de 1 metro desde el borde y siempre de uno en fondo (en fila, no apareados)."
-    },
-    {
-      "id": 161,
-      "page": 19,
-      "category": "motos",
-      "question": "Los conductores de ciclomotores menores de 18 años pueden transportar:",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Sólo un acompañante."
-        },
-        {
-          "letter": "b",
-          "text": "Si los acompañantes son pequeños, los que quepan en el asiento."
-        },
-        {
-          "letter": "c",
-          "text": "Ningún acompañante."
-        }
-      ],
-      "correct": 2,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "Los conductores de ciclomotores menores de 18 años tienen prohibido llevar acompañantes."
-    },
-    {
-      "id": 162,
-      "page": 19,
-      "category": "motos",
-      "question": "Ud. posee Licencia de Conducir categoría “A” (motovehículo). La misma lo habilita a conducir:",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Sólo motovehículos (ciclomotor o motocicleta)."
-        },
-        {
-          "letter": "b",
-          "text": "Motovehículos y vehículos particulares."
-        },
-        {
-          "letter": "c",
-          "text": "Cualquier tipo de vehículo."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "La licencia Categoría 'A' habilita exclusivamente para la conducción de motovehículos (ciclomotores y motocicletas)."
-    },
-    {
-      "id": 163,
-      "page": 20,
-      "category": "carga",
-      "question": "¿Cuál es el índice máximo permitido de alcohol (en aire expirado) para un conductor de camión con acoplado en la Ciudad de Córdoba?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "0,4 gr/l."
-        },
-        {
-          "letter": "b",
-          "text": "0,2 gr/l."
-        },
-        {
-          "letter": "c",
-          "text": "0,0 gr/l."
-        }
-      ],
-      "correct": 2,
-      "hasImage": false,
-      "law": "Ordenanza 10.216 (Alcoholemia)",
-      "explanation": "Los conductores de camiones con acoplado tienen límite de alcohol cero (0,0 gr/l) en aire expirado."
-    },
-    {
-      "id": 164,
-      "page": 20,
-      "category": "carga",
-      "question": "Esta señal indica: (Ver gráfico 24)",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Prohibición de circular camiones."
-        },
-        {
-          "letter": "b",
-          "text": "Obligación de circular el transporte pesado por la derecha."
-        },
-        {
-          "letter": "c",
-          "text": "Prohibido adelantarse a camiones."
-        }
-      ],
-      "correct": 0,
-      "hasImage": true,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "El símbolo de camión tachado dentro de un círculo de borde rojo indica prohibición de circular para camiones.",
-      "image": {
-        "src": "assets/images/q164.png",
-        "kind": "sign",
-        "alt": "Señal prohibitiva de circulación de camiones"
-      }
-    },
-    {
-      "id": 165,
-      "page": 20,
-      "category": "carga",
-      "question": "Esta señal indica: (Ver gráfico 25)",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Prohibición de circular camiones cuya carga exceda las 5,5 toneladas."
-        },
-        {
-          "letter": "b",
-          "text": "Prohibición de circular camiones cuyo peso total exceda las 5,5 toneladas."
-        }
-      ],
-      "correct": 1,
-      "hasImage": true,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "La señal '5,5t' dentro del círculo rojo prohíbe circular a camiones cuyo peso total (tara + carga) supere las 5,5 toneladas.",
-      "image": {
-        "src": "assets/images/q165.png",
-        "kind": "sign",
-        "alt": "Señal prohibitiva con indicación de 5,5t"
-      }
-    },
-    {
-      "id": 166,
-      "page": 20,
-      "category": "carga",
-      "question": "¿Si conduzco un transporte de carga, puedo estacionar para pernoctar (dormir) sobre la calzada (pavimento)?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Sí."
-        },
-        {
-          "letter": "b",
-          "text": "Sí, siempre que estacione a mano derecha."
-        },
-        {
-          "letter": "c",
-          "text": "Sólo está permitido en espacios expresamente señalizados a tal fin."
-        }
-      ],
-      "correct": 2,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "Los transportes de carga no pueden estacionar para pernoctar libremente en la vía pública, sino solo en lugares expresamente señalizados."
-    },
-    {
-      "id": 167,
-      "page": 20,
-      "category": "carga",
-      "question": "Para transportar carga a granel, polvorienta o que difunda olor desagradable, lo correcto es:",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Que la carga no sobrepase el borde superior de la caja del camión."
-        },
-        {
-          "letter": "b",
-          "text": "Que la carga no sobrepase el borde superior de la caja del camión, cubriéndose la misma en forma total y eficaz con elementos que impidan su caída."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "Las cargas a granel, polvorientas o malolientes no deben exceder la altura de la caja y deben cubrirse totalmente para impedir derrames o caídas."
-    },
-    {
-      "id": 168,
-      "page": 20,
-      "category": "carga",
-      "question": "¿En un cruce no semaforizado sin señalización, el camión debe ceder el paso a todo vehículo que se presente por la derecha?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Siempre."
-        },
-        {
-          "letter": "b",
-          "text": "Sólo a otro camión."
-        },
-        {
-          "letter": "c",
-          "text": "No, si el vehículo es un automóvil o motocicleta."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "El porte del camión no otorga prioridad especial: en cruces sin señalización debe ceder siempre el paso a todo vehículo que venga por su derecha."
-    },
-    {
-      "id": 169,
-      "page": 20,
-      "category": "carga",
-      "question": "¿Cuál es el índice máximo permitido de alcohol (en aire expirado) para un conductor de camión de hasta 3500 Kg (Categoría C, sin acoplado) en la Ciudad de Córdoba?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "0,4 gr/l."
-        },
-        {
-          "letter": "b",
-          "text": "0,2 gr/l."
-        },
-        {
-          "letter": "c",
-          "text": "0,0 gr/l."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 10.216 (Alcoholemia)",
-      "explanation": "Según la tabla evaluada en la Guía (Ord. 10.216), el límite para camiones hasta 3500 kg Categoría C sin acoplado figura en 0,2 gr/l."
-    },
-    {
-      "id": 170,
-      "page": 20,
-      "category": "transporte_publico",
-      "question": "¿Cuál es el índice máximo permitido de alcohol (en aire expirado) para un conductor de transporte público (colectivo) en la Ciudad de Córdoba?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "0,4 gr/l."
-        },
-        {
-          "letter": "b",
-          "text": "0,2 gr/l."
-        },
-        {
-          "letter": "c",
-          "text": "0,0 gr/l."
-        }
-      ],
-      "correct": 2,
-      "hasImage": false,
-      "law": "Ordenanza 10.216 (Alcoholemia)",
-      "explanation": "Los choferes de transporte público de pasajeros (colectivos) están sujetos a alcoholemia cero: 0,0 gr/l."
-    },
-    {
-      "id": 171,
-      "page": 20,
-      "category": "transporte_publico",
-      "question": "La Licencia de Conducir categoría “D” (transporte público de pasajeros), habilita a conducir automóviles:",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Sí."
-        },
-        {
-          "letter": "b",
-          "text": "No."
-        },
-        {
-          "letter": "c",
-          "text": "Habilita a conducir cualquier clase de vehículos."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "La licencia profesional Categoría 'D' (transporte público de pasajeros) incluye también la habilitación para conducir automóviles particulares."
-    },
-    {
-      "id": 172,
-      "page": 20,
-      "category": "transporte_publico",
-      "question": "¿ Dónde debe efectuar el ascenso y/o descenso de pasajeros?.",
-      "options": [
-        {
-          "letter": "a",
-          "text": "En el borde de la acera."
-        },
-        {
-          "letter": "b",
-          "text": "Sobre el borde de la acera, en la parada señalizada, y si no estuviera señalizada, la detención se efectuará a 30 m. antes de la intersección."
-        },
-        {
-          "letter": "c",
-          "text": "Es indistinto."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "El ascenso y descenso de pasajeros debe hacerse junto al cordón en la parada señalizada; si no hubiera cartel, a 30 metros antes de la esquina."
-    },
-    {
-      "id": 173,
-      "page": 21,
-      "category": "transporte_publico",
-      "question": "¿Está permitido fumar al conductor de un transporte público de pasajeros durante la prestación del servicio?.",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Sí."
-        },
-        {
-          "letter": "b",
-          "text": "No."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "Está expresamente prohibido fumar al conductor de transporte público durante la prestación del servicio."
-    },
-    {
-      "id": 174,
-      "page": 21,
-      "category": "transporte_publico",
-      "question": "¿Está habilitado a conducir TRANSPORTE PÚBLICO DE PASAJEROS si posee Licencia Particular?.",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Sí."
-        },
-        {
-          "letter": "b",
-          "text": "No."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "Para conducir transporte público de pasajeros se requiere licencia profesional específica (Categoría D); la licencia particular no habilita."
-    },
-    {
-      "id": 175,
-      "page": 21,
-      "category": "transporte_publico",
-      "question": "¿Está permitido estacionar vehículos de transporte público de pasajeros con capacidad superior a 30 personas, en cualquier parte de la vía pública?.",
-      "options": [
-        {
-          "letter": "a",
-          "text": "No."
-        },
-        {
-          "letter": "b",
-          "text": "Sí, siempre que el estacionamiento se efectúe sobre mano derecha."
-        },
-        {
-          "letter": "c",
-          "text": "Sólo está permitido en espacios señalizados para tal fin."
-        }
-      ],
-      "correct": 2,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "Los colectivos con capacidad superior a 30 personas solo pueden estacionar en los espacios señalizados específicamente para ese fin."
-    },
-    {
-      "id": 176,
-      "page": 21,
-      "category": "emergencias_seguridad",
-      "question": "¿Cuál es el índice máximo permitido de alcohol (en aire expirado) para un conductor de vehículos de emergencias en la Ciudad de Córdoba?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "0,4 gr/l"
-        },
-        {
-          "letter": "b",
-          "text": "0,2 gr/l."
-        },
-        {
-          "letter": "c",
-          "text": "0,0 gr/l."
-        }
-      ],
-      "correct": 2,
-      "hasImage": false,
-      "law": "Ordenanza 10.216 (Alcoholemia)",
-      "explanation": "Los conductores de vehículos de emergencia deben circular con alcoholemia cero (0,0 gr/l)."
-    },
-    {
-      "id": 177,
-      "page": 21,
-      "category": "emergencias_seguridad",
-      "question": "Ud. conductor de un vehículo de emergencia radicado en la Ciudad de Córdoba, tiene la obligación de realizar la Inspección Técnica Vehicular (ITV):",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Si el vehículo tiene una antigüedad menor a los 2 años está excento."
-        },
-        {
-          "letter": "b",
-          "text": "Se debe realizar la inspección cada 6 meses."
-        },
-        {
-          "letter": "c",
-          "text": "Si el vehículo tiene una antigüedad menor a 2 años la inspección se debe realizar cada 4 meses."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "Los vehículos de emergencia radicados en Córdoba deben realizar la Inspección Técnica Vehicular (I.T.V.) cada 6 meses."
-    },
-    {
-      "id": 178,
-      "page": 21,
-      "category": "emergencias_seguridad",
-      "question": "Los vehículos de los servicios de emergencias, en cumplimiento estricto de sus funciones específicas, tienen la obligación de advertir su presencia con los dispositivos de alarma de tipo lumínico (balizas) y acústico (sirena) en funcionamiento, que permitan anticipar su paso al resto de los conductores y peatones.",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Verdadero."
-        },
-        {
-          "letter": "b",
-          "text": "Falso."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "Verdadero: en servicio de emergencia es obligatorio activar balizas y sirena para advertir anticipadamente su paso a conductores y peatones."
-    },
-    {
-      "id": 179,
-      "page": 21,
-      "category": "emergencias_seguridad",
-      "question": "¿Los vehículos de emergencia en función específica, con las alarmas lumínicas (balizas) y acústicas (sirenas) en funcionamiento pueden NO respetar las normas de circulación de tránsito?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Pueden NO respetarlas, siempre que les sea imprescindible para cumplir su misión, tratando de no causar un mal mayor que aquél al cual acuden e intentan resolver."
-        },
-        {
-          "letter": "b",
-          "text": "Deben respetar siempre las normas de circulación."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "En servicio de emergencia con sirena y balizas activas pueden apartarse de las normas generales solo si es imprescindible y sin causar un mal mayor."
-    },
-    {
-      "id": 180,
-      "page": 21,
-      "category": "emergencias_seguridad",
-      "question": "Los vehículos de emergencia deben tener:",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Balizas azules intermitentes."
-        },
-        {
-          "letter": "b",
-          "text": "Balizas rojas intermitentes."
-        },
-        {
-          "letter": "c",
-          "text": "Balizas verdes intermitentes."
-        }
-      ],
-      "correct": 2,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "Según el Código de Tránsito municipal evaluado en la Guía, los vehículos de emergencia llevan balizas verdes intermitentes."
-    },
-    {
-      "id": 181,
-      "page": 21,
-      "category": "escolar",
-      "question": "Ud. conductor de un transporte escolar, radicado en la Ciudad de Córdoba, tiene la obligación de realizar la Inspección Técnica Vehicular (ITV) :",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Si el vehículo tiene una antigüedad menor a 2 años está excento."
-        },
-        {
-          "letter": "b",
-          "text": "Si el vehículo tiene una antigüedad menor a 2 años debe realizarla cuatrimestralmente."
-        },
-        {
-          "letter": "c",
-          "text": "Si el vehículo tiene una antigüedad menor a 2 años debe realizarla semestralmente."
-        }
-      ],
-      "correct": 2,
-      "hasImage": false,
-      "law": "Ordenanza 9.057 (Transporte Escolar)",
-      "explanation": "Los vehículos de transporte escolar con menos de 2 años de antigüedad deben efectuar la I.T.V. de forma semestral (cada 6 meses)."
-    },
-    {
-      "id": 182,
-      "page": 22,
-      "category": "escolar",
-      "question": "Si Ud. posee una Licencia de Conducir “Profesional Taxi”, ¿la misma lo habilita a conducir un “Transporte Escolar”?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Sí, porque es categoría profesional."
-        },
-        {
-          "letter": "b",
-          "text": "No, debo conducir portando la Licencia de transporte escolar."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 9.057 (Transporte Escolar)",
-      "explanation": "Cada servicio profesional exige su habilitación propia: la licencia de Taxi no autoriza a conducir Transporte Escolar."
-    },
-    {
-      "id": 183,
-      "page": 22,
-      "category": "escolar",
-      "question": "¿Cuál es el índice máximo permitido de alcohol (en aire expirado) para un conductor de transporte escolar en la Ciudad de Córdoba?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "0,4 gr/l."
-        },
-        {
-          "letter": "b",
-          "text": "0,2 gr/l."
-        },
-        {
-          "letter": "c",
-          "text": "0,0 gr/l."
-        }
-      ],
-      "correct": 2,
-      "hasImage": false,
-      "law": "Ordenanza 10.216 (Alcoholemia)",
-      "explanation": "Para conductores de transporte escolar rige el límite estricto de alcohol cero (0,0 gr/l)."
-    },
-    {
-      "id": 184,
-      "page": 22,
-      "category": "escolar",
-      "question": "En los vehículos autorizados para transporte escolar, y en el horario de prestación del servicio, se podrán transportar:",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Personas mayores ajenas al servicio."
-        },
-        {
-          "letter": "b",
-          "text": "Escolares."
-        },
-        {
-          "letter": "c",
-          "text": "Es indistinto."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 9.057 (Transporte Escolar)",
-      "explanation": "Durante el horario de prestación del servicio escolar solo está permitido transportar escolares."
-    },
-    {
-      "id": 185,
-      "page": 22,
-      "category": "escolar",
-      "question": "Para el ascenso y descenso de escolares el transporte escolar deberá:",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Arrimar el vehículo al cordón de la vereda, con las puertas cerradas hasta que el mismo se detenga y dentro de la misma cuadra."
-        },
-        {
-          "letter": "b",
-          "text": "Arrimar el vehículo al cordón de la vereda, con la puerta abierta, y tocar bocina para llamar la atención de los educandos."
-        },
-        {
-          "letter": "c",
-          "text": "Es indistinto."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 9.057 (Transporte Escolar)",
-      "explanation": "El transporte escolar debe acercarse al cordón dentro de la misma cuadra y mantener las puertas cerradas hasta quedar completamente detenido."
-    },
-    {
-      "id": 186,
-      "page": 22,
-      "category": "escolar",
-      "question": "¿Es obligatorio en el transporte escolar el comprobante de pago al día de la Póliza de Seguro?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Sí."
-        },
-        {
-          "letter": "b",
-          "text": "No."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 9.057 (Transporte Escolar)",
-      "explanation": "Es obligatorio portar el comprobante de pago al día de la póliza de seguro vigente para prestar el servicio escolar."
-    },
-    {
-      "id": 187,
-      "page": 22,
-      "category": "emergencias_seguridad",
-      "question": "¿Cuál es el índice máximo permitido de alcohol (en aire expirado) para un conductor de vehículos de seguridad en la Ciudad de Córdoba?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "0,4 gr/l."
-        },
-        {
-          "letter": "b",
-          "text": "0,2 gr/l."
-        },
-        {
-          "letter": "c",
-          "text": "0,0 gr/l."
-        }
-      ],
-      "correct": 2,
-      "hasImage": false,
-      "law": "Ordenanza 10.216 (Alcoholemia)",
-      "explanation": "Los conductores de vehículos de seguridad están alcanzados por el límite de 0,0 gr/l de alcohol."
-    },
-    {
-      "id": 188,
-      "page": 22,
-      "category": "emergencias_seguridad",
-      "question": "Los vehículos de seguridad deben tener:",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Balizas azules intermitentes."
-        },
-        {
-          "letter": "b",
-          "text": "Balizas rojas intermitentes."
-        },
-        {
-          "letter": "c",
-          "text": "Balizas verdes intermitentes."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 9.981 y Dec. Regl. 511/99 (Código de Tránsito)",
-      "explanation": "Los vehículos de seguridad (como policía) se identifican mediante balizas azules intermitentes."
-    },
-    {
-      "id": 189,
-      "page": 22,
-      "category": "taxi_remis",
-      "question": "¿Es obligación del conductor del AUTO TAXI tener el cambio de dinero necesario para poder dar el vuelto exacto, debiendo al menos tener el cambio equivalente a 10 (diez) bajadas de banderas?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Sí."
-        },
-        {
-          "letter": "b",
-          "text": "No."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "El conductor de Auto Taxi está obligado a disponer de cambio equivalente como mínimo a 10 bajadas de bandera para entregar vuelto exacto."
-    },
-    {
-      "id": 190,
-      "page": 22,
-      "category": "taxi_remis",
-      "question": "¿Es obligación que el conductor de AUTO TAXI siga el camino más corto en distancia y/o tiempo, si el recorrido no ha sido indicado por el pasajero?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Sí."
-        },
-        {
-          "letter": "b",
-          "text": "No."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "Si el pasajero no indica un trayecto específico, el taxista debe seguir el camino más corto en distancia y/o tiempo."
-    },
-    {
-      "id": 191,
-      "page": 22,
-      "category": "taxi_remis",
-      "question": "¿Cuál es el índice máximo permitido de alcohol (en aire expirado) para un conductor de AUTO TAXI en la Ciudad de Córdoba?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "0,4 gr/l."
-        },
-        {
-          "letter": "b",
-          "text": "0,2 gr/l."
-        },
-        {
-          "letter": "c",
-          "text": "0,0 gr/l."
-        }
-      ],
-      "correct": 2,
-      "hasImage": false,
-      "law": "Ordenanza 10.216 (Alcoholemia)",
-      "explanation": "Los conductores de Auto Taxi están regidos por tolerancia cero de alcohol: 0,0 gr/l."
-    },
-    {
-      "id": 192,
-      "page": 23,
-      "category": "taxi_remis",
-      "question": "¿Si el modelo de su automóvil AUTO TAXI es de antigüedad menor a 2 (dos) años, cada cuánto tiempo Ud. deberá realizar la Inspección Técnica Vehicular (I.T.V.)?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "4 (cuatro) meses."
-        },
-        {
-          "letter": "b",
-          "text": "6 (seis) meses."
-        },
-        {
-          "letter": "c",
-          "text": "Anualmente."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "Los Auto Taxi con antigüedad menor a 2 años deben realizar la Inspección Técnica Vehicular (I.T.V.) cada 6 meses."
-    },
-    {
-      "id": 193,
-      "page": 23,
-      "category": "taxi_remis",
-      "question": "¿Ud. conductor de AUTO TAXI, debe ayudar a su pasajero en la carga y descarga de maletas y equipajes?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Si."
-        },
-        {
-          "letter": "b",
-          "text": "No."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "Es obligación del conductor de Auto Taxi colaborar con el pasajero en la carga y descarga de valijas y equipajes."
-    },
-    {
-      "id": 194,
-      "page": 23,
-      "category": "taxi_remis",
-      "question": "Ud. como conductor de AUTO TAXI deberá exigir el ascenso a su vehículo según la orden de llegada de los usuarios en las paradas autorizadas.",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Verdadero."
-        },
-        {
-          "letter": "b",
-          "text": "Falso."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "Verdadero: en las paradas autorizadas debe respetarse y exigirse el orden de llegada de los usuarios."
-    },
-    {
-      "id": 195,
-      "page": 23,
-      "category": "taxi_remis",
-      "question": "¿Ud. conductor de AUTO TAXI, cuándo deberá poner en marcha el aparato taxímetro?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Al ser solicitado el servicio por el usuario."
-        },
-        {
-          "letter": "b",
-          "text": "Al iniciar el recorrido."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "El aparato taxímetro debe accionarse únicamente al iniciar efectivamente el recorrido con el pasajero."
-    },
-    {
-      "id": 196,
-      "page": 23,
-      "category": "taxi_remis",
-      "question": "Ud. conductor de AUTO TAXI, deberá entregar al pasajero comprobante de viaje donde conste el importe exacto, fecha y horario del servicio, identificación del prestador.",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Verdadero."
-        },
-        {
-          "letter": "b",
-          "text": "Falso."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "Verdadero: el chofer debe entregar comprobante de viaje con importe exacto, fecha, horario e identificación del prestador."
-    },
-    {
-      "id": 197,
-      "page": 23,
-      "category": "taxi_remis",
-      "question": "¿Ud. conductor de AUTO TAXI puede prestar el servicio vestido con pantalones cortos y ojotas o sandalias en verano?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Si."
-        },
-        {
-          "letter": "b",
-          "text": "No."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "La normativa de vestimenta y seguridad prohíbe prestar el servicio de Auto Taxi con pantalones cortos, ojotas o sandalias."
-    },
-    {
-      "id": 198,
-      "page": 23,
-      "category": "taxi_remis",
-      "question": "¿ Ud. conductor de AUTO REMIS puede prestar el servicio cuando es solicitado por un usuario en la vía pública?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Sí."
-        },
-        {
-          "letter": "b",
-          "text": "No."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "A diferencia del taxi, el Auto Remis no puede levantar pasajeros en la vía pública sin contratación previa a través de su agencia."
-    },
-    {
-      "id": 199,
-      "page": 23,
-      "category": "taxi_remis",
-      "question": "¿Cuál es el índice máximo permitido de alcohol (en aire expirado) para un conductor de AUTO REMIS en la Ciudad de Córdoba?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "0,4 gr/l."
-        },
-        {
-          "letter": "b",
-          "text": "0,2 gr/l."
-        },
-        {
-          "letter": "c",
-          "text": "0,0 gr/l."
-        }
-      ],
-      "correct": 2,
-      "hasImage": false,
-      "law": "Ordenanza 10.216 (Alcoholemia)",
-      "explanation": "Los conductores de Auto Remis tienen tolerancia cero de alcohol en aire expirado: 0,0 gr/l."
-    },
-    {
-      "id": 200,
-      "page": 23,
-      "category": "taxi_remis",
-      "question": "¿Si el modelo de su automóvil AUTO REMIS es de antigüedad menor a 2 (dos) años, cada cuánto tiempo Ud. deberá realizar la Inspección Técnica Vehicular (I.T.V.)?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "4 (cuatro) meses."
-        },
-        {
-          "letter": "b",
-          "text": "6 (seis) meses."
-        },
-        {
-          "letter": "c",
-          "text": "Anualmente."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "Al igual que los taxis, los Auto Remis con menos de 2 años de antigüedad deben realizar la I.T.V. cada 6 meses."
-    },
-    {
-      "id": 201,
-      "page": 23,
-      "category": "taxi_remis",
-      "question": "Ud. conductor de AUTO REMIS está obligado a entregar al pasajero el comprobante de viaje.",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Verdadero."
-        },
-        {
-          "letter": "b",
-          "text": "Falso."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "Verdadero: el conductor de Auto Remis tiene la obligación de entregar el comprobante correspondiente del viaje."
-    },
-    {
-      "id": 202,
-      "page": 23,
-      "category": "taxi_remis",
-      "question": "¿Está permitido prestar el servicio de AUTO REMIS con acompañante durante las horas de luz natural?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "No."
-        },
-        {
-          "letter": "b",
-          "text": "Sí."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "Está prohibido prestar el servicio de Auto Remis llevando acompañante durante las horas de luz natural."
-    },
-    {
-      "id": 203,
-      "page": 24,
-      "category": "taxi_remis",
-      "question": "Ud. como conductor de AUTO REMIS puede negarse a entrar en lugares de propiedad privada.",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Verdadero."
-        },
-        {
-          "letter": "b",
-          "text": "Falso."
-        }
-      ],
-      "correct": 0,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "Verdadero: el conductor de Auto Remis tiene derecho a negarse a ingresar con el vehículo a lugares de propiedad privada."
-    },
-    {
-      "id": 204,
-      "page": 24,
-      "category": "taxi_remis",
-      "question": "¿ Ud. conductor de AUTO REMIS puede prestar el servicio vestido con pantalones cortos y ojotas o sandalias en verano?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Si."
-        },
-        {
-          "letter": "b",
-          "text": "No."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "Está prohibido prestar el servicio de Auto Remis usando pantalones cortos, ojotas o sandalias, incluso en verano."
-    },
-    {
-      "id": 205,
-      "page": 24,
-      "category": "taxi_remis",
-      "question": "Ud. conductor de AUTO REMIS circula en horario nocturno y con acompañante. ¿ Cuántos pasajeros como máximo puede transportar por viaje?",
-      "options": [
-        {
-          "letter": "a",
-          "text": "Hasta 4 (cuatro) pasajeros."
-        },
-        {
-          "letter": "b",
-          "text": "Hasta 3 (tres) pasajeros."
-        }
-      ],
-      "correct": 1,
-      "hasImage": false,
-      "law": "Ordenanza 10.270 (Autos de Alquiler con Chofer)",
-      "explanation": "Al circular en horario nocturno con acompañante, queda una plaza ocupada por este, por lo que el máximo permitido es de 3 pasajeros."
     }
   ]
 };
